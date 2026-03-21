@@ -395,6 +395,19 @@
 </style>
 </head>
 <body>
+<a href="../index.html" style="
+  display: inline-block;
+  margin: 24px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.85rem;
+  color: #39d3c3;
+  text-decoration: none;
+  border: 1px solid #2a2f3a;
+  padding: 8px 16px;
+  border-radius: 8px;
+" onmouseover="this.style.color='#e6edf3'" onmouseout="this.style.color='#39d3c3'">
+  ← back to the observatory
+</a>
 <div class="container">
 
   <p class="page-eyebrow">Newton's Law of Universal Gravitation</p>
@@ -415,7 +428,7 @@
           <span class="sym-plain"> · </span>
           <span class="sym sym-m2">m₂</span>
           <span class="sym-plain"> · </span>
-          <span class="sym sym-rhat">r̂</span>
+          <span class="sym sym-rhat">r_vec</span>
         </div>
         <div class="frac-line"></div>
         <div class="frac-den">
@@ -487,14 +500,14 @@
 
     <div class="ann-card rhat">
       <div class="ann-header">
-        <div class="ann-symbol">r̂</div>
+        <div class="ann-symbol">r_vec</div>
         <div>
-          <div class="ann-name">r-hat (r with a circumflex)</div>
-          <div class="ann-title">Unit vector — direction only</div>
+          <div class="ann-name">r_vec — separation vector</div>
+          <div class="ann-title">Direction and distance combined</div>
         </div>
       </div>
-      <div class="ann-body">The hat symbol (^) over any letter always means "the direction of, with length exactly 1". r̂ points from m₁ toward m₂ (or vice versa) but carries no distance information. It tells the force <em>which way</em> to act. The −G·m₁·m₂ part tells it <em>how strongly</em>.</div>
-      <div class="ann-unit">Dimensionless — length = 1 always</div>
+      <div class="ann-body">The vector pointing from m₁ to m₂ — it carries both direction <em>and</em> distance. Because it has units of meters, the formula works out dimensionally: G·m₁·m₂ has units N·m², dividing by (r²+ε²)^(3/2) in m³ gives N·m, and the remaining meter from r_vec cancels to leave Newtons. The −G·m₁·m₂ part controls <em>how strongly</em>; r_vec supplies <em>which way</em> and <em>how far</em>.</div>
+      <div class="ann-unit">m (meters) — a vector, not a unit vector</div>
     </div>
 
     <div class="ann-card r">
@@ -531,7 +544,7 @@
     <h3>Notation decoder</h3>
     <div class="reading-row">
       <span class="reading-notation">r̂  (r-hat)</span>
-      <span class="reading-meaning"><strong>Hat notation</strong> always means "unit vector" — same direction as r, but rescaled to length 1. It isolates direction from magnitude. r̂ = r_vector / |r_vector|.</span>
+      <span class="reading-meaning"><strong>Hat notation</strong> always means "unit vector" — same direction as r_vec, but rescaled to length 1. Used in the diagram and direction checks. r̂ = r_vec / |r_vec|. Note: the formula uses r_vec, not r̂, so that the meters in r_vec cancel the m³ denominator and the result is in Newtons.</span>
     </div>
     <div class="reading-row">
       <span class="reading-notation">(r² + ε²)^(3/2)</span>
@@ -539,11 +552,11 @@
     </div>
     <div class="reading-row">
       <span class="reading-notation">^(3/2)</span>
-      <span class="reading-meaning"><strong>Power of 3/2</strong> — equivalent to "square root of the cube": (r²+ε²)^(3/2) = √[(r²+ε²)³]. Why 3/2? When ε=0 this recovers r³ in the denominator, which — combined with r̂ in the numerator — gives the classic 1/r² force law.</span>
+      <span class="reading-meaning"><strong>Power of 3/2</strong> — equivalent to "square root of the cube": (r²+ε²)^(3/2) = √[(r²+ε²)³]. Why 3/2? When ε=0 this recovers r³ in the denominator, which — combined with r_vec in the numerator — gives the classic 1/r² force law: r_vec/r³ = r̂/r².</span>
     </div>
     <div class="reading-row">
-      <span class="reading-notation">−G·m₁·m₂·r̂</span>
-      <span class="reading-meaning"><strong>The numerator</strong> — a vector quantity (direction from r̂, scaled by masses and G). Dividing a vector by a scalar just scales its length, so F_gravity is also a vector.</span>
+      <span class="reading-notation">−G·m₁·m₂·r_vec</span>
+      <span class="reading-meaning"><strong>The numerator</strong> — a vector quantity (direction and magnitude from r_vec, scaled by masses and G). Dividing a vector by a scalar just scales its length, so F_gravity is also a vector pointing from m₂ toward m₁.</span>
     </div>
   </div>
 
@@ -559,7 +572,7 @@
       </div>
       <div class="compare-card">
         <h4 style="color:var(--acc-eps)">With softening (ε > 0)</h4>
-        <p>As r → 0, force → G·m₁·m₂ / ε³. Large, but finite. Particles survive close encounters. Long-range gravity is essentially unchanged.</p>
+        <p>As r → 0, force → 0. The r_vec in the numerator goes to zero faster than the denominator approaches ε³, so the force tapers smoothly to zero at contact. Particles survive close encounters. Long-range gravity is essentially unchanged.</p>
       </div>
     </div>
   </div>
@@ -609,7 +622,7 @@
       <line x1="400" y1="120" x2="340" y2="120" stroke="#e8c84a" stroke-width="3" marker-end="url(#ah-gold)"/>
       <text x="368" y="112" text-anchor="middle" font-size="10" fill="#e8c84a" font-family="IBM Plex Mono, monospace" font-weight="600">F_gravity</text>
     </svg>
-    <p class="diagram-caption">m₂ feels a force pulling it toward m₁. The yellow arrow shows direction (−r̂). Distance r goes into the denominator; ε adds the safety floor.</p>
+    <p class="diagram-caption">m₂ feels a force pulling it toward m₁. The yellow arrow shows the force direction (opposite to r_vec). Distance r goes into the denominator; ε adds the safety floor.</p>
   </div>
 
   <!-- ── WORKED EXAMPLE ── -->
@@ -639,9 +652,9 @@
 
     <div class="step">
       <div class="step-number">2</div>
-      <div class="step-title">Compute the unit vector r̂</div>
+      <div class="step-title">Compute the unit vector r̂ — for direction checking</div>
       <div class="step-body">
-        Divide each component of the separation vector by r to get a direction-only vector of length 1.
+        Divide each component of the separation vector by r to get a direction-only vector of length 1. We use this to verify the force direction at the end, but the formula uses r_vec directly.
         <div class="step-calc">
           r̂ = r_vector / r<br>
              = (<span class="c-r">40</span>, <span class="c-r">30</span>) / <span class="c-r">50</span><br>
@@ -649,7 +662,7 @@
           <span class="c-note">Check: √(0.8² + 0.6²) = √(0.64+0.36) = √1.0 = 1 ✓</span>
         </div>
       </div>
-      <div class="step-insight">💡 The hat-check confirms r̂ has length 1 — it carries direction only. The force will inherit this direction and then be flipped by the minus sign to point inward.</div>
+      <div class="step-insight">💡 r̂ carries direction only (length = 1). The formula uses r_vec — not r̂ — because r_vec's units of meters are needed to make the overall result come out in Newtons.</div>
     </div>
 
     <div class="step">
@@ -685,71 +698,72 @@
 
     <div class="step">
       <div class="step-number">5</div>
-      <div class="step-title">Divide numerator by denominator — the force magnitude</div>
+      <div class="step-title">Divide numerator by denominator — intermediate scalar</div>
       <div class="step-body">
+        Dividing G·m₁·m₂ by the softened denominator gives an intermediate value with units N/m. We multiply by r_vec in the next step to get the final force in Newtons.
         <div class="step-calc">
-          scalar force  =  numerator / denominator<br>
+          intermediate  =  G·m₁·m₂ / denominator<br>
                         =  <span class="c-res">3.337×10¹³</span>  /  <span class="c-res">125,300</span><br>
-                        ≈  <span class="c-res">2.663×10⁸  N</span>
+                        ≈  <span class="c-res">2.663×10⁸  N/m</span>
         </div>
       </div>
     </div>
 
     <div class="step">
       <div class="step-number">6</div>
-      <div class="step-title">Apply direction — multiply by −r̂</div>
+      <div class="step-title">Apply direction — multiply by −r_vec</div>
       <div class="step-body">
-        Multiply the scalar magnitude by −r̂ to get the final force vector. The minus sign flips the direction from "away" to "toward".
+        Multiply the intermediate scalar by −r_vec to get the final force vector. Using r_vec (not r̂) provides the meter factor that makes the units work out to Newtons. The minus sign flips the direction from "away from m₁" to "toward m₁".
         <div class="step-calc">
-          F_gravity  =  −(scalar) × r̂<br>
-                     =  −<span class="c-res">2.663×10⁸</span>  ×  <span class="c-rhat">(0.8,  0.6)</span><br><br>
-          F_x  =  −2.663×10⁸ × <span class="c-rhat">0.8</span>  =  <span class="c-neg">−2.130×10⁸ N</span><br>
-          F_y  =  −2.663×10⁸ × <span class="c-rhat">0.6</span>  =  <span class="c-neg">−1.598×10⁸ N</span><br><br>
-          <span class="c-res">F_gravity ≈ (−2.13×10⁸,  −1.60×10⁸) N</span>
+          F_gravity  =  −(intermediate) × r_vec<br>
+                     =  −<span class="c-res">2.663×10⁸</span>  ×  <span class="c-rhat">(40,  30)</span><br><br>
+          F_x  =  −2.663×10⁸ × <span class="c-rhat">40</span>  =  <span class="c-neg">−1.065×10¹⁰ N</span><br>
+          F_y  =  −2.663×10⁸ × <span class="c-rhat">30</span>  =  <span class="c-neg">−7.990×10⁹ N</span><br><br>
+          <span class="c-res">F_gravity ≈ (−1.07×10¹⁰,  −7.99×10⁹) N</span>
         </div>
       </div>
-      <div class="step-insight">💡 Both components are negative because m₂ is northeast of m₁ — the force pulls m₂ back southwest toward m₁. The direction is exactly opposite to the separation vector, as expected for attraction.</div>
+      <div class="step-insight">💡 Both components are negative because m₂ is northeast of m₁ — the force pulls m₂ back southwest toward m₁. The direction is exactly opposite to r_vec, as expected for attraction. The force magnitude |F| = √(1.065² + 0.799²) × 10¹⁰ ≈ 1.33×10¹⁰ N.</div>
     </div>
 
   </div>
 
   <!-- ── COMPARISON: WITH AND WITHOUT SOFTENING ── -->
   <div class="section-header">How ε changes the result at different distances</div>
-  <p class="section-intro">Using our same two masses (G·m₁·m₂ = 3.337×10¹³), here's how the scalar force varies with r, with and without softening (ε = 2 m):</p>
+  <p class="section-intro">Using our same two masses (G·m₁·m₂ = 3.337×10¹³), here's how the force magnitude varies with r, with and without softening (ε = 2 m). Force magnitude = G·m₁·m₂·r / (r²+ε²)^(3/2) with softening; G·m₁·m₂/r² without.</p>
 
   <table class="compare-table">
     <thead>
       <tr>
         <th>Distance r</th>
-        <th>Without softening (r³)</th>
-        <th>With softening (r²+ε²)^(3/2)</th>
+        <th>Without softening (G·m₁·m₂/r²)</th>
+        <th>With softening (G·m₁·m₂·r/(r²+ε²)^(3/2))</th>
         <th>Difference</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td style="color:var(--acc-r)">50 m (far)</td>
-        <td>2.670×10⁸ N</td>
-        <td>2.663×10⁸ N</td>
-        <td style="color:var(--acc-m2)">~0.03% — negligible</td>
+        <td>1.335×10¹⁰ N</td>
+        <td>1.332×10¹⁰ N</td>
+        <td style="color:var(--acc-m2)">~0.24% — negligible</td>
       </tr>
       <tr>
         <td style="color:var(--acc-r)">10 m (medium)</td>
-        <td>3.337×10⁹ N</td>
-        <td>3.020×10⁹ N</td>
-        <td style="color:var(--acc-eps)">~9% — noticeable</td>
+        <td>3.337×10¹¹ N</td>
+        <td>3.146×10¹¹ N</td>
+        <td style="color:var(--acc-eps)">~6% — noticeable</td>
       </tr>
       <tr>
         <td style="color:var(--acc-r)">2 m (= ε)</td>
-        <td>4.171×10¹² N</td>
-        <td>2.950×10¹¹ N</td>
-        <td style="color:var(--acc-neg)">~14× smaller — significant</td>
+        <td>8.342×10¹² N</td>
+        <td>2.950×10¹² N</td>
+        <td style="color:var(--acc-neg)">~2.8× smaller — significant</td>
       </tr>
       <tr>
         <td style="color:var(--acc-r)">0.1 m (very close)</td>
-        <td>3.337×10¹⁶ N</td>
-        <td>2.952×10¹¹ N</td>
-        <td style="color:var(--acc-neg)">100,000× smaller — saves the sim</td>
+        <td>3.337×10¹⁵ N</td>
+        <td>4.156×10¹¹ N</td>
+        <td style="color:var(--acc-neg)">~8,000× smaller — saves the sim</td>
       </tr>
     </tbody>
   </table>
@@ -757,13 +771,13 @@
   <!-- ── RESULT ── -->
   <div class="result-box">
     <div class="result-label">Our two asteroids at r = 50 m:</div>
-    <span class="result-answer">F ≈ (−2.13, −1.60) × 10⁸ N</span>
-    <div class="result-label" style="margin-bottom:18px;">pulling m₂ back toward m₁ (southwest)</div>
+    <span class="result-answer">F ≈ (−1.07×10¹⁰, −7.99×10⁹) N</span>
+    <div class="result-label" style="margin-bottom:18px;">pulling m₂ back toward m₁ (southwest) — magnitude ≈ 1.33×10¹⁰ N</div>
     <div class="plain-english">
       "Pull the two masses toward each other with a strength<br>
       proportional to both their masses and to G,<br>
       falling off with the square of their distance —<br>
-      but never stronger than ε allows, no matter how close they get."
+      but capped by ε so force stays finite no matter how close they get."
     </div>
   </div>
 
