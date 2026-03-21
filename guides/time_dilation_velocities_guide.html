@@ -168,7 +168,7 @@
 
   <div class="num-caveat">
     <strong>Numerical note — why a Taylor series is used for low speeds.</strong>
-    The naive formula DAY×(1−1/γ) computes 1/√(1−β²) then subtracts from 1. At small β, both quantities are extremely close to 1; their difference is a tiny number extracted by subtracting two nearly equal IEEE 754 floats. This is catastrophic cancellation. At walking speed (β²≈2×10⁻¹⁷) the result underflows to exactly 0. At car speed (β²≈1.2×10⁻¹⁴) the error is ~2.6%. The fix: use the Taylor expansion <code>β²/2·(1+3β²/4)</code> for β² &lt; 10⁻⁶ (all speeds below ~300 km/s). Two terms give sub-ppm accuracy throughout. The <code>test_catastrophic_cancellation.py</code> test file verifies this behavior exhaustively using Python's <code>decimal</code> module as a ground truth.
+    The naive formula DAY×(1−1/γ) computes 1/√(1−β²) then subtracts from 1. At small β, both quantities are extremely close to 1; their difference is a tiny number extracted by subtracting two nearly equal IEEE 754 floats. This is catastrophic cancellation. At walking speed (β²≈2×10⁻¹⁷) the result underflows to exactly 0. At car speed (β²≈1.2×10⁻¹⁴) the error is ~2.6%. The fix: use the Taylor expansion <code>β²/2·(1+3β²/4)</code> for β² &lt; 10⁻⁶ (all speeds below ~300 km/s). Two terms give sub-ppm accuracy throughout.
   </div>
 
   <div class="section-header">What each symbol means</div>
