@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mast Year</title>
+<meta property="og:title" content="Mast Year: hunting seasons for hikers near Frederick, MD">
+<meta name="description" content="Search a trail or park near Frederick, Maryland and see when it's open to hunting: a calendar for that place, or the specific dates you plan to hike.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: search first -> one place's (or trail's) calendar, or specific dates -> day detail -> other places that day -> export/about. Mobile first. */
+  --bg: #f2f4ef;
+  --surface: #ffffff;
+  --ink: #18211b;
+  --muted: #5a665d;
+  --line: #d6dcd2;
+  --accent: #e8590c;
+  --accent-ink: #ffffff;
+  --l0: #e1eedf; --l0-ink: #2a5730; --l0-bar: #3f8a47;
+  --l1: #eef0c6; --l1-ink: #5a5810; --l1-bar: #a8a227;
+  --l2: #fbe2a0; --l2-ink: #774b00; --l2-bar: #e0a100;
+  --l3: #f8b78a; --l3-ink: #772a00; --l3-bar: #e8590c;
+  --l4: #d6402a; --l4-ink: #ffffff; --l4-bar: #c4321c;
+  --sun: #c3e2f3; --sun-ink: #134a66; --sun-bar: #2f86b5;
+  --unk: #e6e6e6; --unk-ink: #444; --unk-bar: #999;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121814; --surface: #1b231e; --ink: #e6ebe5; --muted: #98a59b; --line: #2d3832;
+    --accent: #ff7a33;
+    --l0: #1d3322; --l0-ink: #a6d8ac; --l0-bar: #5cb565;
+    --l1: #37381b; --l1-ink: #e0de8c; --l1-bar: #c9c33c;
+    --l2: #4a380d; --l2-ink: #ffd27a; --l2-bar: #f0b429;
+    --l3: #582a11; --l3-ink: #ffc29a; --l3-bar: #ff7a33;
+    --l4: #a8301c; --l4-ink: #ffffff; --l4-bar: #ff5a3c;
+    --sun: #16374a; --sun-ink: #a9dcf5; --sun-bar: #4fb0e3;
+    --unk: #2b2b2b; --unk-ink: #ccc; --unk-bar: #777;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121814; --surface: #1b231e; --ink: #e6ebe5; --muted: #98a59b; --line: #2d3832;
+  --accent: #ff7a33;
+  --l0: #1d3322; --l0-ink: #a6d8ac; --l0-bar: #5cb565;
+  --l1: #37381b; --l1-ink: #e0de8c; --l1-bar: #c9c33c;
+  --l2: #4a380d; --l2-ink: #ffd27a; --l2-bar: #f0b429;
+  --l3: #582a11; --l3-ink: #ffc29a; --l3-bar: #ff7a33;
+  --l4: #a8301c; --l4-ink: #ffffff; --l4-bar: #ff5a3c;
+  --sun: #16374a; --sun-ink: #a9dcf5; --sun-bar: #4fb0e3;
+  --unk: #2b2b2b; --unk-ink: #ccc; --unk-bar: #777;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+a { color: var(--accent); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 16px 16px 64px; display: grid; gap: 22px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: .01em; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.2rem; }
+p { margin: 0; max-width: 70ch; }
+.muted { color: var(--muted); }
+.small { font-size: .9rem; }
+button, input { font: inherit; }
+
+header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.mark { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); position: relative; flex: none; }
+.mark::after { content: ""; position: absolute; left: 13px; top: 6px; width: 8px; height: 22px; border-radius: 2px; background: var(--accent-ink); }
+.brand h1 { font-size: 1.9rem; line-height: 1; }
+.brand p { font-size: .9rem; color: var(--muted); }
+.toplinks { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.home { font-size: .85rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+.home:hover { color: var(--ink); text-decoration: underline; }
+.chip { font-size: .8rem; font-weight: 700; border: 1px solid var(--line); background: var(--surface); padding: 4px 10px; border-radius: 999px; color: var(--muted); }
+
+/* Search */
+.search { position: relative; display: grid; gap: 8px; }
+.search label { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; }
+.search input { width: 100%; padding: 12px 14px; font-size: 1.1rem; border: 2px solid var(--ink); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.search input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sugg { position: absolute; top: 100%; left: 0; right: 0; z-index: 10; margin: 4px 0 0; padding: 4px; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.15); display: none; max-height: 340px; overflow-y: auto; }
+.sugg.open { display: block; }
+.sugg li { padding: 8px 10px; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; gap: 10px; }
+.sugg li[aria-selected="true"], .sugg li:hover { background: var(--bg); }
+.sugg .k { font-size: .78rem; color: var(--muted); white-space: nowrap; }
+.sugg .empty { cursor: default; color: var(--muted); }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.qbtn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 12px; font-size: .88rem; cursor: pointer; }
+.qbtn:hover, .qbtn[aria-pressed="true"] { border-color: var(--ink); }
+.btn { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 600; }
+.btn:hover { border-color: var(--ink); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn:focus-visible, .qbtn:focus-visible, .row:focus-visible, .day:focus-visible, .seg button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Subject panel */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 16px; }
+.ptitle { display: grid; gap: 2px; }
+.ptitle h2 { font-size: 2rem; line-height: 1.05; }
+.route { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: .9rem; }
+.route .arrow { color: var(--muted); }
+.headline { border-radius: 12px; padding: 14px 16px; display: grid; gap: 4px; }
+.headline .d { font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; opacity: .85; }
+.headline .v { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; line-height: 1.1; }
+.headline ul { margin: 4px 0 0; padding-left: 18px; }
+.sections { display: grid; gap: 6px; }
+.secrow { display: grid; grid-template-columns: 6px 1fr auto; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px 6px 0; overflow: hidden; }
+.secrow .bar { align-self: stretch; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.seg button { border: 0; background: var(--bg); color: var(--ink); padding: 8px 14px; cursor: pointer; font-weight: 700; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.range[hidden] { display: none; }
+.range { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.range label { font-size: .9rem; font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+input[type=date] { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 5px 8px; }
+.summary { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+
+.months { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.month { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--surface); }
+.month h3 { font-size: 1.05rem; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
+.month h3 small { font-family: var(--font-body); font-size: .72rem; color: var(--muted); font-weight: 600; }
+.grid7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.dow { font-size: .65rem; text-align: center; color: var(--muted); font-weight: 700; }
+.day { aspect-ratio: 1; border: 0; border-radius: 4px; font: 700 .78rem/1 var(--font-body); font-variant-numeric: tabular-nums; cursor: pointer; padding: 0; position: relative; }
+.day.blank { background: transparent; cursor: default; }
+.day.today { box-shadow: inset 0 0 0 2px var(--ink); }
+.day.sel { outline: 3px solid var(--ink); outline-offset: 1px; }
+.day.out { opacity: .28; }
+.day.proj::after { content: ""; position: absolute; top: 3px; right: 3px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .55; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .82rem; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--bg); font-size: .9rem; }
+tr:last-child td { border-bottom: 0; }
+td.dt { white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+tr.pick { cursor: pointer; }
+tr.pick:hover td { background: var(--bg); }
+
+.c0 { background: var(--l0); color: var(--l0-ink); } .b0 { background: var(--l0-bar); }
+.c1 { background: var(--l1); color: var(--l1-ink); } .b1 { background: var(--l1-bar); }
+.c2 { background: var(--l2); color: var(--l2-ink); } .b2 { background: var(--l2-bar); }
+.c3 { background: var(--l3); color: var(--l3-ink); } .b3 { background: var(--l3-bar); }
+.c4 { background: var(--l4); color: var(--l4-ink); } .b4 { background: var(--l4-bar); }
+.cS { background: var(--sun); color: var(--sun-ink); } .bS { background: var(--sun-bar); }
+.cSP { background: linear-gradient(135deg, var(--sun) 0 62%, var(--accent) 62% 100%); color: var(--sun-ink); }
+.cU { background: var(--unk); color: var(--unk-ink); } .bU { background: var(--unk-bar); }
+
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 6px; }
+.row { display: grid; grid-template-columns: 6px 1fr auto; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px 8px 0; cursor: pointer; text-align: left; color: var(--ink); width: 100%; overflow: hidden; }
+.row .bar { align-self: stretch; }
+.row .nm { font-weight: 700; line-height: 1.25; }
+.row .mg { font-size: .8rem; color: var(--muted); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 10px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+textarea { width: 100%; min-height: 80px; font: .78rem/1.4 ui-monospace, monospace; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); padding: 8px; }
+.cal-links { display: grid; gap: 8px; }
+.cal-links a { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--ink); background: var(--bg); }
+.cal-links a span:last-child { color: var(--accent); font-weight: 700; white-space: nowrap; }
+footer { font-size: .85rem; color: var(--muted); display: grid; gap: 6px; }
+footer ul { margin: 0; padding-left: 18px; }
+@media (prefers-reduced-motion: no-preference) { .row, .day { transition: transform .08s; } .day:hover:not(.blank) { transform: scale(1.08); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"></div>
+    <div>
+      <h1>Mast Year</h1>
+      <p>When is hunting allowed where you hike? Frederick &amp; Washington Counties, MD</p>
+    </div>
+  </div>
+  <div class="toplinks"><a class="home" href="../../">← the-observatory</a><span class="chip">Unofficial · verified <span id="verified"></span></span></div>
+</header>
+
+<div class="search" role="search">
+  <label for="q">Search a trail, park or area</label>
+  <input id="q" type="text" autocomplete="off" placeholder="Try “Catoctin Trail”, “Annapolis Rock” or “Watershed”" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+  <ul class="sugg" id="sugg" role="listbox"></ul>
+  <div class="quick" id="quick" aria-label="Popular"></div>
+</div>
+
+<section class="panel" id="panel" aria-live="polite">
+  <div class="ptitle" id="ptitle"></div>
+  <div class="headline" id="dayStatus"></div>
+  <div class="sections" id="sections"></div>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Dates to show">
+      <button type="button" id="modeSeason" aria-pressed="true">Full season</button>
+      <button type="button" id="modeRange" aria-pressed="false">Specific dates</button>
+    </div>
+    <div class="range" id="rangeBox" hidden>
+      <label>From <input type="date" id="from"></label>
+      <label>To <input type="date" id="to"></label>
+      <button class="qbtn" type="button" data-q="weekend">This weekend</button>
+      <button class="qbtn" type="button" data-q="7">Next 7 days</button>
+      <button class="qbtn" type="button" data-q="30">Next 30 days</button>
+    </div>
+  </div>
+
+  <div class="summary" id="summary"></div>
+  <div class="legend">
+    <span><i class="sw c4"></i>Avoid: firearms</span>
+    <span><i class="sw c3"></i>High: muzzleloader</span>
+    <span><i class="sw c2"></i>Caution: archery or turkey</span>
+    <span><i class="sw c1"></i>Low: small game</span>
+    <span><i class="sw c0"></i>Clear or no hunting</span>
+    <span><i class="sw cS"></i>Sunday: closed to hunting</span>
+    <span><i class="sw cSP"></i>Sunday: deer hunting on private land</span>
+  </div>
+  <div id="rangeTable"></div>
+  <div class="months" id="months"></div>
+
+  <div class="controls">
+    <button class="btn primary" type="button" id="placeIcs">Download this calendar (.ics)</button>
+    <button class="btn" type="button" id="placeIcsCopy">Copy calendar file</button>
+    <span class="small muted" id="icsMsg"></span>
+  </div>
+</section>
+
+<section aria-label="Other places">
+  <h2 id="othersTitle">Other places that day</h2>
+  <p class="small muted" style="margin:4px 0 10px">Click one to see its calendar.</p>
+  <div class="list" id="list"></div>
+</section>
+
+<div class="cols">
+  <section class="card" aria-label="Region calendar">
+    <h2>The whole region on your calendar</h2>
+    <p class="small">Add the key windows to Google Calendar with one tap each:</p>
+    <div class="cal-links" id="gcal"></div>
+    <p class="small">For every date in one file, <span id="icsDl">download <a href="mast-year-frederick.ics">mast-year-frederick.ics</a>, or </span>copy the region file and save it as a file ending in <code>.ics</code>.</p>
+    <button class="btn" type="button" id="copyRegion">Copy region calendar file</button>
+  </section>
+  <section class="card" aria-label="About">
+    <h2>How this works</h2>
+    <p class="small">Mast Year combines three things the state publishes separately: <strong>season dates</strong>, <strong>which land allows hunting on which days</strong>, and <strong>Sunday exceptions</strong>. For a trail, it checks each section and shows the worst one. Statuses say whether hunting is <em>permitted</em>. They don't promise anyone's safety. Wear blaze orange from September through January, and in spring turkey season.</p>
+    <p class="small"><strong>Why “Mast Year”?</strong> A mast year is a fall with a heavy acorn crop. It shapes where deer go, and so where hunters go.</p>
+    <p class="small"><strong>Known limits:</strong> Frederick County's Sunday dates are inferred from DNR's Sunday table. Every 2027–28 date comes from DNR's proposed schedule. National Park Service deer-reduction closures are announced separately, so use each park's alerts link.</p>
+    <p class="small"><strong>Missing a trail, or see something wrong?</strong> <span id="feedback">Tell the maintainer.</span></p>
+  </section>
+</div>
+
+<footer>
+  <strong>Sources</strong>
+  <ul id="sources"></ul>
+  <p>Not affiliated with Maryland DNR or the National Park Service. Always confirm with the official rules.</p>
+</footer>
+</div>
+
+<script>
+const DATA = {"meta": {"region": "Frederick & Washington Counties, Maryland", "season": "2026-27 (confirmed) + 2027-28 (DNR proposed)", "verified": "2026-11-18", "lat": 39.414, "lon": -77.41, "name": "Mast Year", "slug": "mast-year", "homeUrl": "../../", "homeLabel": "the-observatory"}, "levels": [{"name": "Clear", "verdict": "No significant hunting seasons"}, {"name": "Low", "verdict": "Small game and waterfowl only"}, {"name": "Caution", "verdict": "Bowhunters or turkey hunters out"}, {"name": "High", "verdict": "Muzzleloader hunters out"}, {"name": "Avoid", "verdict": "Firearms deer season"}], "seasons": [["2026-09-05", "2027-02-28", 1, "Squirrel season", false, "AB", false], ["2026-11-07", "2027-02-28", 1, "Rabbit season", false, "AB", false], ["2026-10-03", "2026-12-31", 1, "Ruffed grouse season", false, "AB", false], ["2026-11-21", "2026-11-27", 1, "Resident Canada geese (fields and water)", false, "AB", false], ["2026-12-15", "2027-03-10", 1, "Resident Canada geese (fields and water)", false, "AB", false], ["2026-12-19", "2027-01-09", 1, "Mourning dove (mostly farm fields)", false, "AB", false], ["2026-10-25", "2026-11-27", 2, "Deer archery", false, "AB", true], ["2026-12-14", "2026-12-18", 2, "Deer archery", false, "AB", true], ["2027-01-03", "2027-01-07", 2, "Deer archery", false, "AB", true], ["2027-01-08", "2027-01-10", 2, "Deer archery (Region A)", false, "A", true], ["2027-01-11", "2027-01-31", 2, "Deer archery", false, "AB", true], ["2027-01-21", "2027-01-23", 2, "Winter turkey (statewide)", false, "AB", true], ["2027-02-01", "2027-02-03", 2, "Primitive deer days (longbow, flintlock)", false, "AB", true], ["2027-04-17", "2027-04-17", 2, "Junior spring turkey hunt", false, "AB", true], ["2027-04-19", "2027-05-10", 2, "Spring turkey: shooting ends at noon, so afternoons are clear", false, "AB", true], ["2027-05-11", "2027-05-24", 2, "Spring turkey (all day)", false, "AB", true], ["2026-12-19", "2027-01-02", 3, "Deer muzzleloader", false, "AB", true], ["2026-11-28", "2026-12-12", 4, "Deer firearms season", false, "AB", true], ["2027-01-08", "2027-01-10", 4, "Deer firearms, late segment (Region B)", false, "B", true], ["2027-09-04", "2028-02-29", 1, "Squirrel season", true, "AB", false], ["2027-10-02", "2027-12-31", 1, "Ruffed grouse season", true, "AB", false], ["2027-11-06", "2028-02-29", 1, "Rabbit season", true, "AB", false], ["2027-09-10", "2027-10-20", 2, "Deer archery", true, "AB", true], ["2027-10-24", "2027-11-26", 2, "Deer archery", true, "AB", true], ["2027-12-13", "2027-12-17", 2, "Deer archery", true, "AB", true], ["2027-10-21", "2027-10-23", 3, "Deer muzzleloader", true, "AB", true], ["2027-10-25", "2027-10-30", 3, "Antlerless muzzleloader (Region B) and black bear (permit holders)", true, "B", true], ["2027-12-18", "2028-01-01", 3, "Deer muzzleloader", true, "AB", true], ["2027-11-27", "2027-12-11", 4, "Deer firearms season", true, "AB", true]], "frederickPrivateSundays": {"2026-10-04": "archery", "2026-10-11": "archery", "2026-10-18": "archery", "2026-10-25": "archery", "2026-11-01": "archery", "2026-11-08": "archery", "2026-11-15": "junior hunt / archery", "2026-11-22": "archery", "2026-11-29": "firearms", "2026-12-06": "firearms", "2026-12-20": "muzzleloader", "2026-12-27": "muzzleloader", "2027-01-03": "archery", "2027-01-10": "firearms", "2027-10-03": "archery", "2027-10-10": "archery", "2027-10-17": "archery", "2027-10-24": "archery", "2027-10-31": "archery", "2027-11-07": "archery", "2027-11-14": "junior hunt / archery", "2027-11-21": "archery", "2027-11-28": "firearms", "2027-12-05": "firearms", "2027-12-19": "muzzleloader", "2027-12-26": "muzzleloader"}, "places": [{"id": "catoctin-np", "name": "Catoctin Mountain Park", "manager": "National Park Service", "county": "Frederick", "region": "B", "kind": "none", "nps": true, "summary": "Hunting is never allowed. This is the best Monday–Saturday option during rifle season.", "notes": ["The Park Service shoots deer here in winter and temporarily closes parts of the park while it does. Closures are posted on the park's alerts page."], "links": [["Park alerts", "https://www.nps.gov/cato/planyourvisit/conditions.htm"], ["Deer management FAQ", "https://www.nps.gov/cato/learn/nature/deer-management-frequently-asked-questions.htm"]], "aliases": ["Chimney Rock", "Wolf Rock", "Hog Rock", "Thurmont Vista", "Catoctin National Park"]}, {"id": "gambrill", "name": "Gambrill State Park", "manager": "Maryland Park Service", "county": "Frederick", "region": "B", "kind": "none", "summary": "No hunting. The High Knob and Rock Run trails are clear all season.", "notes": ["The blue-blazed Catoctin Trail leaves Gambrill heading north into the Frederick Watershed, which is hunted."], "links": [["Maryland Park Service hunting program", "https://dnr.maryland.gov/publiclands/Documents/MPS_HuntingProgram.pdf"]], "aliases": ["High Knob", "Yellow Poplar Trail", "Black Locust Trail", "Rock Run"]}, {"id": "watershed", "name": "Frederick Municipal Forest (Watershed)", "manager": "City of Frederick / DNR Cooperative Wildlife Management Area", "county": "Frederick", "region": "B", "kind": "hunted", "sunday": "closed", "summary": "7,000+ acres hunted for deer, turkey, squirrel and grouse, Monday–Saturday. Includes the middle section of the Catoctin Trail.", "notes": ["No hunting on Sundays. Frederick County opens no public land to Sunday hunting."], "links": [["Frederick City Watershed CWMA", "https://dnr.maryland.gov/wildlife/Pages/publiclands/western/fcw_cwma.aspx"]], "aliases": ["Frederick Watershed", "Municipal Forest", "City Watershed", "Gambrill Park Road"]}, {"id": "cunningham", "name": "Cunningham Falls State Park", "manager": "Maryland Park Service", "county": "Frederick", "region": "B", "kind": "hunted", "sunday": "closed", "summary": "4,400 acres of wildlands are hunted Monday–Saturday, including about 9 miles of the Catoctin Trail.", "notes": ["The lake, the falls trail and the campgrounds are not in the hunting area. Check the hunting map.", "State law bans hunting in all state parks on Sundays."], "links": [["Cunningham Falls hunting map", "https://dnr.maryland.gov/publiclands/documents/CFSP_HuntingMap.pdf"]], "aliases": ["Cunningham Falls", "Hunting Creek Lake", "Manor Area", "Houck Area"]}, {"id": "south-mountain", "name": "South Mountain State Park / Appalachian Trail", "manager": "Maryland Park Service", "county": "Washington", "region": "B", "kind": "hunted", "sunday": "closed", "summary": "Two hunting areas, open Monday–Saturday. Hunters can't shoot within 150 yards of the AT, but they can walk it to reach the hunting areas.", "notes": ["State law bans hunting in all state parks on Sundays."], "links": [["South Mountain hunting rules", "https://dnr.maryland.gov/publiclands/Pages/western/SouthMountain/Hunting.aspx"]], "aliases": ["Annapolis Rock", "Black Rock Cliff", "South Mountain"]}, {"id": "wash-monument", "name": "Washington Monument State Park", "manager": "Maryland Park Service", "county": "Washington", "region": "B", "kind": "none", "summary": "No hunting. A short AT section and the monument trail are clear.", "notes": ["It's surrounded by South Mountain State Park land, which is hunted Monday–Saturday."], "links": [["Maryland Park Service hunting program", "https://dnr.maryland.gov/publiclands/Documents/MPS_HuntingProgram.pdf"]], "aliases": ["Washington Monument"]}, {"id": "gathland", "name": "Gathland State Park", "manager": "Maryland Park Service", "county": "Frederick/Washington", "region": "B", "kind": "none", "summary": "No hunting. A good starting point for AT walks.", "notes": ["The AT north and south of Gathland passes through hunted South Mountain State Park land."], "links": [["Maryland Park Service hunting program", "https://dnr.maryland.gov/publiclands/Documents/MPS_HuntingProgram.pdf"]], "aliases": ["Crampton Gap", "War Correspondents Arch"]}, {"id": "greenbrier", "name": "Greenbrier State Park", "manager": "Maryland Park Service", "county": "Washington", "region": "B", "kind": "hunted", "sunday": "closed", "summary": "500 acres are hunted Monday–Saturday. The lake area is not.", "notes": ["State law bans hunting in all state parks on Sundays."], "links": [["Maryland Park Service hunting program", "https://dnr.maryland.gov/publiclands/Documents/MPS_HuntingProgram.pdf"]], "aliases": ["Greenbrier Lake"]}, {"id": "monocacy-nrma", "name": "Monocacy Natural Resources Management Area", "manager": "Maryland DNR", "county": "Frederick/Montgomery", "region": "B", "kind": "hunted", "sunday": "closed", "summary": "1,800 acres off Park Mills Rd are hunted in every season with every weapon, including rifles during firearms season. Monday–Saturday.", "notes": ["Night coyote hunting is also permitted here."], "links": [["Monocacy NRMA", "https://dnr.maryland.gov/publiclands/Pages/parkmaps/monocacy_map.aspx"]], "aliases": ["Park Mills Road", "Monocacy NRMA", "Monocacy River trails"]}, {"id": "candocanal", "name": "C&O Canal towpath", "manager": "National Park Service", "county": "Frederick/Washington", "region": "B", "kind": "none", "nps": true, "summary": "No hunting in the park. A flat, reliable option during rifle season.", "notes": ["Private and state land border the towpath, so you may hear shots."], "links": [["C&O Canal alerts", "https://www.nps.gov/choh/planyourvisit/conditions.htm"]], "aliases": ["C&O Canal", "Towpath", "Point of Rocks", "Brunswick", "Monocacy Aqueduct"]}, {"id": "monocacy-nb", "name": "Monocacy National Battlefield", "manager": "National Park Service", "county": "Frederick", "region": "B", "kind": "none", "nps": true, "summary": "No hunting. The Park Service reduces deer here from winter through early spring.", "notes": ["Trails may close during deer reduction. Check alerts before you go."], "links": [["Deer management", "https://www.nps.gov/mono/learn/management/white-tailed-deer-management.htm"]], "aliases": ["Monocacy Battlefield", "Gambrill House", "Worthington Farm"]}, {"id": "antietam", "name": "Antietam National Battlefield", "manager": "National Park Service", "county": "Washington", "region": "B", "kind": "none", "nps": true, "summary": "No hunting. Watch for winter deer-reduction closures.", "notes": [], "links": [["Park alerts", "https://www.nps.gov/anti/planyourvisit/conditions.htm"]], "aliases": ["Antietam", "Sharpsburg"]}, {"id": "md-heights", "name": "Maryland Heights (Harpers Ferry NHP)", "manager": "National Park Service", "county": "Washington", "region": "B", "kind": "none", "nps": true, "summary": "No hunting inside the park boundary.", "notes": [], "links": [["Park alerts", "https://www.nps.gov/hafe/planyourvisit/conditions.htm"]], "aliases": ["Harpers Ferry", "Maryland Heights Overlook"]}, {"id": "indian-springs", "name": "Indian Springs WMA", "manager": "Maryland DNR", "county": "Washington", "region": "A", "kind": "hunted", "sunday": "open", "summary": "A public wildlife management area hunted in all seasons, and one of the few public lands near Frederick open to hunting on Sundays.", "notes": ["It's in Deer Region A, so Jan 8–10 is archery here, not firearms.", "Sunday deer, turkey, small game and furbearer hunting are all allowed on designated public land in western Washington County."], "links": [["Sunday deer hunting table", "https://www.eregulations.com/maryland/hunting/sunday-deer-hunting/"]], "aliases": ["Indian Springs"]}, {"id": "sugarloaf", "name": "Sugarloaf Mountain", "manager": "Stronghold, Inc. (private)", "county": "Frederick", "region": "B", "kind": "unknown", "summary": "Privately owned and open to the public. Its hunting policy isn't verified here.", "notes": ["Check Stronghold's website or the trailhead postings before going in late fall."], "links": [], "aliases": ["Sugarloaf", "Stronghold"]}], "sources": [["MD DNR Hunting Seasons Calendar 2026–27", "https://dnr.maryland.gov/wildlife/Documents/Hunting-Seasons-Calendar.pdf"], ["MD DNR 2026–2028 Regulation Proposals (2027–28 dates)", "https://dnr.maryland.gov/wildlife/Documents/2026-2028-Regulation-Proposals.pdf"], ["Sunday Deer Hunting 2026–27 (MD Guide to Hunting & Trapping)", "https://www.eregulations.com/maryland/hunting/sunday-deer-hunting/"], ["Maryland Park Service hunting program by park", "https://dnr.maryland.gov/publiclands/Documents/MPS_HuntingProgram.pdf"], ["Maryland 2026 Ch. 421 (HB 1063): Sunday hunting changes", "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_421_hb1063e.pdf"], ["DNR: 2026–27 migratory bird seasons", "https://news.maryland.gov/dnr/2026/08/31/maryland-migratory-game-bird-hunting-seasons-begin-for-2026-2027/"]], "trails": [{"id": "catoctin-trail", "name": "Catoctin Trail (27 mi, Gambrill to Catoctin Mountain Park)", "aliases": ["Catoctin Trail", "blue-blazed Catoctin Trail"], "sections": ["gambrill", "watershed", "cunningham", "catoctin-np"], "note": "It runs south to north through four managers. The Watershed and Cunningham Falls sections are hunted. The Gambrill and Catoctin Mountain Park ends are not."}, {"id": "at-maryland", "name": "Appalachian Trail in Maryland (41 mi)", "aliases": ["Appalachian Trail", "AT", "A.T.", "Weverton Cliffs", "Pen Mar"], "sections": ["candocanal", "gathland", "south-mountain", "wash-monument", "greenbrier"], "note": "Hunters can't shoot within 150 yards of the AT, but it crosses hunted state park land. The towpath, Gathland and Washington Monument sections have no hunting."}]};
+const REGION_ICS = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Mast Year//Frederick MD//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nX-WR-CALNAME:Mast Year - Frederick hunting seasons\r\nX-WR-CALDESC:Unofficial hiker calendar of Maryland hunting seasons for Fred\r\n erick & Washington Counties (Region B). Confirm with Maryland DNR.\r\nREFRESH-INTERVAL;VALUE=DURATION:P1D\r\nX-PUBLISHED-TTL:P1D\r\nBEGIN:VEVENT\r\nUID:mast-year-season-6-2026-10-25@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20261025\r\nDTEND;VALUE=DATE:20261128\r\nSUMMARY:[CAUTION] Deer archery\r\nDESCRIPTION:Bowhunters or turkey hunters may be out. Hunted public land is \r\n open to hikers: wear blaze orange and stay on trails. Sundays: no hunting \r\n on state park or Frederick County public land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-7-2026-12-14@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20261214\r\nDTEND;VALUE=DATE:20261219\r\nSUMMARY:[CAUTION] Deer archery\r\nDESCRIPTION:Bowhunters or turkey hunters may be out. Hunted public land is \r\n open to hikers: wear blaze orange and stay on trails. Sundays: no hunting \r\n on state park or Frederick County public land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-8-2027-01-03@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20270103\r\nDTEND;VALUE=DATE:20270108\r\nSUMMARY:[CAUTION] Deer archery\r\nDESCRIPTION:Bowhunters or turkey hunters may be out. Hunted public land is \r\n open to hikers: wear blaze orange and stay on trails. Sundays: no hunting \r\n on state park or Frederick County public land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-10-2027-01-11@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20270111\r\nDTEND;VALUE=DATE:20270201\r\nSUMMARY:[CAUTION] Deer archery\r\nDESCRIPTION:Bowhunters or turkey hunters may be out. Hunted public land is \r\n open to hikers: wear blaze orange and stay on trails. Sundays: no hunting \r\n on state park or Frederick County public land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-11-2027-01-21@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20270121\r\nDTEND;VALUE=DATE:20270124\r\nSUMMARY:[CAUTION] Winter turkey (statewide)\r\nDESCRIPTION:Bowhunters or turkey hunters may be out. Hunted public land is \r\n open to hikers: wear blaze orange and stay on trails. Sundays: no hunting \r\n on state park or Frederick County public land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-12-2027-02-01@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20270201\r\nDTEND;VALUE=DATE:20270204\r\nSUMMARY:[CAUTION] Primitive deer days (longbow\\, flintlock)\r\nDESCRIPTION:Bowhunters or turkey hunters may be out. Hunted public land is \r\n open to hikers: wear blaze orange and stay on trails. Sundays: no hunting \r\n on state park or Frederick County public land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-13-2027-04-17@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20270417\r\nDTEND;VALUE=DATE:20270418\r\nSUMMARY:[CAUTION] Junior spring turkey hunt\r\nDESCRIPTION:Bowhunters or turkey hunters may be out. Hunted public land is \r\n open to hikers: wear blaze orange and stay on trails. Sundays: no hunting \r\n on state park or Frederick County public land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-14-2027-04-19@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20270419\r\nDTEND;VALUE=DATE:20270511\r\nSUMMARY:[CAUTION] Spring turkey: shooting ends at noon\\, so afternoons are \r\n clear\r\nDESCRIPTION:Bowhunters or turkey hunters may be out. Hunted public land is \r\n open to hikers: wear blaze orange and stay on trails. Sundays: no hunting \r\n on state park or Frederick County public land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-15-2027-05-11@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20270511\r\nDTEND;VALUE=DATE:20270525\r\nSUMMARY:[CAUTION] Spring turkey (all day)\r\nDESCRIPTION:Bowhunters or turkey hunters may be out. Hunted public land is \r\n open to hikers: wear blaze orange and stay on trails. Sundays: no hunting \r\n on state park or Frederick County public land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-16-2026-12-19@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20261219\r\nDTEND;VALUE=DATE:20270103\r\nSUMMARY:[HIGH] Deer muzzleloader\r\nDESCRIPTION:Muzzleloader deer season. Expect gunshots. Consider no-hunting \r\n parks (Catoctin Mountain Park\\, Gambrill SP\\, C&O Canal) Mon-Sat. Sundays:\r\n  no hunting on state park or Frederick County public land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-17-2026-11-28@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20261128\r\nDTEND;VALUE=DATE:20261213\r\nSUMMARY:[AVOID] Deer firearms season\r\nDESCRIPTION:Firearms deer season\\, the riskiest days to hike. Avoid hunted \r\n public land Mon-Sat\\; use no-hunting parks or hike on Sunday. Sundays: no \r\n hunting on state park or Frederick County public land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-18-2027-01-08@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20270108\r\nDTEND;VALUE=DATE:20270111\r\nSUMMARY:[AVOID] Deer firearms\\, late segment (Region B)\r\nDESCRIPTION:Firearms deer season\\, the riskiest days to hike. Avoid hunted \r\n public land Mon-Sat\\; use no-hunting parks or hike on Sunday. Sundays: no \r\n hunting on state park or Frederick County public land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-22-2027-09-10@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20270910\r\nDTEND;VALUE=DATE:20271021\r\nSUMMARY:[CAUTION] Deer archery (proposed)\r\nDESCRIPTION:Bowhunters or turkey hunters may be out. Hunted public land is \r\n open to hikers: wear blaze orange and stay on trails. Sundays: no hunting \r\n on state park or Frederick County public land. Dates are DNR proposals\\; c\r\n onfirm before relying on them.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-23-2027-10-24@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271024\r\nDTEND;VALUE=DATE:20271127\r\nSUMMARY:[CAUTION] Deer archery (proposed)\r\nDESCRIPTION:Bowhunters or turkey hunters may be out. Hunted public land is \r\n open to hikers: wear blaze orange and stay on trails. Sundays: no hunting \r\n on state park or Frederick County public land. Dates are DNR proposals\\; c\r\n onfirm before relying on them.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-24-2027-12-13@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271213\r\nDTEND;VALUE=DATE:20271218\r\nSUMMARY:[CAUTION] Deer archery (proposed)\r\nDESCRIPTION:Bowhunters or turkey hunters may be out. Hunted public land is \r\n open to hikers: wear blaze orange and stay on trails. Sundays: no hunting \r\n on state park or Frederick County public land. Dates are DNR proposals\\; c\r\n onfirm before relying on them.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-25-2027-10-21@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271021\r\nDTEND;VALUE=DATE:20271024\r\nSUMMARY:[HIGH] Deer muzzleloader (proposed)\r\nDESCRIPTION:Muzzleloader deer season. Expect gunshots. Consider no-hunting \r\n parks (Catoctin Mountain Park\\, Gambrill SP\\, C&O Canal) Mon-Sat. Sundays:\r\n  no hunting on state park or Frederick County public land. Dates are DNR p\r\n roposals\\; confirm before relying on them.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-26-2027-10-25@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271025\r\nDTEND;VALUE=DATE:20271031\r\nSUMMARY:[HIGH] Antlerless muzzleloader (Region B) and black bear (permit ho\r\n lders) (proposed)\r\nDESCRIPTION:Muzzleloader deer season. Expect gunshots. Consider no-hunting \r\n parks (Catoctin Mountain Park\\, Gambrill SP\\, C&O Canal) Mon-Sat. Sundays:\r\n  no hunting on state park or Frederick County public land. Dates are DNR p\r\n roposals\\; confirm before relying on them.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-27-2027-12-18@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271218\r\nDTEND;VALUE=DATE:20280102\r\nSUMMARY:[HIGH] Deer muzzleloader (proposed)\r\nDESCRIPTION:Muzzleloader deer season. Expect gunshots. Consider no-hunting \r\n parks (Catoctin Mountain Park\\, Gambrill SP\\, C&O Canal) Mon-Sat. Sundays:\r\n  no hunting on state park or Frederick County public land. Dates are DNR p\r\n roposals\\; confirm before relying on them.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-season-28-2027-11-27@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271127\r\nDTEND;VALUE=DATE:20271212\r\nSUMMARY:[AVOID] Deer firearms season (proposed)\r\nDESCRIPTION:Firearms deer season\\, the riskiest days to hike. Avoid hunted \r\n public land Mon-Sat\\; use no-hunting parks or hike on Sunday. Sundays: no \r\n hunting on state park or Frederick County public land. Dates are DNR propo\r\n sals\\; confirm before relying on them.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2026-10-04@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20261004\r\nDTEND;VALUE=DATE:20261005\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (archery)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2026-10-11@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20261011\r\nDTEND;VALUE=DATE:20261012\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (archery)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2026-10-18@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20261018\r\nDTEND;VALUE=DATE:20261019\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (archery)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2026-10-25@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20261025\r\nDTEND;VALUE=DATE:20261026\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (archery)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2026-11-01@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20261101\r\nDTEND;VALUE=DATE:20261102\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (archery)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2026-11-08@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20261108\r\nDTEND;VALUE=DATE:20261109\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (archery)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2026-11-15@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20261115\r\nDTEND;VALUE=DATE:20261116\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (junior h\r\n unt / archery)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2026-11-22@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20261122\r\nDTEND;VALUE=DATE:20261123\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (archery)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2026-11-29@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20261129\r\nDTEND;VALUE=DATE:20261130\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (firearms\r\n )\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2026-12-06@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20261206\r\nDTEND;VALUE=DATE:20261207\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (firearms\r\n )\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2026-12-20@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20261220\r\nDTEND;VALUE=DATE:20261221\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (muzzlelo\r\n ader)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2026-12-27@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20261227\r\nDTEND;VALUE=DATE:20261228\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (muzzlelo\r\n ader)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2027-01-03@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20270103\r\nDTEND;VALUE=DATE:20270104\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (archery)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2027-01-10@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20270110\r\nDTEND;VALUE=DATE:20270111\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (firearms\r\n )\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2027-10-03@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271003\r\nDTEND;VALUE=DATE:20271004\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (archery)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land. Tentative for 2027-28.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2027-10-10@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271010\r\nDTEND;VALUE=DATE:20271011\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (archery)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land. Tentative for 2027-28.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2027-10-17@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271017\r\nDTEND;VALUE=DATE:20271018\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (archery)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land. Tentative for 2027-28.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2027-10-24@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271024\r\nDTEND;VALUE=DATE:20271025\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (archery)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land. Tentative for 2027-28.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2027-10-31@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271031\r\nDTEND;VALUE=DATE:20271101\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (archery)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land. Tentative for 2027-28.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2027-11-07@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271107\r\nDTEND;VALUE=DATE:20271108\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (archery)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land. Tentative for 2027-28.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2027-11-14@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271114\r\nDTEND;VALUE=DATE:20271115\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (junior h\r\n unt / archery)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land. Tentative for 2027-28.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2027-11-21@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271121\r\nDTEND;VALUE=DATE:20271122\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (archery)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land. Tentative for 2027-28.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2027-11-28@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271128\r\nDTEND;VALUE=DATE:20271129\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (firearms\r\n )\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land. Tentative for 2027-28.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2027-12-05@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271205\r\nDTEND;VALUE=DATE:20271206\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (firearms\r\n )\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land. Tentative for 2027-28.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2027-12-19@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271219\r\nDTEND;VALUE=DATE:20271220\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (muzzlelo\r\n ader)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land. Tentative for 2027-28.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mast-year-sunday-2027-12-26@mast-year\r\nDTSTAMP:20261202T142243Z\r\nDTSTART;VALUE=DATE:20271226\r\nDTEND;VALUE=DATE:20271227\r\nSUMMARY:Sunday: public land closed to hunting\\; private-land deer (muzzlelo\r\n ader)\r\nDESCRIPTION:Frederick County allows Sunday deer hunting on private land onl\r\n y. Wear orange where trails border private land. Tentative for 2027-28.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting publicly.
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, "0");
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const fromIso = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+  const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const fmtLong = d => d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  const fmtShort = d => d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const nyToday = () => {
+    try { return fromIso(new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())); }
+    catch (e) { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+  };
+  const LV = DATA.levels;
+  const PLACES = Object.fromEntries(DATA.places.map(p => [p.id, p]));
+  const TRAILS = Object.fromEntries(DATA.trails.map(t => [t.id, t]));
+
+  // ---------- Season engine ----------
+  function regionLevel(di, region) {
+    const act = DATA.seasons.filter(s => di >= s[0] && di <= s[1] && (s[5] === "AB" || s[5] === region));
+    return { lvl: act.reduce((m, s) => Math.max(m, s[2]), 0), act, proj: act.some(s => s[4]) && di >= "2027-08-01", deer: act.some(s => s[6]) };
+  }
+  function privateSunday(place, di, deer) {
+    const c = place.county;
+    if (c.startsWith("Frederick") && DATA.frederickPrivateSundays[di]) return DATA.frederickPrivateSundays[di];
+    if ((c.includes("Washington") || c.includes("Montgomery")) && deer) return c.includes("Montgomery") ? "deer, often mornings only" : "deer";
+    return null;
+  }
+  const RANK = { c0: 0, cS: 0, cSP: 0.5, c1: 1, cU: 1.5, c2: 2, c3: 3, c4: 4 };
+  function placeStatus(place, d) {
+    const di = iso(d), sunday = d.getDay() === 0, r = regionLevel(di, place.region), b = [];
+    if (place.kind === "unknown") return { cls: "cU", bar: "bU", label: "Not verified", verdict: "Hunting policy not verified", bullets: [...place.notes], r };
+    if (place.kind === "none") {
+      if (r.lvl >= 3) b.push("Hunting is allowed on bordering land today, so you may hear shots. Stay inside the boundary.");
+      if (place.nps && (d.getMonth() >= 10 || d.getMonth() <= 2)) b.push("It's deer-reduction season for the Park Service, so check the alerts link for temporary closures.");
+      return { cls: "c0", bar: "b0", label: "No hunting", verdict: "No hunting allowed here", bullets: b, r };
+    }
+    if (sunday && place.sunday === "closed") {
+      const ps = privateSunday(place, di, r.deer);
+      if (ps) b.push(`Private land next to this area can be hunted today (${ps}). Wear orange near property lines.`);
+      return { cls: ps ? "cSP" : "cS", bar: "bS", label: "Sunday: closed", verdict: "No hunting here today (Sunday)", bullets: b, r };
+    }
+    if (sunday && place.sunday === "open" && r.lvl > 0) b.push("This is one of the public lands where Sunday hunting is allowed.");
+    [...new Set([...r.act].sort((a, z) => z[2] - a[2]).map(s => s[3]))].forEach(x => b.push(x));
+    if (r.lvl === 2) b.push("Hikers are fine here. Wear orange, go midday and stay on marked trails.");
+    if (r.lvl >= 3) b.push("Pick a no-hunting place or section, or come on Sunday.");
+    if (r.proj) b.push("Based on DNR's proposed 2027–28 dates.");
+    return { cls: "c" + r.lvl, bar: "b" + r.lvl, label: LV[r.lvl].name, verdict: LV[r.lvl].verdict, bullets: b, r };
+  }
+  // A subject is a place or a trail made of place sections.
+  function subjStatus(subj, d) {
+    if (subj.type === "place") return Object.assign(placeStatus(PLACES[subj.id], d), { sections: null });
+    const secs = subj.sections.map(id => ({ place: PLACES[id], s: placeStatus(PLACES[id], d) }));
+    const worst = secs.reduce((w, x) => RANK[x.s.cls] > RANK[w.s.cls] ? x : w, secs[0]);
+    const hunted = secs.filter(x => RANK[x.s.cls] >= 1);
+    let verdict;
+    if (!hunted.length) verdict = d.getDay() === 0 ? "No hunting on any section today (Sunday)" : "No hunting on any section today";
+    else verdict = `${worst.s.label}: hunting allowed on ${hunted.length} of ${secs.length} sections`;
+    const bullets = [...worst.s.bullets.filter(x => !/^Pick a/.test(x))];
+    const clear = secs.filter(x => RANK[x.s.cls] < 1).map(x => x.place.name);
+    if (hunted.length && clear.length) bullets.push(`No hunting today on: ${clear.join(", ")}.`);
+    return { cls: worst.s.cls, bar: worst.s.bar, label: hunted.length ? worst.s.label : (worst.s.cls === "cSP" ? "Sunday: closed" : "No hunting"), verdict, bullets, r: worst.s.r, sections: secs };
+  }
+
+  // ---------- Search ----------
+  const INDEX = [];
+  DATA.trails.forEach(t => INDEX.push({ type: "trail", id: t.id, name: t.name, terms: [t.name, ...t.aliases], kind: "Trail · " + t.sections.length + " sections" }));
+  DATA.places.forEach(p => INDEX.push({ type: "place", id: p.id, name: p.name, terms: [p.name, ...(p.aliases || [])], kind: p.manager }));
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  function search(q) {
+    const n = norm(q); if (!n) return INDEX.slice(0, 8).map(e => ({ e, hit: null }));
+    const words = n.split(" ");
+    const out = [];
+    INDEX.forEach(e => {
+      let best = 0, hit = null;
+      e.terms.forEach((t, i) => {
+        const tn = norm(t); let sc = 0;
+        if (tn === n) sc = 100; else if (tn.startsWith(n)) sc = 60; else if (tn.includes(n)) sc = 40;
+        else if (words.every(w => tn.includes(w))) sc = 25;
+        if (sc && i === 0) sc += 5;
+        if (sc > best) { best = sc; hit = i ? t : null; }
+      });
+      if (best) out.push({ e, best, hit });
+    });
+    return out.sort((a, b) => b.best - a.best).slice(0, 8);
+  }
+  const qEl = $("q"), sugg = $("sugg");
+  let results = [], active = -1;
+  function openSugg() {
+    results = search(qEl.value); active = results.length ? 0 : -1;
+    sugg.innerHTML = results.length
+      ? results.map((r, i) => `<li role="option" id="opt${i}" data-i="${i}" aria-selected="${i === active}"><span>${esc(r.e.name)}${r.hit ? ` <span class="k">matches “${esc(r.hit)}”</span>` : ""}</span><span class="k">${esc(r.e.kind)}</span></li>`).join("")
+      : `<li class="empty">No match for “${esc(qEl.value)}”. Mast Year covers Frederick &amp; Washington Counties so far. Tell us what to add.</li>`;
+    sugg.classList.add("open"); qEl.setAttribute("aria-expanded", "true");
+    if (active >= 0) qEl.setAttribute("aria-activedescendant", "opt0");
+  }
+  function closeSugg() { sugg.classList.remove("open"); qEl.setAttribute("aria-expanded", "false"); qEl.removeAttribute("aria-activedescendant"); }
+  function choose(i) { const r = results[i]; if (!r) return; qEl.value = r.e.name; closeSugg(); select(r.e.type, r.e.id); }
+  qEl.addEventListener("input", openSugg);
+  qEl.addEventListener("focus", openSugg);
+  qEl.addEventListener("keydown", e => {
+    if (!sugg.classList.contains("open")) { if (e.key === "ArrowDown") openSugg(); return; }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault(); if (!results.length) return;
+      active = (active + (e.key === "ArrowDown" ? 1 : -1) + results.length) % results.length;
+      sugg.querySelectorAll("li[role=option]").forEach((li, i) => li.setAttribute("aria-selected", i === active));
+      qEl.setAttribute("aria-activedescendant", "opt" + active);
+    } else if (e.key === "Enter") { e.preventDefault(); choose(active); }
+    else if (e.key === "Escape") closeSugg();
+  });
+  sugg.addEventListener("mousedown", e => { const li = e.target.closest("li[data-i]"); if (li) { e.preventDefault(); choose(+li.dataset.i); } });
+  document.addEventListener("click", e => { if (!e.target.closest(".search")) closeSugg(); });
+
+  const QUICK = [["trail", "catoctin-trail", "Catoctin Trail"], ["trail", "at-maryland", "Appalachian Trail"], ["place", "watershed", "Frederick Watershed"], ["place", "cunningham", "Cunningham Falls"], ["place", "catoctin-np", "Catoctin Mtn Park"], ["place", "gambrill", "Gambrill"], ["place", "monocacy-nrma", "Monocacy NRMA"]];
+  $("quick").innerHTML = QUICK.map(([t, id, n]) => `<button class="qbtn" type="button" data-t="${t}" data-id="${id}">${n}</button>`).join("");
+  $("quick").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { qEl.value = b.textContent; select(b.dataset.t, b.dataset.id); } });
+
+  // ---------- State ----------
+  const today = nyToday();
+  const minD = fromIso("2026-11-01"), maxD = fromIso("2027-12-31");
+  const clamp = d => d < minD ? minD : d > maxD ? maxD : d;
+  const st = { subj: null, day: clamp(today), mode: "season", from: clamp(today), to: clamp(addDays(today, 6)) };
+
+  function subjFor(type, id) {
+    if (type === "trail" && TRAILS[id]) return { type, id, name: TRAILS[id].name, sections: TRAILS[id].sections };
+    if (PLACES[id]) return { type: "place", id, name: PLACES[id].name };
+    return null;
+  }
+  function select(type, id) {
+    const s = subjFor(type, id); if (!s) return;
+    st.subj = s;
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    document.querySelectorAll("#quick .qbtn").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === id));
+    render();
+    $("panel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ---------- Rendering ----------
+  function render() {
+    const subj = st.subj;
+    $("ptitle").innerHTML = subj.type === "trail"
+      ? `<h2>${esc(subj.name)}</h2><div class="route">${subj.sections.map(id => `<a href="#${id}" data-go="${id}">${esc(PLACES[id].name)}</a>`).join('<span class="arrow">→</span>')}</div><p class="small muted">${esc(TRAILS[subj.id].note)}</p>`
+      : (() => { const p = PLACES[subj.id]; return `<h2>${esc(p.name)}</h2><div class="small muted">${esc(p.manager)} · ${esc(p.county)} County</div><p class="small">${esc(p.summary)}</p>${(p.notes.length) ? `<ul class="small" style="margin:4px 0 0;padding-left:18px">${p.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}${p.links.length ? `<div class="small">${p.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join(" · ")}</div>` : ""}`; })();
+    $("ptitle").querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); qEl.value = PLACES[a.dataset.go].name; select("place", a.dataset.go); }));
+    renderDay();
+    renderDates();
+    renderOthers();
+  }
+  function renderDay() {
+    const s = subjStatus(st.subj, st.day), box = $("dayStatus");
+    box.className = "headline " + s.cls;
+    box.innerHTML = `<div class="d">${iso(st.day) === iso(today) ? "Today · " : ""}${fmtLong(st.day)}</div><div class="v">${esc(s.verdict)}</div>${s.bullets.length ? `<ul>${s.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}`;
+    $("sections").innerHTML = s.sections ? s.sections.map(x => `<div class="secrow"><span class="bar ${x.s.bar}"></span><span><strong>${esc(x.place.name)}</strong> <span class="small muted">· ${esc(x.place.manager)}</span></span><span class="pill ${x.s.cls}">${esc(x.s.label)}</span></div>`).join("") : "";
+    document.querySelectorAll(".day.sel").forEach(x => x.classList.remove("sel"));
+    const cell = document.querySelector(`.day[data-d="${iso(st.day)}"]`); if (cell) cell.classList.add("sel");
+    $("othersTitle").textContent = `Other places on ${fmtShort(st.day)}`;
+  }
+  function daysIn(a, b) { const out = []; for (let d = a; d <= b; d = addDays(d, 1)) out.push(d); return out; }
+  function summarize(days) {
+    const c = {}; days.forEach(d => { const s = subjStatus(st.subj, d); c[s.label] = (c[s.label] || 0) + 1; });
+    const order = ["Avoid", "High", "Caution", "Low", "Clear", "Sunday: closed", "No hunting", "Not verified"];
+    const cls = { Avoid: "c4", High: "c3", Caution: "c2", Low: "c1", Clear: "c0", "Sunday: closed": "cS", "No hunting": "c0", "Not verified": "cU" };
+    return order.filter(k => c[k]).map(k => `<span class="pill ${cls[k]}">${c[k]} ${k}</span>`).join("");
+  }
+  function renderDates() {
+    const range = st.mode === "range";
+    $("modeSeason").setAttribute("aria-pressed", !range); $("modeRange").setAttribute("aria-pressed", range);
+    $("rangeBox").hidden = !range;
+    let a = range ? st.from : clamp(new Date(today.getFullYear(), today.getMonth(), 1)), b = range ? st.to : maxD;
+    if (range && b < a) { const t = a; a = b; b = t; }
+    if (range && (b - a) / 86400000 > 120) b = addDays(a, 120);
+    $("from").value = iso(st.from); $("to").value = iso(st.to);
+    const days = daysIn(a, b);
+    $("summary").innerHTML = `<span class="small muted" style="align-self:center">${range ? `${fmtShort(a)} – ${fmtShort(b)}:` : "Rest of season:"}</span>` + summarize(range ? days : days.filter(d => d >= today));
+
+    // range table
+    if (range) {
+      const rows = days.map(d => { const s = subjStatus(st.subj, d); const why = s.sections ? s.sections.filter(x => RANK[x.s.cls] >= 1).map(x => x.place.name).join(", ") : (s.bullets[0] || ""); return `<tr class="pick" data-d="${iso(d)}"><td class="dt">${fmtShort(d)}</td><td><span class="pill ${s.cls}">${esc(s.label)}</span></td><td>${esc(s.sections ? (why ? "Hunted sections: " + why : "All sections clear") : why)}</td></tr>`; }).join("");
+      const best = days.filter(d => RANK[subjStatus(st.subj, d).cls] < 1);
+      $("rangeTable").innerHTML = `${best.length ? `<p class="small" style="margin-bottom:8px"><strong>Best days in this range:</strong> ${best.slice(0, 8).map(fmtShort).join(", ")}${best.length > 8 ? "…" : ""}</p>` : `<p class="small" style="margin-bottom:8px"><strong>Every day in this range has hunting on at least part of this area.</strong> Try a no-hunting place below.</p>`}<div class="tablewrap"><table><thead><tr><th>Date</th><th>Status</th><th>Details</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      $("rangeTable").querySelectorAll("tr.pick").forEach(tr => tr.addEventListener("click", () => { st.day = fromIso(tr.dataset.d); renderDay(); renderOthers(); }));
+    } else $("rangeTable").innerHTML = "";
+
+    // months
+    const box = $("months"); box.innerHTML = "";
+    for (let m = new Date(a.getFullYear(), a.getMonth(), 1); m <= b; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
+      const y = m.getFullYear(), mo = m.getMonth();
+      const el = document.createElement("div"); el.className = "month";
+      const g = document.createElement("div"); g.className = "grid7";
+      "SMTWTFS".split("").forEach(c => { const h = document.createElement("div"); h.className = "dow"; h.textContent = c; g.appendChild(h); });
+      for (let i = 0; i < new Date(y, mo, 1).getDay(); i++) { const x = document.createElement("div"); x.className = "day blank"; g.appendChild(x); }
+      let worstN = 0;
+      for (let dd = 1, dim = new Date(y, mo + 1, 0).getDate(); dd <= dim; dd++) {
+        const d = new Date(y, mo, dd), di = iso(d), s = subjStatus(st.subj, d);
+        if (s.cls === "c4") worstN++;
+        const btn = document.createElement("button"); btn.type = "button";
+        const out = d < a || d > b || d < minD || d > maxD;
+        btn.className = `day ${s.cls}${s.r && s.r.proj ? " proj" : ""}${di === iso(today) ? " today" : ""}${out ? " out" : ""}${di === iso(st.day) ? " sel" : ""}`;
+        btn.dataset.d = di; btn.textContent = dd;
+        btn.setAttribute("aria-label", `${fmtLong(d)}: ${s.label}`);
+        btn.addEventListener("click", () => { st.day = d; renderDay(); renderOthers(); $("dayStatus").scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+        g.appendChild(btn);
+      }
+      el.innerHTML = `<h3>${m.toLocaleDateString("en-US", { month: "long", year: "numeric" })}${worstN ? `<small>${worstN} avoid day${worstN === 1 ? "" : "s"}</small>` : ""}</h3>`;
+      el.appendChild(g); box.appendChild(el);
+    }
+  }
+  function renderOthers() {
+    const list = $("list"); list.innerHTML = "";
+    const curId = st.subj.id;
+    const items = [...DATA.trails.map(t => ({ type: "trail", id: t.id, name: t.name.replace(/ \(.*\)/, ""), sub: "Trail · " + t.sections.length + " sections" })),
+      ...DATA.places.map(p => ({ type: "place", id: p.id, name: p.name, sub: p.manager }))].filter(x => x.id !== curId);
+    items.forEach(x => {
+      const s = subjStatus(subjFor(x.type, x.id), st.day);
+      const b = document.createElement("button"); b.type = "button"; b.className = "row";
+      b.innerHTML = `<span class="bar ${s.bar}"></span><span><span class="nm">${esc(x.name)}</span><br><span class="mg">${esc(x.sub)}</span></span><span class="pill ${s.cls}">${esc(s.label)}</span>`;
+      b.addEventListener("click", () => { qEl.value = x.name; select(x.type, x.id); });
+      list.appendChild(b);
+    });
+  }
+
+  // ---------- Calendar export for the selected place or trail ----------
+  function subjIcs() {
+    const subj = st.subj, days = daysIn(clamp(today), maxD), ev = [];
+    let run = null;
+    const flush = () => { if (run) ev.push(run); run = null; };
+    days.forEach(d => {
+      const s = subjStatus(subj, d), rank = RANK[s.cls];
+      const key = rank >= 2 ? s.label : (s.cls === "cSP" ? "SP" : null);
+      if (!key) { flush(); return; }
+      if (run && run.key === key && iso(addDays(run.end, 1)) === iso(d)) run.end = d;
+      else { flush(); run = { key, start: d, end: d, s }; }
+    });
+    flush();
+    const c = s => s.replace(/-/g, "");
+    const escI = s => s.replace(/([,;\\])/g, "\\$1");
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mast Year//EN", "CALSCALE:GREGORIAN", `X-WR-CALNAME:Mast Year - ${escI(subj.name)}`];
+    ev.forEach((e, i) => {
+      const title = e.key === "SP" ? `Sunday: no hunting on public land; private-land deer nearby` : `[${e.key.toUpperCase()}] Hunting allowed at ${subj.name.replace(/ \(.*\)/, "")}`;
+      const desc = e.key === "SP" ? "Wear orange where the trail borders private land." : (e.s.bullets.slice(0, 3).join(" ") + " Sundays are closed to hunting on state park and Frederick County public land.");
+      lines.push("BEGIN:VEVENT", `UID:blaze-${subj.id}-${i}-${c(iso(e.start))}@mast-year`, "DTSTAMP:20261119T120000Z",
+        `DTSTART;VALUE=DATE:${c(iso(e.start))}`, `DTEND;VALUE=DATE:${c(iso(addDays(e.end, 1)))}`,
+        `SUMMARY:${escI(title)}`, `DESCRIPTION:${escI(desc)}`, "TRANSP:TRANSPARENT", "END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    return { text: lines.join("\r\n") + "\r\n", count: ev.length };
+  }
+  $("placeIcs").addEventListener("click", () => {
+    const { text, count } = subjIcs();
+    if (!count) { $("icsMsg").textContent = "Hunting is never allowed here, so there's nothing to add."; return; }
+    try {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([text], { type: "text/calendar" }));
+      a.download = `mast-year-${st.subj.id}.ics`;
+      document.body.appendChild(a); a.click(); a.remove();
+      $("icsMsg").textContent = `${count} events. If nothing downloaded, use Copy instead.`;
+    } catch (e) { $("icsMsg").textContent = "Your browser blocked the download. Use Copy instead."; }
+  });
+  $("placeIcsCopy").addEventListener("click", async () => {
+    const { text, count } = subjIcs();
+    if (!count) { $("icsMsg").textContent = "Hunting is never allowed here, so there's nothing to add."; return; }
+    try { await navigator.clipboard.writeText(text); $("icsMsg").textContent = `Copied ${count} events. Paste into a file ending in .ics, then open it.`; }
+    catch (e) { $("icsMsg").textContent = "Copying was blocked in this view."; }
+  });
+
+  // Inside an embedded viewer (such as claude.ai), file downloads are blocked, so offer Copy only.
+  let framed = true; try { framed = window.top !== window.self; } catch (e) {}
+  if (framed) $("placeIcs").remove();
+
+  // ---------- Controls ----------
+  $("modeSeason").addEventListener("click", () => { st.mode = "season"; renderDates(); });
+  $("modeRange").addEventListener("click", () => { st.mode = "range"; renderDates(); });
+  $("from").addEventListener("change", e => { if (e.target.value) { st.from = clamp(fromIso(e.target.value)); if (st.to < st.from) st.to = st.from; st.day = st.from; renderDay(); renderDates(); renderOthers(); } });
+  $("to").addEventListener("change", e => { if (e.target.value) { st.to = clamp(fromIso(e.target.value)); renderDates(); } });
+  document.querySelectorAll(".range .qbtn").forEach(b => b.addEventListener("click", () => {
+    const q = b.dataset.q, t = clamp(today);
+    if (q === "weekend") { const dow = t.getDay(); const sat = dow === 0 ? addDays(t, -1) : addDays(t, 6 - dow); st.from = clamp(sat < t ? t : sat); st.to = clamp(addDays(sat, 1)); }
+    else { st.from = t; st.to = clamp(addDays(t, +q - 1)); }
+    st.day = st.from; renderDay(); renderDates(); renderOthers();
+  }));
+
+  // ---------- Region-wide extras ----------
+  $("verified").textContent = fromIso(DATA.meta.verified).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const KEY = [
+    ["2026-11-28", "2026-12-12", "Firearms deer season: avoid hunted public land Mon–Sat"],
+    ["2026-12-19", "2027-01-02", "Muzzleloader deer season: high hunter activity"],
+    ["2027-01-08", "2027-01-09", "Late firearms deer (Region B): avoid hunted public land"],
+    ["2027-04-19", "2027-05-24", "Spring turkey: hunting until noon through May 10, all day after"],
+    ["2027-09-10", "2027-10-20", "Deer archery opens (proposed): wear orange"],
+    ["2027-11-27", "2027-12-11", "Firearms deer season (proposed): avoid hunted public land Mon–Sat"]
+  ];
+  const compact = s => s.replace(/-/g, "");
+  const shortDate = s => fromIso(s).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const gcal = (a, z, t) => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Hunting: " + t)}&dates=${compact(a)}/${compact(iso(addDays(fromIso(z), 1)))}&details=${encodeURIComponent("Mast Year (unofficial). Hunting is never allowed on Sundays in Maryland state parks or on Frederick County public land. Confirm with Maryland DNR.")}`;
+  $("gcal").innerHTML = KEY.filter(k => k[1] >= iso(today)).map(k => `<a href="${gcal(k[0], k[1], k[2])}" target="_blank" rel="noopener"><span><strong>${shortDate(k[0])} – ${shortDate(k[1])}</strong><br><span class="small muted">${k[2]}</span></span><span>+ Add</span></a>`).join("");
+  $("copyRegion").addEventListener("click", async () => { try { await navigator.clipboard.writeText(REGION_ICS); $("copyRegion").textContent = "Copied"; } catch (e) { $("copyRegion").textContent = "Copying was blocked in this view"; } });
+  if (location.protocol.startsWith("http")) fetch("mast-year-frederick.ics", { method: "HEAD" }).then(r => { if (!r.ok) $("icsDl").remove(); }).catch(() => $("icsDl").remove());
+  $("sources").innerHTML = DATA.sources.map(s => `<li><a href="${s[1]}">${esc(s[0])}</a></li>`).join("");
+  if (FEEDBACK_URL) $("feedback").innerHTML = `<a href="${FEEDBACK_URL}">Send feedback</a>.`;
+
+  // ---------- Start ----------
+  function fromHash() {
+    const h = location.hash.slice(1);
+    if (TRAILS[h]) return ["trail", h];
+    if (PLACES[h]) return ["place", h];
+    return ["trail", "catoctin-trail"];
+  }
+  window.addEventListener("hashchange", () => { const [t, id] = fromHash(); if (!st.subj || st.subj.id !== id) { st.subj = subjFor(t, id); qEl.value = st.subj.name; render(); } });
+  const [t0, id0] = fromHash();
+  st.subj = subjFor(t0, id0);
+  document.querySelectorAll("#quick .qbtn").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === id0));
+  render();
+})();
+</script>
+</body>
+</html>

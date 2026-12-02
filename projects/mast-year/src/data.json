@@ -1,0 +1,740 @@
+{
+ "meta": {
+  "region": "Frederick & Washington Counties, Maryland",
+  "season": "2026-27 (confirmed) + 2027-28 (DNR proposed)",
+  "verified": "2026-11-18",
+  "lat": 39.414,
+  "lon": -77.41,
+  "name": "Mast Year",
+  "slug": "mast-year",
+  "homeUrl": "../../",
+  "homeLabel": "the-observatory"
+ },
+ "levels": [
+  {
+   "name": "Clear",
+   "verdict": "No significant hunting seasons"
+  },
+  {
+   "name": "Low",
+   "verdict": "Small game and waterfowl only"
+  },
+  {
+   "name": "Caution",
+   "verdict": "Bowhunters or turkey hunters out"
+  },
+  {
+   "name": "High",
+   "verdict": "Muzzleloader hunters out"
+  },
+  {
+   "name": "Avoid",
+   "verdict": "Firearms deer season"
+  }
+ ],
+ "seasons": [
+  [
+   "2026-09-05",
+   "2027-02-28",
+   1,
+   "Squirrel season",
+   false,
+   "AB",
+   false
+  ],
+  [
+   "2026-11-07",
+   "2027-02-28",
+   1,
+   "Rabbit season",
+   false,
+   "AB",
+   false
+  ],
+  [
+   "2026-10-03",
+   "2026-12-31",
+   1,
+   "Ruffed grouse season",
+   false,
+   "AB",
+   false
+  ],
+  [
+   "2026-11-21",
+   "2026-11-27",
+   1,
+   "Resident Canada geese (fields and water)",
+   false,
+   "AB",
+   false
+  ],
+  [
+   "2026-12-15",
+   "2027-03-10",
+   1,
+   "Resident Canada geese (fields and water)",
+   false,
+   "AB",
+   false
+  ],
+  [
+   "2026-12-19",
+   "2027-01-09",
+   1,
+   "Mourning dove (mostly farm fields)",
+   false,
+   "AB",
+   false
+  ],
+  [
+   "2026-10-25",
+   "2026-11-27",
+   2,
+   "Deer archery",
+   false,
+   "AB",
+   true
+  ],
+  [
+   "2026-12-14",
+   "2026-12-18",
+   2,
+   "Deer archery",
+   false,
+   "AB",
+   true
+  ],
+  [
+   "2027-01-03",
+   "2027-01-07",
+   2,
+   "Deer archery",
+   false,
+   "AB",
+   true
+  ],
+  [
+   "2027-01-08",
+   "2027-01-10",
+   2,
+   "Deer archery (Region A)",
+   false,
+   "A",
+   true
+  ],
+  [
+   "2027-01-11",
+   "2027-01-31",
+   2,
+   "Deer archery",
+   false,
+   "AB",
+   true
+  ],
+  [
+   "2027-01-21",
+   "2027-01-23",
+   2,
+   "Winter turkey (statewide)",
+   false,
+   "AB",
+   true
+  ],
+  [
+   "2027-02-01",
+   "2027-02-03",
+   2,
+   "Primitive deer days (longbow, flintlock)",
+   false,
+   "AB",
+   true
+  ],
+  [
+   "2027-04-17",
+   "2027-04-17",
+   2,
+   "Junior spring turkey hunt",
+   false,
+   "AB",
+   true
+  ],
+  [
+   "2027-04-19",
+   "2027-05-10",
+   2,
+   "Spring turkey: shooting ends at noon, so afternoons are clear",
+   false,
+   "AB",
+   true
+  ],
+  [
+   "2027-05-11",
+   "2027-05-24",
+   2,
+   "Spring turkey (all day)",
+   false,
+   "AB",
+   true
+  ],
+  [
+   "2026-12-19",
+   "2027-01-02",
+   3,
+   "Deer muzzleloader",
+   false,
+   "AB",
+   true
+  ],
+  [
+   "2026-11-28",
+   "2026-12-12",
+   4,
+   "Deer firearms season",
+   false,
+   "AB",
+   true
+  ],
+  [
+   "2027-01-08",
+   "2027-01-10",
+   4,
+   "Deer firearms, late segment (Region B)",
+   false,
+   "B",
+   true
+  ],
+  [
+   "2027-09-04",
+   "2028-02-29",
+   1,
+   "Squirrel season",
+   true,
+   "AB",
+   false
+  ],
+  [
+   "2027-10-02",
+   "2027-12-31",
+   1,
+   "Ruffed grouse season",
+   true,
+   "AB",
+   false
+  ],
+  [
+   "2027-11-06",
+   "2028-02-29",
+   1,
+   "Rabbit season",
+   true,
+   "AB",
+   false
+  ],
+  [
+   "2027-09-10",
+   "2027-10-20",
+   2,
+   "Deer archery",
+   true,
+   "AB",
+   true
+  ],
+  [
+   "2027-10-24",
+   "2027-11-26",
+   2,
+   "Deer archery",
+   true,
+   "AB",
+   true
+  ],
+  [
+   "2027-12-13",
+   "2027-12-17",
+   2,
+   "Deer archery",
+   true,
+   "AB",
+   true
+  ],
+  [
+   "2027-10-21",
+   "2027-10-23",
+   3,
+   "Deer muzzleloader",
+   true,
+   "AB",
+   true
+  ],
+  [
+   "2027-10-25",
+   "2027-10-30",
+   3,
+   "Antlerless muzzleloader (Region B) and black bear (permit holders)",
+   true,
+   "B",
+   true
+  ],
+  [
+   "2027-12-18",
+   "2028-01-01",
+   3,
+   "Deer muzzleloader",
+   true,
+   "AB",
+   true
+  ],
+  [
+   "2027-11-27",
+   "2027-12-11",
+   4,
+   "Deer firearms season",
+   true,
+   "AB",
+   true
+  ]
+ ],
+ "frederickPrivateSundays": {
+  "2026-10-04": "archery",
+  "2026-10-11": "archery",
+  "2026-10-18": "archery",
+  "2026-10-25": "archery",
+  "2026-11-01": "archery",
+  "2026-11-08": "archery",
+  "2026-11-15": "junior hunt / archery",
+  "2026-11-22": "archery",
+  "2026-11-29": "firearms",
+  "2026-12-06": "firearms",
+  "2026-12-20": "muzzleloader",
+  "2026-12-27": "muzzleloader",
+  "2027-01-03": "archery",
+  "2027-01-10": "firearms",
+  "2027-10-03": "archery",
+  "2027-10-10": "archery",
+  "2027-10-17": "archery",
+  "2027-10-24": "archery",
+  "2027-10-31": "archery",
+  "2027-11-07": "archery",
+  "2027-11-14": "junior hunt / archery",
+  "2027-11-21": "archery",
+  "2027-11-28": "firearms",
+  "2027-12-05": "firearms",
+  "2027-12-19": "muzzleloader",
+  "2027-12-26": "muzzleloader"
+ },
+ "places": [
+  {
+   "id": "catoctin-np",
+   "name": "Catoctin Mountain Park",
+   "manager": "National Park Service",
+   "county": "Frederick",
+   "region": "B",
+   "kind": "none",
+   "nps": true,
+   "summary": "Hunting is never allowed. This is the best Monday–Saturday option during rifle season.",
+   "notes": [
+    "The Park Service shoots deer here in winter and temporarily closes parts of the park while it does. Closures are posted on the park's alerts page."
+   ],
+   "links": [
+    [
+     "Park alerts",
+     "https://www.nps.gov/cato/planyourvisit/conditions.htm"
+    ],
+    [
+     "Deer management FAQ",
+     "https://www.nps.gov/cato/learn/nature/deer-management-frequently-asked-questions.htm"
+    ]
+   ],
+   "aliases": [
+    "Chimney Rock",
+    "Wolf Rock",
+    "Hog Rock",
+    "Thurmont Vista",
+    "Catoctin National Park"
+   ]
+  },
+  {
+   "id": "gambrill",
+   "name": "Gambrill State Park",
+   "manager": "Maryland Park Service",
+   "county": "Frederick",
+   "region": "B",
+   "kind": "none",
+   "summary": "No hunting. The High Knob and Rock Run trails are clear all season.",
+   "notes": [
+    "The blue-blazed Catoctin Trail leaves Gambrill heading north into the Frederick Watershed, which is hunted."
+   ],
+   "links": [
+    [
+     "Maryland Park Service hunting program",
+     "https://dnr.maryland.gov/publiclands/Documents/MPS_HuntingProgram.pdf"
+    ]
+   ],
+   "aliases": [
+    "High Knob",
+    "Yellow Poplar Trail",
+    "Black Locust Trail",
+    "Rock Run"
+   ]
+  },
+  {
+   "id": "watershed",
+   "name": "Frederick Municipal Forest (Watershed)",
+   "manager": "City of Frederick / DNR Cooperative Wildlife Management Area",
+   "county": "Frederick",
+   "region": "B",
+   "kind": "hunted",
+   "sunday": "closed",
+   "summary": "7,000+ acres hunted for deer, turkey, squirrel and grouse, Monday–Saturday. Includes the middle section of the Catoctin Trail.",
+   "notes": [
+    "No hunting on Sundays. Frederick County opens no public land to Sunday hunting."
+   ],
+   "links": [
+    [
+     "Frederick City Watershed CWMA",
+     "https://dnr.maryland.gov/wildlife/Pages/publiclands/western/fcw_cwma.aspx"
+    ]
+   ],
+   "aliases": [
+    "Frederick Watershed",
+    "Municipal Forest",
+    "City Watershed",
+    "Gambrill Park Road"
+   ]
+  },
+  {
+   "id": "cunningham",
+   "name": "Cunningham Falls State Park",
+   "manager": "Maryland Park Service",
+   "county": "Frederick",
+   "region": "B",
+   "kind": "hunted",
+   "sunday": "closed",
+   "summary": "4,400 acres of wildlands are hunted Monday–Saturday, including about 9 miles of the Catoctin Trail.",
+   "notes": [
+    "The lake, the falls trail and the campgrounds are not in the hunting area. Check the hunting map.",
+    "State law bans hunting in all state parks on Sundays."
+   ],
+   "links": [
+    [
+     "Cunningham Falls hunting map",
+     "https://dnr.maryland.gov/publiclands/documents/CFSP_HuntingMap.pdf"
+    ]
+   ],
+   "aliases": [
+    "Cunningham Falls",
+    "Hunting Creek Lake",
+    "Manor Area",
+    "Houck Area"
+   ]
+  },
+  {
+   "id": "south-mountain",
+   "name": "South Mountain State Park / Appalachian Trail",
+   "manager": "Maryland Park Service",
+   "county": "Washington",
+   "region": "B",
+   "kind": "hunted",
+   "sunday": "closed",
+   "summary": "Two hunting areas, open Monday–Saturday. Hunters can't shoot within 150 yards of the AT, but they can walk it to reach the hunting areas.",
+   "notes": [
+    "State law bans hunting in all state parks on Sundays."
+   ],
+   "links": [
+    [
+     "South Mountain hunting rules",
+     "https://dnr.maryland.gov/publiclands/Pages/western/SouthMountain/Hunting.aspx"
+    ]
+   ],
+   "aliases": [
+    "Annapolis Rock",
+    "Black Rock Cliff",
+    "South Mountain"
+   ]
+  },
+  {
+   "id": "wash-monument",
+   "name": "Washington Monument State Park",
+   "manager": "Maryland Park Service",
+   "county": "Washington",
+   "region": "B",
+   "kind": "none",
+   "summary": "No hunting. A short AT section and the monument trail are clear.",
+   "notes": [
+    "It's surrounded by South Mountain State Park land, which is hunted Monday–Saturday."
+   ],
+   "links": [
+    [
+     "Maryland Park Service hunting program",
+     "https://dnr.maryland.gov/publiclands/Documents/MPS_HuntingProgram.pdf"
+    ]
+   ],
+   "aliases": [
+    "Washington Monument"
+   ]
+  },
+  {
+   "id": "gathland",
+   "name": "Gathland State Park",
+   "manager": "Maryland Park Service",
+   "county": "Frederick/Washington",
+   "region": "B",
+   "kind": "none",
+   "summary": "No hunting. A good starting point for AT walks.",
+   "notes": [
+    "The AT north and south of Gathland passes through hunted South Mountain State Park land."
+   ],
+   "links": [
+    [
+     "Maryland Park Service hunting program",
+     "https://dnr.maryland.gov/publiclands/Documents/MPS_HuntingProgram.pdf"
+    ]
+   ],
+   "aliases": [
+    "Crampton Gap",
+    "War Correspondents Arch"
+   ]
+  },
+  {
+   "id": "greenbrier",
+   "name": "Greenbrier State Park",
+   "manager": "Maryland Park Service",
+   "county": "Washington",
+   "region": "B",
+   "kind": "hunted",
+   "sunday": "closed",
+   "summary": "500 acres are hunted Monday–Saturday. The lake area is not.",
+   "notes": [
+    "State law bans hunting in all state parks on Sundays."
+   ],
+   "links": [
+    [
+     "Maryland Park Service hunting program",
+     "https://dnr.maryland.gov/publiclands/Documents/MPS_HuntingProgram.pdf"
+    ]
+   ],
+   "aliases": [
+    "Greenbrier Lake"
+   ]
+  },
+  {
+   "id": "monocacy-nrma",
+   "name": "Monocacy Natural Resources Management Area",
+   "manager": "Maryland DNR",
+   "county": "Frederick/Montgomery",
+   "region": "B",
+   "kind": "hunted",
+   "sunday": "closed",
+   "summary": "1,800 acres off Park Mills Rd are hunted in every season with every weapon, including rifles during firearms season. Monday–Saturday.",
+   "notes": [
+    "Night coyote hunting is also permitted here."
+   ],
+   "links": [
+    [
+     "Monocacy NRMA",
+     "https://dnr.maryland.gov/publiclands/Pages/parkmaps/monocacy_map.aspx"
+    ]
+   ],
+   "aliases": [
+    "Park Mills Road",
+    "Monocacy NRMA",
+    "Monocacy River trails"
+   ]
+  },
+  {
+   "id": "candocanal",
+   "name": "C&O Canal towpath",
+   "manager": "National Park Service",
+   "county": "Frederick/Washington",
+   "region": "B",
+   "kind": "none",
+   "nps": true,
+   "summary": "No hunting in the park. A flat, reliable option during rifle season.",
+   "notes": [
+    "Private and state land border the towpath, so you may hear shots."
+   ],
+   "links": [
+    [
+     "C&O Canal alerts",
+     "https://www.nps.gov/choh/planyourvisit/conditions.htm"
+    ]
+   ],
+   "aliases": [
+    "C&O Canal",
+    "Towpath",
+    "Point of Rocks",
+    "Brunswick",
+    "Monocacy Aqueduct"
+   ]
+  },
+  {
+   "id": "monocacy-nb",
+   "name": "Monocacy National Battlefield",
+   "manager": "National Park Service",
+   "county": "Frederick",
+   "region": "B",
+   "kind": "none",
+   "nps": true,
+   "summary": "No hunting. The Park Service reduces deer here from winter through early spring.",
+   "notes": [
+    "Trails may close during deer reduction. Check alerts before you go."
+   ],
+   "links": [
+    [
+     "Deer management",
+     "https://www.nps.gov/mono/learn/management/white-tailed-deer-management.htm"
+    ]
+   ],
+   "aliases": [
+    "Monocacy Battlefield",
+    "Gambrill House",
+    "Worthington Farm"
+   ]
+  },
+  {
+   "id": "antietam",
+   "name": "Antietam National Battlefield",
+   "manager": "National Park Service",
+   "county": "Washington",
+   "region": "B",
+   "kind": "none",
+   "nps": true,
+   "summary": "No hunting. Watch for winter deer-reduction closures.",
+   "notes": [],
+   "links": [
+    [
+     "Park alerts",
+     "https://www.nps.gov/anti/planyourvisit/conditions.htm"
+    ]
+   ],
+   "aliases": [
+    "Antietam",
+    "Sharpsburg"
+   ]
+  },
+  {
+   "id": "md-heights",
+   "name": "Maryland Heights (Harpers Ferry NHP)",
+   "manager": "National Park Service",
+   "county": "Washington",
+   "region": "B",
+   "kind": "none",
+   "nps": true,
+   "summary": "No hunting inside the park boundary.",
+   "notes": [],
+   "links": [
+    [
+     "Park alerts",
+     "https://www.nps.gov/hafe/planyourvisit/conditions.htm"
+    ]
+   ],
+   "aliases": [
+    "Harpers Ferry",
+    "Maryland Heights Overlook"
+   ]
+  },
+  {
+   "id": "indian-springs",
+   "name": "Indian Springs WMA",
+   "manager": "Maryland DNR",
+   "county": "Washington",
+   "region": "A",
+   "kind": "hunted",
+   "sunday": "open",
+   "summary": "A public wildlife management area hunted in all seasons, and one of the few public lands near Frederick open to hunting on Sundays.",
+   "notes": [
+    "It's in Deer Region A, so Jan 8–10 is archery here, not firearms.",
+    "Sunday deer, turkey, small game and furbearer hunting are all allowed on designated public land in western Washington County."
+   ],
+   "links": [
+    [
+     "Sunday deer hunting table",
+     "https://www.eregulations.com/maryland/hunting/sunday-deer-hunting/"
+    ]
+   ],
+   "aliases": [
+    "Indian Springs"
+   ]
+  },
+  {
+   "id": "sugarloaf",
+   "name": "Sugarloaf Mountain",
+   "manager": "Stronghold, Inc. (private)",
+   "county": "Frederick",
+   "region": "B",
+   "kind": "unknown",
+   "summary": "Privately owned and open to the public. Its hunting policy isn't verified here.",
+   "notes": [
+    "Check Stronghold's website or the trailhead postings before going in late fall."
+   ],
+   "links": [],
+   "aliases": [
+    "Sugarloaf",
+    "Stronghold"
+   ]
+  }
+ ],
+ "sources": [
+  [
+   "MD DNR Hunting Seasons Calendar 2026–27",
+   "https://dnr.maryland.gov/wildlife/Documents/Hunting-Seasons-Calendar.pdf"
+  ],
+  [
+   "MD DNR 2026–2028 Regulation Proposals (2027–28 dates)",
+   "https://dnr.maryland.gov/wildlife/Documents/2026-2028-Regulation-Proposals.pdf"
+  ],
+  [
+   "Sunday Deer Hunting 2026–27 (MD Guide to Hunting & Trapping)",
+   "https://www.eregulations.com/maryland/hunting/sunday-deer-hunting/"
+  ],
+  [
+   "Maryland Park Service hunting program by park",
+   "https://dnr.maryland.gov/publiclands/Documents/MPS_HuntingProgram.pdf"
+  ],
+  [
+   "Maryland 2026 Ch. 421 (HB 1063): Sunday hunting changes",
+   "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_421_hb1063e.pdf"
+  ],
+  [
+   "DNR: 2026–27 migratory bird seasons",
+   "https://news.maryland.gov/dnr/2026/08/31/maryland-migratory-game-bird-hunting-seasons-begin-for-2026-2027/"
+  ]
+ ],
+ "trails": [
+  {
+   "id": "catoctin-trail",
+   "name": "Catoctin Trail (27 mi, Gambrill to Catoctin Mountain Park)",
+   "aliases": [
+    "Catoctin Trail",
+    "blue-blazed Catoctin Trail"
+   ],
+   "sections": [
+    "gambrill",
+    "watershed",
+    "cunningham",
+    "catoctin-np"
+   ],
+   "note": "It runs south to north through four managers. The Watershed and Cunningham Falls sections are hunted. The Gambrill and Catoctin Mountain Park ends are not."
+  },
+  {
+   "id": "at-maryland",
+   "name": "Appalachian Trail in Maryland (41 mi)",
+   "aliases": [
+    "Appalachian Trail",
+    "AT",
+    "A.T.",
+    "Weverton Cliffs",
+    "Pen Mar"
+   ],
+   "sections": [
+    "candocanal",
+    "gathland",
+    "south-mountain",
+    "wash-monument",
+    "greenbrier"
+   ],
+   "note": "Hunters can't shoot within 150 yards of the AT, but it crosses hunted state park land. The towpath, Gathland and Washington Monument sections have no hunting."
+  }
+ ]
+}

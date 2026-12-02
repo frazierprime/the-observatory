@@ -1,0 +1,104 @@
+"""Build Mast Year's page and calendar feed from data.json.
+
+Usage (from anywhere):  python3 src/build.py
+Writes, one folder up from this script:
+  index.html                 the page
+  <slug>-frederick.ics       the region calendar feed
+
+Needs only the Python standard library.
+"""
+import datetime as dt
+import html
+import json
+import pathlib
+
+SRC = pathlib.Path(__file__).resolve().parent
+OUT = SRC.parent
+data = json.loads((SRC / "data.json").read_text(encoding="utf-8"))
+meta = data["meta"]
+NAME, SLUG = meta["name"], meta["slug"]
+
+TAG = {2: "CAUTION", 3: "HIGH", 4: "AVOID"}
+WHY = {
+    2: "Bowhunters or turkey hunters may be out. Hunted public land is open to hikers: wear blaze orange and stay on trails.",
+    3: "Muzzleloader deer season. Expect gunshots. Consider no-hunting parks (Catoctin Mountain Park, Gambrill SP, C&O Canal) Mon-Sat.",
+    4: "Firearms deer season, the riskiest days to hike. Avoid hunted public land Mon-Sat; use no-hunting parks or hike on Sunday.",
+}
+
+
+def esc(s):
+    return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+def fold(line):
+    """Fold iCalendar lines at 75 octets without splitting UTF-8 characters."""
+    out, b = [], line.encode("utf-8")
+    while len(b) > 75:
+        cut = 75
+        while (b[cut] & 0xC0) == 0x80:
+            cut -= 1
+        out.append(b[:cut].decode("utf-8"))
+        b = b" " + b[cut:]
+    out.append(b.decode("utf-8"))
+    return "\r\n".join(out)
+
+
+def day(s):
+    return dt.date.fromisoformat(s)
+
+
+def build_ics():
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    lines = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", f"PRODID:-//{NAME}//Frederick MD//EN",
+        "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+        "X-WR-CALNAME:" + esc(f"{NAME} - Frederick hunting seasons"),
+        "X-WR-CALDESC:" + esc("Unofficial hiker calendar of Maryland hunting seasons for Frederick & Washington Counties (Region B). Confirm with Maryland DNR."),
+        "REFRESH-INTERVAL;VALUE=DURATION:P1D", "X-PUBLISHED-TTL:P1D",
+    ]
+    for i, (start, end, lvl, label, proj, region, _deer) in enumerate(data["seasons"]):
+        if lvl < 2 or region == "A":
+            continue
+        title = f"[{TAG[lvl]}] {label}" + (" (proposed)" if proj else "")
+        desc = WHY[lvl] + " Sundays: no hunting on state park or Frederick County public land."
+        if proj:
+            desc += " Dates are DNR proposals; confirm before relying on them."
+        lines += [
+            "BEGIN:VEVENT", f"UID:{SLUG}-season-{i}-{start}@{SLUG}", f"DTSTAMP:{stamp}",
+            f"DTSTART;VALUE=DATE:{day(start):%Y%m%d}", f"DTEND;VALUE=DATE:{day(end) + dt.timedelta(days=1):%Y%m%d}",
+            "SUMMARY:" + esc(title), "DESCRIPTION:" + esc(desc), "TRANSP:TRANSPARENT", "END:VEVENT",
+        ]
+    for d, kind in data["frederickPrivateSundays"].items():
+        desc = "Frederick County allows Sunday deer hunting on private land only. Wear orange where trails border private land."
+        if d >= "2027-08-01":
+            desc += " Tentative for 2027-28."
+        lines += [
+            "BEGIN:VEVENT", f"UID:{SLUG}-sunday-{d}@{SLUG}", f"DTSTAMP:{stamp}",
+            f"DTSTART;VALUE=DATE:{day(d):%Y%m%d}", f"DTEND;VALUE=DATE:{day(d) + dt.timedelta(days=1):%Y%m%d}",
+            "SUMMARY:" + esc(f"Sunday: public land closed to hunting; private-land deer ({kind})"),
+            "DESCRIPTION:" + esc(desc), "TRANSP:TRANSPARENT", "END:VEVENT",
+        ]
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(fold(l) for l in lines) + "\r\n"
+
+
+def main():
+    ics = build_ics()
+    ics_name = f"{SLUG}-frederick.ics"
+    (OUT / ics_name).write_text(ics, encoding="utf-8", newline="")
+    page = (SRC / "template.html").read_text(encoding="utf-8")
+    for key, val in {
+        "__NAME__": html.escape(NAME),
+        "__SLUG__": SLUG,
+        "__HOME_URL__": html.escape(meta.get("homeUrl", "../")),
+        "__HOME_LABEL__": html.escape(meta.get("homeLabel", "Home")),
+    }.items():
+        page = page.replace(key, val)
+    # Data last, so values inside the data are never treated as placeholders.
+    page = page.replace("__ICS__", json.dumps(ics)).replace("__DATA__", json.dumps(data, ensure_ascii=False))
+    (OUT / "index.html").write_text(page, encoding="utf-8")
+    print(f"Built {OUT / 'index.html'} and {OUT / ics_name} ({ics.count('BEGIN:VEVENT')} events)")
+
+
+if __name__ == "__main__":
+    main()
