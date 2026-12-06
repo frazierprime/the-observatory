@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='8' fill='%23e8590c'/%3E%3Crect x='13' y='6' width='8' height='22' rx='2' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root {
   /* Layout: search first -> one place's (or trail's) calendar, or specific dates -> day detail -> other places that day -> export/about. Mobile first. */
@@ -61,7 +62,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
-{ color: var(--link); }
+a { color: var(--link); }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 16px 16px 64px; display: grid; gap: 22px; }
 h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: .01em; }
 h2 { font-size: 1.6rem; }
@@ -255,13 +256,6 @@ footer ul { margin: 0; padding-left: 18px; }
 </section>
 
 <div class="cols">
-  <section class="card" aria-label="Region calendar">
-    <h2>The whole region on your calendar</h2>
-    <p class="small">Add the key windows to Google Calendar with one tap each:</p>
-    <div class="cal-links" id="gcal"></div>
-    <p class="small">For every date in one file, <span id="icsDl">download <a href="__SLUG__-frederick.ics">__SLUG__-frederick.ics</a>, or </span>copy the region file and save it as a file ending in <code>.ics</code>.</p>
-    <button class="btn" type="button" id="copyRegion">Copy region calendar file</button>
-  </section>
   <section class="card" aria-label="About">
     <h2>How this works</h2>
     <p class="small">__NAME__ combines three things the state publishes separately: <strong>season dates</strong>, <strong>which land allows hunting on which days</strong>, and <strong>Sunday exceptions</strong>. For a trail, it checks each section and shows the worst one. Statuses say whether hunting is <em>permitted</em>. They don't promise anyone's safety. Wear blaze orange from September through January, and in spring turkey season.</p>
@@ -272,11 +266,11 @@ footer ul { margin: 0; padding-left: 18px; }
   </section>
 </div>
 +<section class="card ref-card" aria-labelledby="refTitle">
-+  <div>
-+    <h2 id="refTitle">Hunting rules across Maryland</h2>
-+    <p class="small">Which county parks close for deer hunts this season, how Sunday hunting works, the rules for state parks, forests, reservoirs and refuges, and links to every official source.</p>
-+  </div>
-+  <a class="btn" href="reference.html">Open the reference</a>
+  <div>
+    <h2 id="refTitle">Hunting rules across Maryland</h2>
+    <p class="small">Which county parks close for deer hunts this season, how Sunday hunting works, the rules for state parks, forests, reservoirs and refuges, and links to every official source.</p>
+  </div>
+  <a class="btn" href="reference.html">Open the reference</a>
 +</section>
 
 <footer>
@@ -627,20 +621,6 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
 
   // ---------- Region-wide extras ----------
   $("verified").textContent = fromIso(DATA.meta.verified).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-  const KEY = [
-    ["2026-11-28", "2026-12-12", "Firearms deer season: avoid hunted public land Mon–Sat, and the Sunday WMAs on Dec 6"],
-    ["2026-12-19", "2027-01-02", "Muzzleloader deer season: high hunter activity"],
-    ["2027-01-08", "2027-01-09", "Late firearms deer (Region B): avoid hunted public land"],
-    ["2027-04-19", "2027-05-24", "Spring turkey: hunting until noon through May 10, all day after"],
-    ["2027-09-10", "2027-10-20", "Deer archery opens (proposed): wear orange"],
-    ["2027-11-27", "2027-12-11", "Firearms deer season (proposed): avoid hunted public land Mon–Sat"]
-  ];
-  const compact = s => s.replace(/-/g, "");
-  const shortDate = s => fromIso(s).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-  const gcal = (a, z, t) => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Hunting: " + t)}&dates=${compact(a)}/${compact(iso(addDays(fromIso(z), 1)))}&details=${encodeURIComponent("__NAME__ (unofficial). No hunting on Sundays in Maryland state parks or on Frederick County public land. Indian Springs, Prather\u2019s Neck and Sideling Hill WMAs in Washington County do allow Sunday hunting. Confirm with Maryland DNR.")}`;
-  $("gcal").innerHTML = KEY.filter(k => k[1] >= iso(today)).map(k => `<a ${ext(gcal(k[0], k[1], k[2]))}><span><strong>${shortDate(k[0])} – ${shortDate(k[1])}</strong><br><span class="small muted">${k[2]}</span></span><span>+ Add</span></a>`).join("");
-  $("copyRegion").addEventListener("click", async () => { try { await navigator.clipboard.writeText(REGION_ICS); $("copyRegion").textContent = "Copied"; } catch (e) { $("copyRegion").textContent = "Copying was blocked in this view"; } });
-  if (location.protocol.startsWith("http")) fetch("__SLUG__-frederick.ics", { method: "HEAD" }).then(r => { if (!r.ok) $("icsDl").remove(); }).catch(() => $("icsDl").remove());
   $("sources").innerHTML = DATA.sources.map(s => `<li><a ${ext(s[1])}>${esc(s[0])}</a></li>`).join("");
   if (FEEDBACK_URL) $("feedback").innerHTML = `<a ${ext(FEEDBACK_URL)}>Send feedback</a>.`;
 
