@@ -12,6 +12,7 @@ It's a static site: one HTML page plus one calendar file. There's no framework, 
 ```
 mast-year/
 ├── index.html                 ← generated page (commit this)
+├── reference.html             ← hand-written hunting-rules reference page, linked from index.html (not generated)
 ├── mast-year-frederick.ics   ← generated region calendar feed (commit this)
 ├── .gitattributes             ← keeps the .ics file's CRLF line endings intact
 ├── README.md
