@@ -2,7 +2,7 @@
  "meta": {
   "region": "Frederick & Washington Counties, Maryland",
   "season": "2026-27 (confirmed) + 2027-28 (DNR proposed)",
-  "verified": "2026-11-18",
+  "verified": "2026-12-05",
   "lat": 39.414,
   "lon": -77.41,
   "name": "Mast Year",
@@ -40,7 +40,7 @@
    "Squirrel season",
    false,
    "AB",
-   false
+   "small"
   ],
   [
    "2026-11-07",
@@ -49,7 +49,7 @@
    "Rabbit season",
    false,
    "AB",
-   false
+   "small"
   ],
   [
    "2026-10-03",
@@ -58,7 +58,7 @@
    "Ruffed grouse season",
    false,
    "AB",
-   false
+   "small"
   ],
   [
    "2026-11-21",
@@ -67,7 +67,7 @@
    "Resident Canada geese (fields and water)",
    false,
    "AB",
-   false
+   "none"
   ],
   [
    "2026-12-15",
@@ -76,7 +76,7 @@
    "Resident Canada geese (fields and water)",
    false,
    "AB",
-   false
+   "none"
   ],
   [
    "2026-12-19",
@@ -85,7 +85,7 @@
    "Mourning dove (mostly farm fields)",
    false,
    "AB",
-   false
+   "none"
   ],
   [
    "2026-10-25",
@@ -94,7 +94,7 @@
    "Deer archery",
    false,
    "AB",
-   true
+   "deer"
   ],
   [
    "2026-12-14",
@@ -103,7 +103,7 @@
    "Deer archery",
    false,
    "AB",
-   true
+   "deer"
   ],
   [
    "2027-01-03",
@@ -112,7 +112,7 @@
    "Deer archery",
    false,
    "AB",
-   true
+   "deer"
   ],
   [
    "2027-01-08",
@@ -121,7 +121,7 @@
    "Deer archery (Region A)",
    false,
    "A",
-   true
+   "deer"
   ],
   [
    "2027-01-11",
@@ -130,7 +130,7 @@
    "Deer archery",
    false,
    "AB",
-   true
+   "deer"
   ],
   [
    "2027-01-21",
@@ -139,7 +139,7 @@
    "Winter turkey (statewide)",
    false,
    "AB",
-   true
+   "turkey"
   ],
   [
    "2027-02-01",
@@ -148,16 +148,16 @@
    "Primitive deer days (longbow, flintlock)",
    false,
    "AB",
-   true
+   "deer"
   ],
   [
    "2027-04-17",
-   "2027-04-17",
+   "2027-04-18",
    2,
-   "Junior spring turkey hunt",
+   "Junior spring turkey hunt (Sunday Apr 18 only in counties that allow it)",
    false,
    "AB",
-   true
+   "turkey"
   ],
   [
    "2027-04-19",
@@ -166,7 +166,7 @@
    "Spring turkey: shooting ends at noon, so afternoons are clear",
    false,
    "AB",
-   true
+   "turkey"
   ],
   [
    "2027-05-11",
@@ -175,7 +175,7 @@
    "Spring turkey (all day)",
    false,
    "AB",
-   true
+   "turkey"
   ],
   [
    "2026-12-19",
@@ -184,7 +184,7 @@
    "Deer muzzleloader",
    false,
    "AB",
-   true
+   "deer"
   ],
   [
    "2026-11-28",
@@ -193,7 +193,7 @@
    "Deer firearms season",
    false,
    "AB",
-   true
+   "deer"
   ],
   [
    "2027-01-08",
@@ -202,7 +202,7 @@
    "Deer firearms, late segment (Region B)",
    false,
    "B",
-   true
+   "deer"
   ],
   [
    "2027-09-04",
@@ -211,7 +211,7 @@
    "Squirrel season",
    true,
    "AB",
-   false
+   "small"
   ],
   [
    "2027-10-02",
@@ -220,7 +220,7 @@
    "Ruffed grouse season",
    true,
    "AB",
-   false
+   "small"
   ],
   [
    "2027-11-06",
@@ -229,7 +229,7 @@
    "Rabbit season",
    true,
    "AB",
-   false
+   "small"
   ],
   [
    "2027-09-10",
@@ -238,7 +238,7 @@
    "Deer archery",
    true,
    "AB",
-   true
+   "deer"
   ],
   [
    "2027-10-24",
@@ -247,7 +247,7 @@
    "Deer archery",
    true,
    "AB",
-   true
+   "deer"
   ],
   [
    "2027-12-13",
@@ -256,7 +256,7 @@
    "Deer archery",
    true,
    "AB",
-   true
+   "deer"
   ],
   [
    "2027-10-21",
@@ -265,7 +265,7 @@
    "Deer muzzleloader",
    true,
    "AB",
-   true
+   "deer"
   ],
   [
    "2027-10-25",
@@ -274,7 +274,7 @@
    "Antlerless muzzleloader (Region B) and black bear (permit holders)",
    true,
    "B",
-   true
+   "deer"
   ],
   [
    "2027-12-18",
@@ -283,7 +283,7 @@
    "Deer muzzleloader",
    true,
    "AB",
-   true
+   "deer"
   ],
   [
    "2027-11-27",
@@ -292,37 +292,9 @@
    "Deer firearms season",
    true,
    "AB",
-   true
+   "deer"
   ]
  ],
- "frederickPrivateSundays": {
-  "2026-10-04": "archery",
-  "2026-10-11": "archery",
-  "2026-10-18": "archery",
-  "2026-10-25": "archery",
-  "2026-11-01": "archery",
-  "2026-11-08": "archery",
-  "2026-11-15": "junior hunt / archery",
-  "2026-11-22": "archery",
-  "2026-11-29": "firearms",
-  "2026-12-06": "firearms",
-  "2026-12-20": "muzzleloader",
-  "2026-12-27": "muzzleloader",
-  "2027-01-03": "archery",
-  "2027-01-10": "firearms",
-  "2027-10-03": "archery",
-  "2027-10-10": "archery",
-  "2027-10-17": "archery",
-  "2027-10-24": "archery",
-  "2027-10-31": "archery",
-  "2027-11-07": "archery",
-  "2027-11-14": "junior hunt / archery",
-  "2027-11-21": "archery",
-  "2027-11-28": "firearms",
-  "2027-12-05": "firearms",
-  "2027-12-19": "muzzleloader",
-  "2027-12-26": "muzzleloader"
- },
  "places": [
   {
    "id": "catoctin-np",
@@ -388,7 +360,7 @@
    "sunday": "closed",
    "summary": "7,000+ acres hunted for deer, turkey, squirrel and grouse, Monday–Saturday. Includes the middle section of the Catoctin Trail.",
    "notes": [
-    "No hunting on Sundays. Frederick County opens no public land to Sunday hunting."
+    "No hunting on Sundays. Frederick County opens no public land to Sunday hunting of any kind."
    ],
    "links": [
     [
@@ -439,7 +411,8 @@
    "sunday": "closed",
    "summary": "Two hunting areas, open Monday–Saturday. Hunters can't shoot within 150 yards of the AT, but they can walk it to reach the hunting areas.",
    "notes": [
-    "State law bans hunting in all state parks on Sundays."
+    "State law bans hunting in all state parks on Sundays.",
+    "Washington County allows Sunday hunting on private land for deer, turkey and small game, so bordering land may be hunted on Sundays."
    ],
    "links": [
     [
@@ -506,7 +479,8 @@
    "sunday": "closed",
    "summary": "500 acres are hunted Monday–Saturday. The lake area is not.",
    "notes": [
-    "State law bans hunting in all state parks on Sundays."
+    "State law bans hunting in all state parks on Sundays.",
+    "Washington County allows Sunday hunting on private land for deer, turkey and small game, so bordering land may be hunted on Sundays."
    ],
    "links": [
     [
@@ -552,7 +526,8 @@
    "nps": true,
    "summary": "No hunting in the park. A flat, reliable option during rifle season.",
    "notes": [
-    "Private and state land border the towpath, so you may hear shots."
+    "Private and state land border the towpath, so you may hear shots.",
+    "Between Big Pool and Hancock, and around Four Locks, the towpath borders Indian Springs, Prather's Neck and Sideling Hill WMAs. Hunting is allowed there on some Sundays, so Sundays aren't automatically quieter on those stretches."
    ],
    "links": [
     [
@@ -565,7 +540,15 @@
     "Towpath",
     "Point of Rocks",
     "Brunswick",
-    "Monocacy Aqueduct"
+    "Monocacy Aqueduct",
+    "Four Locks",
+    "Big Pool",
+    "Hancock"
+   ],
+   "borders": [
+    "indian-springs",
+    "prathers-neck",
+    "sideling-hill"
    ]
   },
   {
@@ -641,20 +624,86 @@
    "county": "Washington",
    "region": "A",
    "kind": "hunted",
-   "sunday": "open",
-   "summary": "A public wildlife management area hunted in all seasons, and one of the few public lands near Frederick open to hunting on Sundays.",
+   "sunday": "designated",
+   "summary": "About 6,600 acres around Clear Spring and Blairs Valley, hunted in every season. One of three Washington County WMAs where DNR allows hunting on Sundays.",
    "notes": [
     "It's in Deer Region A, so Jan 8–10 is archery here, not firearms.",
-    "Sunday deer, turkey, small game and furbearer hunting are all allowed on designated public land in western Washington County."
+    "On Sundays: deer on DNR's listed dates, plus turkey and small game whenever those seasons are open. Coyote and fox hunting are allowed on Sundays too.",
+    "DNR's map shows the C&O Canal towpath and Western Maryland Rail Trail along its southern edge."
    ],
    "links": [
     [
-     "Sunday deer hunting table",
-     "https://www.eregulations.com/maryland/hunting/sunday-deer-hunting/"
+     "Indian Springs WMA",
+     "https://dnr.maryland.gov/wildlife/Pages/publiclands/western/indiansprings.aspx"
+    ],
+    [
+     "DNR hunting calendar (Sunday tables, pp. 3–5)",
+     "https://dnr.maryland.gov/wildlife/Documents/Hunting-Seasons-Calendar.pdf"
     ]
    ],
    "aliases": [
-    "Indian Springs"
+    "Indian Springs",
+    "Blairs Valley",
+    "Clear Spring"
+   ]
+  },
+  {
+   "id": "sideling-hill",
+   "name": "Sideling Hill WMA",
+   "manager": "Maryland DNR",
+   "county": "Washington",
+   "region": "A",
+   "kind": "hunted",
+   "sunday": "designated",
+   "summary": "Rugged ridges along Sideling Hill Creek west of Hancock, open to hikers and hunters seven days a week. DNR allows Sunday hunting here.",
+   "notes": [
+    "On Sundays: deer on DNR's listed dates, plus turkey and small game whenever those seasons are open.",
+    "Its south end meets the C&O Canal towpath and the Western Maryland Rail Trail.",
+    "It also reaches into Allegany County, which follows the same Sunday rules."
+   ],
+   "links": [
+    [
+     "Sideling Hill WMA",
+     "https://dnr.maryland.gov/wildlife/Pages/publiclands/western/sidelinghill.aspx"
+    ],
+    [
+     "DNR hunting calendar (Sunday tables, pp. 3–5)",
+     "https://dnr.maryland.gov/wildlife/Documents/Hunting-Seasons-Calendar.pdf"
+    ]
+   ],
+   "aliases": [
+    "Sideling Hill",
+    "Sideling Hill Creek",
+    "Hancock"
+   ]
+  },
+  {
+   "id": "prathers-neck",
+   "name": "Prather's Neck WMA",
+   "manager": "Maryland DNR",
+   "county": "Washington",
+   "region": "A",
+   "kind": "hunted",
+   "sunday": "designated",
+   "summary": "215 acres on a Potomac River bend near Four Locks, about 6 miles south of Clear Spring. DNR allows Sunday hunting here.",
+   "notes": [
+    "On Sundays: deer on DNR's listed dates, plus turkey and small game whenever those seasons are open.",
+    "The C&O Canal towpath follows the river around the neck.",
+    "Deer Region A is assumed because DNR lists it with the Region A Sunday lands."
+   ],
+   "links": [
+    [
+     "Prather's Neck WMA",
+     "https://dnr.maryland.gov/wildlife/Pages/publiclands/western/prathersneck.aspx"
+    ],
+    [
+     "DNR hunting calendar (Sunday tables, pp. 3–5)",
+     "https://dnr.maryland.gov/wildlife/Documents/Hunting-Seasons-Calendar.pdf"
+    ]
+   ],
+   "aliases": [
+    "Prathers Neck",
+    "Four Locks"
    ]
   },
   {
@@ -736,5 +785,137 @@
    ],
    "note": "Hunters can't shoot within 150 yards of the AT, but it crosses hunted state park land. The towpath, Gathland and Washington Monument sections have no hunting."
   }
- ]
+ ],
+ "sundayRules": {
+  "note": "From DNR's 2026-27 Hunting Seasons Calendar: Sunday deer table (p. 3, read by cell position), Sunday turkey table (p. 4) and Sunday small game table (p. 5). Hours: full = same as Mon-Sat; 1030 = half hour before sunrise to 10:30 a.m.",
+  "nextSeason": "2027-08-01",
+  "counties": {
+   "Frederick": {
+    "deer": {
+     "B": {
+      "lands": "private",
+      "dates": {
+       "2026-10-04": "full",
+       "2026-10-11": "full",
+       "2026-10-18": "full",
+       "2026-10-25": "full",
+       "2026-11-01": "full",
+       "2026-11-08": "full",
+       "2026-11-15": "full",
+       "2026-11-22": "full",
+       "2026-11-29": "full",
+       "2026-12-06": "full",
+       "2026-12-20": "full",
+       "2026-12-27": "full",
+       "2027-01-03": "full",
+       "2027-01-10": "full"
+      },
+      "estimated": {
+       "2027-10-03": "full",
+       "2027-10-10": "full",
+       "2027-10-17": "full",
+       "2027-10-24": "full",
+       "2027-10-31": "full",
+       "2027-11-07": "full",
+       "2027-11-14": "full",
+       "2027-11-21": "full",
+       "2027-11-28": "full",
+       "2027-12-05": "full",
+       "2027-12-19": "full",
+       "2027-12-26": "full"
+      }
+     }
+    },
+    "turkey": null,
+    "small": null
+   },
+   "Washington": {
+    "deer": {
+     "A": {
+      "lands": "private+designated",
+      "dates": {
+       "2026-09-13": "full",
+       "2026-09-20": "full",
+       "2026-09-27": "full",
+       "2026-10-04": "full",
+       "2026-10-11": "full",
+       "2026-10-18": "full",
+       "2026-10-25": "full",
+       "2026-11-01": "full",
+       "2026-11-08": "full",
+       "2026-11-15": "full",
+       "2026-11-22": "full",
+       "2026-11-29": "full",
+       "2026-12-06": "full",
+       "2026-12-20": "full",
+       "2026-12-27": "full",
+       "2027-01-03": "full",
+       "2027-01-10": "full",
+       "2027-01-17": "full",
+       "2027-01-24": "full",
+       "2027-01-31": "full"
+      }
+     },
+     "B": {
+      "lands": "private",
+      "dates": {
+       "2026-09-13": "full",
+       "2026-09-20": "full",
+       "2026-09-27": "full",
+       "2026-10-04": "full",
+       "2026-10-11": "full",
+       "2026-10-18": "full",
+       "2026-10-25": "full",
+       "2026-11-01": "full",
+       "2026-11-08": "full",
+       "2026-11-15": "full",
+       "2026-11-22": "full",
+       "2026-11-29": "full",
+       "2026-12-06": "full",
+       "2026-12-20": "full",
+       "2026-12-27": "full",
+       "2027-01-03": "full",
+       "2027-01-10": "full",
+       "2027-01-17": "full",
+       "2027-01-24": "full",
+       "2027-01-31": "full"
+      }
+     }
+    },
+    "turkey": "private+designated",
+    "small": "private+designated"
+   },
+   "Montgomery": {
+    "deer": {
+     "B": {
+      "lands": "private",
+      "dates": {
+       "2026-09-13": "1030",
+       "2026-09-20": "1030",
+       "2026-09-27": "1030",
+       "2026-10-04": "1030",
+       "2026-10-11": "1030",
+       "2026-10-18": "1030",
+       "2026-10-25": "1030",
+       "2026-11-01": "full",
+       "2026-11-08": "1030",
+       "2026-11-15": "full",
+       "2026-11-22": "1030",
+       "2026-11-29": "full",
+       "2026-12-06": "1030",
+       "2026-12-20": "1030",
+       "2026-12-27": "1030",
+       "2027-01-03": "1030",
+       "2027-01-10": "1030",
+       "2027-01-17": "1030",
+       "2027-01-24": "1030",
+       "2027-01-31": "1030"
+      }
+     }
+    },
+    "turkey": null,
+    "small": null
+   }
+  }
+ }
 }

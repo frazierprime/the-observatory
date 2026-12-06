@@ -22,7 +22,7 @@ TAG = {2: "CAUTION", 3: "HIGH", 4: "AVOID"}
 WHY = {
     2: "Bowhunters or turkey hunters may be out. Hunted public land is open to hikers: wear blaze orange and stay on trails.",
     3: "Muzzleloader deer season. Expect gunshots. Consider no-hunting parks (Catoctin Mountain Park, Gambrill SP, C&O Canal) Mon-Sat.",
-    4: "Firearms deer season, the riskiest days to hike. Avoid hunted public land Mon-Sat; use no-hunting parks or hike on Sunday.",
+    4: "Firearms deer season, the riskiest days to hike. Avoid hunted public land Mon-Sat; use no-hunting parks, or hike on Sunday away from the Washington County WMAs that allow Sunday hunting.",
 }
 
 
@@ -60,7 +60,7 @@ def build_ics():
         if lvl < 2 or region == "A":
             continue
         title = f"[{TAG[lvl]}] {label}" + (" (proposed)" if proj else "")
-        desc = WHY[lvl] + " Sundays: no hunting on state park or Frederick County public land."
+        desc = WHY[lvl] + " Sundays: no hunting on state park or Frederick County public land; Indian Springs, Prather's Neck and Sideling Hill WMAs are the exceptions."
         if proj:
             desc += " Dates are DNR proposals; confirm before relying on them."
         lines += [
@@ -68,14 +68,15 @@ def build_ics():
             f"DTSTART;VALUE=DATE:{day(start):%Y%m%d}", f"DTEND;VALUE=DATE:{day(end) + dt.timedelta(days=1):%Y%m%d}",
             "SUMMARY:" + esc(title), "DESCRIPTION:" + esc(desc), "TRANSP:TRANSPARENT", "END:VEVENT",
         ]
-    for d, kind in data["frederickPrivateSundays"].items():
-        desc = "Frederick County allows Sunday deer hunting on private land only. Wear orange where trails border private land."
-        if d >= "2027-08-01":
-            desc += " Tentative for 2027-28."
+    fred = data["sundayRules"]["counties"]["Frederick"]["deer"]["B"]
+    for d in sorted({**fred["dates"], **fred.get("estimated", {})}):
+        desc = "Frederick County allows Sunday deer hunting on private land only, on DNR's listed Sundays. Wear orange where trails border private land."
+        if d >= data["sundayRules"]["nextSeason"]:
+            desc += " Estimated: DNR hasn't published 2027-28 Sunday dates."
         lines += [
             "BEGIN:VEVENT", f"UID:{SLUG}-sunday-{d}@{SLUG}", f"DTSTAMP:{stamp}",
             f"DTSTART;VALUE=DATE:{day(d):%Y%m%d}", f"DTEND;VALUE=DATE:{day(d) + dt.timedelta(days=1):%Y%m%d}",
-            "SUMMARY:" + esc(f"Sunday: public land closed to hunting; private-land deer ({kind})"),
+            "SUMMARY:" + esc("Sunday: Frederick public land closed; private-land deer hunting allowed"),
             "DESCRIPTION:" + esc(desc), "TRANSP:TRANSPARENT", "END:VEVENT",
         ]
     lines.append("END:VCALENDAR")
