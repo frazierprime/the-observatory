@@ -176,6 +176,7 @@ tr.pick:hover td { background: var(--bg); }
 .ref-card .btn { text-decoration: none; white-space: nowrap; }
 @media (max-width: 560px) { .ref-card { grid-template-columns: 1fr; } .ref-card .btn { justify-self: start; } }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.about { width: fit-content; max-width: 100%; }
 textarea { width: 100%; min-height: 80px; font: .78rem/1.4 ui-monospace, monospace; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); padding: 8px; }
 .cal-links { display: grid; gap: 8px; }
 .cal-links a { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--ink); background: var(--bg); }
@@ -256,7 +257,7 @@ footer ul { margin: 0; padding-left: 18px; }
 </section>
 
 <div class="cols">
-  <section class="card" aria-label="About">
+  <section class="card about" aria-label="About">
     <h2>How this works</h2>
     <p class="small">__NAME__ combines three things the state publishes separately: <strong>season dates</strong>, <strong>which land allows hunting on which days</strong>, and <strong>Sunday exceptions</strong>. For a trail, it checks each section and shows the worst one. Statuses say whether hunting is <em>permitted</em>. They don't promise anyone's safety. Wear blaze orange from September through January, and in spring turkey season.</p>
     <p class="small"><strong>Why “Mast Year”?</strong> A mast year is a fall with a heavy acorn crop. It shapes where deer go, and so where hunters go.</p>
@@ -265,13 +266,13 @@ footer ul { margin: 0; padding-left: 18px; }
     <p class="small"><strong>Missing a trail, or see something wrong?</strong> <span id="feedback">Tell the <a href="mailto:joshfrazier2113@gmail.com?subject=Mast%20Year%20feedback">maintainer</a>.</span></p>
   </section>
 </div>
-+<section class="card ref-card" aria-labelledby="refTitle">
+<section class="card ref-card" aria-labelledby="refTitle">
   <div>
     <h2 id="refTitle">Hunting rules across Maryland</h2>
     <p class="small">Which county parks close for deer hunts this season, how Sunday hunting works, the rules for state parks, forests, reservoirs and refuges, and links to every official source.</p>
   </div>
   <a class="btn" href="reference.html">Open the reference</a>
-+</section>
+</section>
 
 <footer>
   <strong>Sources</strong>
