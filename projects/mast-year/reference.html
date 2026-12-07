@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hunting rules on Maryland public land: a hiker's reference · Mast Year</title>
+<meta property="og:title" content="Mast Year: hunting rules on Maryland public land, a hiker's reference">
+<meta name="description" content="Who sets hunting rules on Maryland's parks, forests, refuges and reservoirs, which days parks close for managed deer hunts in 2026–27, how Sunday hunting works, and links to every official source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens and components copied from src/template.html so this page matches the app.
+   Additions for this page are marked "reference page". */
+:root {
+  --bg: #f2f4ef;
+  --surface: #ffffff;
+  --ink: #18211b;
+  --muted: #5a665d;
+  --line: #d6dcd2;
+  --accent: #e8590c;
+  --accent-ink: #ffffff;
+  /* reference page: link text color. #e8590c is 3.6:1 on white (below WCAG AA for text); this shade is 5.6:1. */
+  --link: #b4440b;
+  --l0: #e1eedf; --l0-ink: #2a5730; --l0-bar: #3f8a47;
+  --l1: #eef0c6; --l1-ink: #5a5810; --l1-bar: #a8a227;
+  --l2: #fbe2a0; --l2-ink: #774b00; --l2-bar: #e0a100;
+  --l3: #f8b78a; --l3-ink: #772a00; --l3-bar: #e8590c;
+  --l4: #d6402a; --l4-ink: #ffffff; --l4-bar: #c4321c;
+  --sun: #c3e2f3; --sun-ink: #134a66; --sun-bar: #2f86b5;
+  --unk: #e6e6e6; --unk-ink: #444; --unk-bar: #999;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121814; --surface: #1b231e; --ink: #e6ebe5; --muted: #98a59b; --line: #2d3832;
+    --accent: #ff7a33; --link: #ff7a33;
+    --l0: #1d3322; --l0-ink: #a6d8ac; --l0-bar: #5cb565;
+    --l1: #37381b; --l1-ink: #e0de8c; --l1-bar: #c9c33c;
+    --l2: #4a380d; --l2-ink: #ffd27a; --l2-bar: #f0b429;
+    --l3: #582a11; --l3-ink: #ffc29a; --l3-bar: #ff7a33;
+    --l4: #a8301c; --l4-ink: #ffffff; --l4-bar: #ff5a3c;
+    --sun: #16374a; --sun-ink: #a9dcf5; --sun-bar: #4fb0e3;
+    --unk: #2b2b2b; --unk-ink: #ccc; --unk-bar: #777;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121814; --surface: #1b231e; --ink: #e6ebe5; --muted: #98a59b; --line: #2d3832;
+  --accent: #ff7a33; --link: #ff7a33;
+  --l0: #1d3322; --l0-ink: #a6d8ac; --l0-bar: #5cb565;
+  --l1: #37381b; --l1-ink: #e0de8c; --l1-bar: #c9c33c;
+  --l2: #4a380d; --l2-ink: #ffd27a; --l2-bar: #f0b429;
+  --l3: #582a11; --l3-ink: #ffc29a; --l3-bar: #ff7a33;
+  --l4: #a8301c; --l4-ink: #ffffff; --l4-bar: #ff5a3c;
+  --sun: #16374a; --sun-ink: #a9dcf5; --sun-bar: #4fb0e3;
+  --unk: #2b2b2b; --unk-ink: #ccc; --unk-bar: #777;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { scroll-padding-top: 12px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 16px 16px 64px; display: grid; gap: 22px; }
+h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: .01em; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.2rem; }
+h4 { font-size: 1.1rem; }
+p { margin: 0; max-width: 70ch; }
+.muted { color: var(--muted); }
+.small { font-size: .9rem; }
+button { font: inherit; }
+
+header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.mark { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); position: relative; flex: none; }
+.mark::after { content: ""; position: absolute; left: 13px; top: 6px; width: 8px; height: 22px; border-radius: 2px; background: var(--accent-ink); }
+.brand .name { font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; line-height: 1; color: var(--ink); text-decoration: none; }
+.brand p { font-size: .9rem; color: var(--muted); }
+.toplinks { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.home { font-size: .85rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+.home:hover { color: var(--ink); text-decoration: underline; }
+.chip { font-size: .8rem; font-weight: 700; border: 1px solid var(--line); background: var(--surface); padding: 4px 10px; border-radius: 999px; color: var(--muted); }
+.btn { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 600; }
+.btn:hover { border-color: var(--ink); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); text-decoration: none; display: inline-block; }
+a:focus-visible, .btn:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.headline { border-radius: 12px; padding: 14px 16px; display: grid; gap: 4px; }
+.headline .v { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
+.headline ul { margin: 4px 0 0; padding-left: 18px; }
+.headline a { color: inherit; font-weight: 700; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .82rem; margin: 0; padding: 0; list-style: none; }
+.legend li { display: inline-flex; gap: 6px; align-items: center; }
+.sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; flex: none; }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.tablewrap:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+caption { text-align: left; padding: 10px 10px 4px; font-weight: 700; }
+caption .small { font-weight: 400; display: block; color: var(--muted); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--bg); font-size: .9rem; }
+tbody th { font-weight: 700; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+td.dt, th.dt { white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.c0 { background: var(--l0); color: var(--l0-ink); } .b0 { background: var(--l0-bar); }
+.c1 { background: var(--l1); color: var(--l1-ink); } .b1 { background: var(--l1-bar); }
+.c2 { background: var(--l2); color: var(--l2-ink); } .b2 { background: var(--l2-bar); }
+.c3 { background: var(--l3); color: var(--l3-ink); } .b3 { background: var(--l3-bar); }
+.c4 { background: var(--l4); color: var(--l4-ink); } .b4 { background: var(--l4-bar); }
+.cS { background: var(--sun); color: var(--sun-ink); } .bS { background: var(--sun-bar); }
+.cU { background: var(--unk); color: var(--unk-ink); } .bU { background: var(--unk-bar); }
+footer { font-size: .85rem; color: var(--muted); display: grid; gap: 6px; }
+
+/* ---- reference page additions ---- */
+.skip { position: absolute; left: 8px; top: -60px; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 8px; font-weight: 700; z-index: 20; text-decoration: none; }
+.skip:focus { top: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.intro h1 { font-size: 2.2rem; line-height: 1.05; }
+.intro { display: grid; gap: 8px; }
+.toc ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
+.toc a { display: grid; grid-template-columns: 6px 1fr; gap: 10px; align-items: center; padding: 8px 10px 8px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 700; overflow: hidden; }
+.toc a .bar { align-self: stretch; }
+.toc a:hover { border-color: var(--ink); }
+section.block { display: grid; gap: 14px; }
+section.block > header { display: grid; gap: 4px; }
+.prose { display: grid; gap: 10px; }
+.prose ul, .prose ol, .card ul { margin: 0; padding-left: 20px; max-width: 75ch; }
+.prose li + li, .card li + li { margin-top: 4px; }
+.layers { counter-reset: layer; list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.layers li { display: grid; grid-template-columns: 6px 1fr; gap: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 10px 0; background: var(--surface); overflow: hidden; }
+.layers li .bar { align-self: stretch; }
+.layers strong { font-family: var(--font-display); font-size: 1.1rem; }
+.note { border-left: 4px solid var(--accent); background: var(--surface); padding: 10px 12px; border-radius: 0 8px 8px 0; }
+details { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+details > summary { cursor: pointer; padding: 10px 12px 10px 28px; }
+details > summary .sum { display: inline; font-size: 1.2rem; }
+details[open] > summary { border-bottom: 1px solid var(--line); }
+details > .inner { padding: 12px; display: grid; gap: 12px; }
+details > .inner .tablewrap { border-radius: 8px; }
+.links { margin: 0; padding-left: 20px; columns: 2 300px; column-gap: 28px; }
+.links li { break-inside: avoid; margin-bottom: 6px; }
+.links .src { display: block; font-size: .82rem; color: var(--muted); }
+.ext::after { content: " ↗"; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+tr.past td, tr.past th { color: var(--muted); }
+tr.past .pill { background: var(--unk); color: var(--unk-ink); }
+tr.past[hidden] { display: none; }
+.warn { font-weight: 700; color: var(--l2-ink); background: var(--l2); border-radius: 4px; padding: 0 5px; }
+.totop { font-size: .85rem; font-weight: 600; }
+@media print {
+  .skip, .toc, .controls, .totop { display: none !important; }
+  details > .inner { display: grid !important; }
+  body { background: #fff; }
+  .ext::after { content: " (" attr(href) ")"; font-size: .75rem; word-break: break-all; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"></div>
+    <div>
+      <a class="name" href="./">Mast Year</a>
+      <p>When is hunting allowed where you hike? Maryland</p>
+    </div>
+  </div>
+  <nav class="toplinks" aria-label="Site">
+    <a class="home" href="./">← Back to the hiking calendar</a>
+    <span class="chip">Unofficial · compiled <time datetime="2026-12-06">Dec 6, 2026</time></span>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1" class="wrap" style="padding:0">
+
+<div class="intro">
+  <h1>Hunting on Maryland public land: a hiker's reference</h1>
+  <p>Maryland's hunting rules are spread across state regulations, park packets, county schedules and federal refuge guides. This page gathers them in one place for hikers: who decides, which days parks close for deer hunts this season, how Sundays work, and where to check the official word.</p>
+  <p class="small muted">Covers the 2026–27 season. Statuses and dates describe what is <em>permitted</em> or <em>scheduled</em>; they don't promise anyone's safety. Always confirm with the land manager before you go.</p>
+</div>
+
+<div class="headline c2" role="note" aria-label="Before you hike">
+  <div class="v">Before you hike, September through January</div>
+  <ul>
+    <li>Wear blaze orange or pink on any land that allows hunting, and in spring turkey season (mid-April to late May).</li>
+    <li>Check the place's calendar in <a href="./">Mast Year</a>, then the closure schedules below. Some county parks and refuges close entirely on hunt days.</li>
+    <li>The busiest weeks are firearms deer season: <time datetime="2026-11-28">Nov 28</time> – <time datetime="2026-12-12">Dec 12, 2026</time>, plus <time datetime="2027-01-08">Jan 8–9, 2027</time> in Region B.</li>
+    <li>Stay on marked trails, especially where public land borders private land.</li>
+  </ul>
+</div>
+
+<nav class="toc" aria-labelledby="toc-h">
+  <h2 id="toc-h" class="sr-only">On this page</h2>
+  <ol>
+    <li><a href="#closures"><span class="bar b4" aria-hidden="true"></span>Park closures for deer hunts</a></li>
+    <li><a href="#who"><span class="bar b2" aria-hidden="true"></span>Who sets the rules</a></li>
+    <li><a href="#sundays"><span class="bar bS" aria-hidden="true"></span>Sunday hunting</a></li>
+    <li><a href="#lands"><span class="bar b3" aria-hidden="true"></span>Rules by type of land</a></li>
+    <li><a href="#safety"><span class="bar b1" aria-hidden="true"></span>Safety zones and orange</a></li>
+    <li><a href="#sources"><span class="bar b0" aria-hidden="true"></span>Official sources</a></li>
+    <li><a href="#limits"><span class="bar bU" aria-hidden="true"></span>What's missing</a></li>
+  </ol>
+</nav>
+
+<!-- ================= CLOSURES ================= -->
+<section class="block" id="closures" aria-labelledby="closures-h">
+  <header>
+    <h2 id="closures-h">Park closures for managed deer hunts, 2026–27</h2>
+    <p>Some land managers close a park outright on hunt days. These are the clearest "don't go" days for hikers. Archery hunts usually leave parks open; firearms hunts and night sharpshooting usually close them.</p>
+  </header>
+
+  <ul class="legend" aria-label="Closure legend">
+    <li><span class="sw c4" aria-hidden="true"></span>Closed all day</li>
+    <li><span class="sw c3" aria-hidden="true"></span>Closed part of the day</li>
+    <li><span class="sw c1" aria-hidden="true"></span>Closed after dark only</li>
+    <li><span class="sw c2" aria-hidden="true"></span>Open, with archery hunting</li>
+  </ul>
+
+  <div class="controls">
+    <button class="btn" type="button" id="pastToggle" aria-pressed="false" hidden>Hide past dates</button>
+    <span class="small muted" id="pastMsg" role="status"></span>
+  </div>
+
+  <details open id="montgomery">
+    <summary><h3 class="sum">Montgomery County parks (Montgomery Parks)</h3></summary>
+    <div class="inner">
+      <p class="small">Source: <a class="ext" href="https://montgomeryparks.org/deer-population-management-schedule-locations/" target="_blank" rel="noopener noreferrer">Montgomery Parks deer management schedule<span class="sr-only"> (opens in a new tab)</span></a>. Affected parks are posted with yellow "Park Notice" signs.</p>
+      <div class="tablewrap" role="region" aria-labelledby="mc-fire" tabindex="0">
+        <table class="dated">
+          <caption id="mc-fire">Firearms hunts: park closed for 24 hours <span class="small">From just before sunrise to just after sunset, including the whole day.</span></caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Park</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr data-date="2026-10-08"><th scope="row" class="dt"><time datetime="2026-10-08">Thu, Oct 8, 2026</time></th><td>Hoyles Mill Conservation Park (Boyds)</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-10-10"><th scope="row" class="dt"><time datetime="2026-10-10">Sat, Oct 10, 2026</time></th><td>Bennett Creek Conservation Park (Damascus)</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-10-16"><th scope="row" class="dt"><time datetime="2026-10-16">Fri, Oct 16, 2026</time></th><td>Woodstock Equestrian Park (Beallsville)</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-10-27"><th scope="row" class="dt"><time datetime="2026-10-27">Tue, Oct 27, 2026</time></th><td>Rachel Carson Conservation Park (Olney)</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-10-29"><th scope="row" class="dt"><time datetime="2026-10-29">Thu, Oct 29, 2026</time></th><td>Black Hill Regional Park, Ten Mile Creek segment; Bucklodge Forest Conservation Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-10-31"><th scope="row" class="dt"><time datetime="2026-10-31">Sat, Oct 31, 2026</time></th><td>Hoyles Mill Conservation Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-11-03"><th scope="row" class="dt"><time datetime="2026-11-03">Tue, Nov 3, 2026</time></th><td>Rachel Carson Conservation Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-11-05"><th scope="row" class="dt"><time datetime="2026-11-05">Thu, Nov 5, 2026</time></th><td>Woodstock Equestrian Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-11-07"><th scope="row" class="dt"><time datetime="2026-11-07">Sat, Nov 7, 2026</time></th><td>Bennett Creek Conservation Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-11-12"><th scope="row" class="dt"><time datetime="2026-11-12">Thu, Nov 12, 2026</time></th><td>Hoyles Mill Conservation Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-11-14"><th scope="row" class="dt"><time datetime="2026-11-14">Sat, Nov 14, 2026</time></th><td>Black Hill Regional Park, Ten Mile Creek segment; Bucklodge Forest Conservation Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-11-17"><th scope="row" class="dt"><time datetime="2026-11-17">Tue, Nov 17, 2026</time></th><td>Rachel Carson Conservation Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-11-19"><th scope="row" class="dt"><time datetime="2026-11-19">Thu, Nov 19, 2026</time></th><td>Woodstock Equestrian Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-11-21"><th scope="row" class="dt"><time datetime="2026-11-21">Sat, Nov 21, 2026</time></th><td>Hoyles Mill Conservation Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-12-01"><th scope="row" class="dt"><time datetime="2026-12-01">Tue, Dec 1, 2026</time></th><td>Rachel Carson Conservation Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-12-02"><th scope="row" class="dt"><time datetime="2026-12-02">Wed, Dec 2, 2026</time></th><td>Royce Hanson Conservation Park at Broad Run (Dickerson)</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-12-03"><th scope="row" class="dt"><time datetime="2026-12-03">Thu, Dec 3, 2026</time></th><td>Hoyles Mill Conservation Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-12-05"><th scope="row" class="dt"><time datetime="2026-12-05">Sat, Dec 5, 2026</time></th><td>Woodstock Equestrian Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-12-08"><th scope="row" class="dt"><time datetime="2026-12-08">Tue, Dec 8, 2026</time></th><td>Little Bennett Regional Park (Clarksburg)</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-12-09"><th scope="row" class="dt"><time datetime="2026-12-09">Wed, Dec 9, 2026</time></th><td>Little Bennett Regional Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-12-11"><th scope="row" class="dt"><time datetime="2026-12-11">Fri, Dec 11, 2026</time></th><td>Black Hill Regional Park, Ten Mile Creek segment; Bucklodge Forest Conservation Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-12-15"><th scope="row" class="dt"><time datetime="2026-12-15">Tue, Dec 15, 2026</time></th><td>Little Bennett Regional Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-12-16"><th scope="row" class="dt"><time datetime="2026-12-16">Wed, Dec 16, 2026</time></th><td>Little Bennett Regional Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-12-17"><th scope="row" class="dt"><time datetime="2026-12-17">Thu, Dec 17, 2026</time></th><td>Bennett Creek Conservation Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-12-18"><th scope="row" class="dt"><time datetime="2026-12-18">Fri, Dec 18, 2026</time></th><td>Little Bennett Regional Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-12-19"><th scope="row" class="dt"><time datetime="2026-12-19">Sat, Dec 19, 2026</time></th><td>Hoyles Mill Conservation Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2026-12-30"><th scope="row" class="dt"><time datetime="2026-12-30">Wed, Dec 30, 2026</time></th><td>Royce Hanson Conservation Park at Broad Run</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2027-01-02"><th scope="row" class="dt"><time datetime="2027-01-02">Sat, Jan 2, 2027</time></th><td>Woodstock Equestrian Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2027-01-06"><th scope="row" class="dt"><time datetime="2027-01-06">Wed, Jan 6, 2027</time></th><td>Royce Hanson Conservation Park at Broad Run</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2027-01-07"><th scope="row" class="dt"><time datetime="2027-01-07">Thu, Jan 7, 2027</time></th><td>Hoyles Mill Conservation Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2027-01-09"><th scope="row" class="dt"><time datetime="2027-01-09">Sat, Jan 9, 2027</time></th><td>Bennett Creek Conservation Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2027-01-16"><th scope="row" class="dt"><time datetime="2027-01-16">Sat, Jan 16, 2027</time></th><td>Black Hill Regional Park, Ten Mile Creek segment; Bucklodge Forest Conservation Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+            <tr data-date="2027-01-23"><th scope="row" class="dt"><time datetime="2027-01-23">Sat, Jan 23, 2027</time></th><td>Hoyles Mill Conservation Park</td><td><span class="pill c4">Closed all day</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cols">
+        <div class="card">
+          <h4>Night sharpshooting</h4><p><span class="pill c1">Closed after dark only</span></p>
+          <p class="small">Park Police sharpshooting, Monday to Friday nights, <time datetime="2027-01-15">Jan 15</time> – <time datetime="2027-03-31">Mar 31, 2027</time>. Parks and all their trails close from sunset to sunrise. Daytime hiking is unaffected.</p>
+          <ul class="small">
+            <li>Agricultural History Farm Park (with Rock Creek stream valley units 15–16)</li>
+            <li>Layhill Local Park</li>
+            <li>Martin Luther King Jr. Recreational Park</li>
+            <li>Northwest Branch Recreational Park; Northwest Branch Stream Valley Park units 4 (incl. Kemp Mill Estates) and 7</li>
+            <li>Northwest Golf Course</li>
+            <li>Ovid Hazen Wells Recreational Park</li>
+            <li>Paint Branch Stream Valley Park units 5–6</li>
+            <li>Red Door Store Historical Cultural Park</li>
+            <li>Sligo Creek Stream Valley Park unit 5 (incl. Colt Terrace)</li>
+            <li>Wheaton Regional Park</li>
+            <li>Woodlawn Cultural Special Park</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Archery hunts</h4><p><span class="pill c2">Open, with archery hunting</span></p>
+          <p class="small">Monday to Saturday, September 2026 – January 2027, half an hour before sunrise to half an hour after sunset. Parks stay open; wear orange.</p>
+          <ul class="small">
+            <li>Bennett Creek, Blockhouse Point, Bucklodge, Oak Ridge, Ten Mile Creek and Royce Hanson (Broad Run) conservation parks</li>
+            <li>Black Hill Regional Park (day-use area east of Route 121)</li>
+            <li>Cabin John Stream Valley Park units 1–3</li>
+            <li>Damascus Recreational Park / Magruder Branch (incl. Wildcat Branch unit 3)</li>
+            <li>Great Seneca Stream Valley Park units 1–4, Goshen Branch, North Germantown Greenway (incl. Blunt Road)</li>
+            <li>Little Bennett Creek Stream Valley Park</li>
+            <li>Lois Y. Green Conservation Park / Cabin Branch / Hunters Woods</li>
+            <li>Muddy Branch Stream Valley Park units 1–3</li>
+            <li>North Branch Stream Valley Park unit 4</li>
+            <li>Washington Grove Conservation Park / Piedmont Crossing</li>
+            <li>Watts Branch Stream Valley Park units 1–4</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small muted">No operations this winter (postponed): Cabin John Regional Park, Laytonia, Muncaster, Needwood Golf Course, North Branch units 2–3, Rock Creek Regional Park, Rock Creek Stream Valley units 2, 3 and 7, Sligo Creek Golf Course, Pope Farm Nursery.</p>
+    </div>
+  </details>
+
+  <details id="howard">
+    <summary><h3 class="sum">Howard County parks</h3></summary>
+    <div class="inner">
+      <p class="note small"><span class="warn">Unconfirmed</span> These dates come from the county's page as captured by a search index; the page itself didn't fully load for us. Two parks were listed with identical dates, so one may be mislabeled. In past seasons each hunt ran from dawn to noon with the park closed to other visitors. Call Howard County Natural Resources at <a href="tel:+14103134724">410-313-4724</a> before relying on these.</p>
+      <div class="tablewrap" role="region" aria-labelledby="hc-cap" tabindex="0">
+        <table>
+          <caption id="hc-cap">Managed hunts, October 2026 – January 2027</caption>
+          <thead><tr><th scope="col">Park</th><th scope="col">Type</th><th scope="col">Dates</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Alpha Ridge Park <span class="warn" title="Dates may be mislabeled">?</span></th><td><span class="pill c3">Firearms, likely closed mornings</span></td><td>Oct 5, Oct 21, Nov 13, Dec 7, 2026; Jan 14, 2027</td></tr>
+            <tr><th scope="row">West Friendship Park <span class="warn" title="Dates may be mislabeled">?</span></th><td><span class="pill c3">Firearms, likely closed mornings</span></td><td>Oct 5, Oct 21, Nov 13, Dec 7, 2026; Jan 14, 2027</td></tr>
+            <tr><th scope="row">High Ridge Park</th><td><span class="pill c3">Firearms, likely closed mornings</span></td><td>Oct 9, Oct 23, Nov 20, Dec 18, 2026; Jan 25, 2027</td></tr>
+            <tr><th scope="row">Schooley Mill Park</th><td><span class="pill c3">Firearms, likely closed mornings</span></td><td>Oct 19, Nov 6, Dec 9, 2026; Jan 7, Jan 27, 2027</td></tr>
+            <tr><th scope="row">Blandair Park (north)</th><td><span class="pill c2">Archery</span></td><td>Oct 7, Oct 27, Nov 16, Dec 11, 2026; Jan 29, 2027</td></tr>
+            <tr><th scope="row">David Force Park</th><td><span class="pill c2">Archery</span></td><td>Oct 15, Nov 4, Dec 4, Dec 21, 2026; Jan 21, 2027</td></tr>
+            <tr><th scope="row">Benson Branch Park</th><td><span class="pill c2">Archery</span></td><td>Any day Mon–Sat, Oct 1, 2026 – Jan 31, 2027</td></tr>
+            <tr><th scope="row">Fulton Park</th><td><span class="pill c2">Archery</span></td><td>Any day Mon–Sat, Oct 1, 2026 – Jan 31, 2027</td></tr>
+            <tr><th scope="row">Middle Patuxent Environmental Area</th><td><span class="pill cU">DNR firearms hunts</span></td><td>2026–27 dates not found</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Howard's firearms program uses shotguns, specified straight-walled rifle cartridges and muzzleloaders, fired only from elevated stands. Source: <a class="ext" href="https://www.howardcountymd.gov/natural-resources" target="_blank" rel="noopener noreferrer">Howard County Natural Resources<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+    </div>
+  </details>
+
+  <details id="pg">
+    <summary><h3 class="sum">Prince George's County parks</h3></summary>
+    <div class="inner">
+      <div class="tablewrap" role="region" aria-labelledby="pg-cap" tabindex="0">
+        <table>
+          <caption id="pg-cap">Public deer hunting in state seasons <span class="small">Parks stay open. Hunters need a DNR reservation.</span></caption>
+          <thead><tr><th scope="col">Park</th><th scope="col">Weapons</th><th scope="col">Days and hours</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Marlboro Natural Area</th><td>Archery only</td><td>Mon–Sat, 1½ h before sunrise to 1½ h after sunset</td></tr>
+            <tr><th scope="row">Gardner Road Park</th><td>Archery, muzzleloader, shotgun, primitive</td><td>Mon–Sat, same hours</td></tr>
+            <tr><th scope="row">Queen Anne Bridge Road</th><td>Archery only</td><td>Mon–Sat, same hours</td></tr>
+            <tr><th scope="row">Aquasco Farm</th><td>Archery, muzzleloader, shotgun, primitive</td><td>Mon–Sat, same hours</td></tr>
+            <tr><th scope="row">Patuxent River Park, Billingsley</th><td>Archery only</td><td>Mon–Fri only, 9 a.m. to 1½ h after sunset</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h4>Night sharpshooting, Feb 1 – Mar 31</h4><p><span class="pill c1">Closed after dark only</span></p>
+        <p class="small">Parks close from sunset to sunrise while Park Police work. The county says the 2027 list is posted in November; this is the current list: Brandywine-North Keys Community Park, Compton-Bassett Farm, Dyson Farm Complex, Enterprise Golf Course, Governor's Bridge Natural Area / Greenbranch, Henson Creek Stream Valley Park, Marlton Community Park, Oxon Hill Manor, Patuxent River Park, Randall Farm, Watkins Regional Park.</p>
+      </div>
+      <p class="small muted">Source: <a class="ext" href="https://www.pgparks.com/529/Deer-Management" target="_blank" rel="noopener noreferrer">Prince George's Parks deer management<span class="sr-only"> (opens in a new tab)</span></a>. Trail closures are also sent as Nixle alerts.</p>
+    </div>
+  </details>
+
+  <details id="refuges">
+    <summary><h3 class="sum">Wildlife refuges, reservoirs and other dated closures</h3></summary>
+    <div class="inner">
+      <div class="tablewrap" role="region" aria-labelledby="oth-cap" tabindex="0">
+        <table class="dated">
+          <caption id="oth-cap">Other scheduled hunt days and closures</caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Place</th><th scope="col">What happens</th></tr></thead>
+          <tbody>
+            <tr data-date="2026-10-31"><th scope="row" class="dt"><time datetime="2026-10-31">Sat, Oct 31, 2026</time></th><td>WSSC Patuxent reservoirs (Triadelphia, Duckett)</td><td><span class="pill c3">Shotgun hunt until 11 a.m.</span></td></tr>
+            <tr data-date="2026-11-07"><th scope="row" class="dt"><time datetime="2026-11-07">Sat, Nov 7, 2026</time></th><td>WSSC Patuxent reservoirs</td><td><span class="pill c3">Shotgun hunt until 11 a.m.</span></td></tr>
+            <tr data-date="2026-11-28"><th scope="row" class="dt"><time datetime="2026-11-28">Sat, Nov 28, 2026</time></th><td>Avondale, Hugg-Thomas WMAs; Hanover Watershed, Maring, Sawmill, Spiegel, Woodbrook CWMAs; Stoney Demonstration Forest; Seneca Creek SP (Schaeffer Farm)</td><td><span class="pill c4">Firearms opener, lottery hunters</span></td></tr>
+            <tr data-date="2026-12-04"><th scope="row" class="dt"><time datetime="2026-12-04">Fri, Dec 4, 2026</time></th><td>Blackwater National Wildlife Refuge</td><td><span class="pill c4">Most of Wildlife Drive and some trails closed</span></td></tr>
+            <tr data-date="2027-01-08"><th scope="row" class="dt"><time datetime="2027-01-08">Fri, Jan 8, 2027</time></th><td>Blackwater National Wildlife Refuge</td><td><span class="pill c4">Most of Wildlife Drive and some trails closed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="small">
+        <li><strong>Eastern Neck National Wildlife Refuge</strong> closes entirely on its deer hunt days (October–November). <a class="ext" href="https://www.fws.gov/sites/default/files/documents/2026-07/hunting-deer-hunt-closure-dates-eastern-neck-nwr-2026.pdf" target="_blank" rel="noopener noreferrer">Full 2026 closure list (PDF)<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>National parks</strong> (Catoctin Mountain Park, Antietam, Monocacy, C&amp;O Canal, Greenbelt) don't allow hunting, but close areas for deer reduction between November and March, announced a few weeks ahead on each park's news page.</li>
+        <li><strong>Rock Creek Park</strong> (DC, linked to Montgomery trails) may close trails in daylight from <time datetime="2026-11-01">Nov 1, 2026</time> to <time datetime="2027-03-31">Mar 31, 2027</time>.</li>
+        <li><strong>Sawmill and Hanover Watershed CWMAs</strong> (Carroll County) flip the usual rule: during firearms season (Hanover: September–February and spring turkey season), people who aren't hunting may visit <em>only on Sundays</em>.</li>
+      </ul>
+    </div>
+  </details>
+  <p><a class="totop" href="#main">Back to top</a></p>
+</section>
+
+<!-- ================= WHO ================= -->
+<section class="block" id="who" aria-labelledby="who-h">
+  <header>
+    <h2 id="who-h">Who sets the rules</h2>
+    <p>Whether hunting is allowed where you're hiking on a given day depends on several layers, each published by a different office.</p>
+  </header>
+  <ol class="layers">
+    <li><span class="bar b4" aria-hidden="true"></span><div><strong>1. Statewide seasons.</strong> <span class="small">Maryland DNR sets which animals can be hunted, with which weapons, on which dates, statewide. The <a class="ext" href="https://dnr.maryland.gov/wildlife/Documents/Hunting-Seasons-Calendar.pdf" target="_blank" rel="noopener noreferrer">Hunting Seasons Calendar (PDF)<span class="sr-only"> (opens in a new tab)</span></a> is the summary; the <a class="ext" href="https://www.eregulations.com/maryland/hunting/" target="_blank" rel="noopener noreferrer">Guide to Hunting &amp; Trapping<span class="sr-only"> (opens in a new tab)</span></a> has the details. Updated every August.</span></div></li>
+    <li><span class="bar bS" aria-hidden="true"></span><div><strong>2. Sunday rules.</strong> <span class="small">State law decides which Sundays are open, in which counties, on which land, and for how many hours. See <a href="#sundays">Sunday hunting</a>.</span></div></li>
+    <li><span class="bar b3" aria-hidden="true"></span><div><strong>3. The land manager.</strong> <span class="small">Each park, forest, refuge or reservoir decides whether to allow hunting at all, which species and weapons, and whether hunters need a reservation. Many allow only part of the property, only Monday to Saturday, or only bows.</span></div></li>
+    <li><span class="bar b2" aria-hidden="true"></span><div><strong>4. Closure days.</strong> <span class="small">Some managers close the park on specific hunt days. See <a href="#closures">Park closures</a>.</span></div></li>
+  </ol>
+</section>
+
+<!-- ================= SUNDAYS ================= -->
+<section class="block" id="sundays" aria-labelledby="sun-h">
+  <header>
+    <h2 id="sun-h">Sunday hunting</h2>
+    <p>Sunday is often the safest day to hike in Maryland, but not everywhere.</p>
+  </header>
+  <div class="cols">
+    <div class="card">
+      <h3>Always closed on Sundays</h3>
+      <ul class="small">
+        <li>All Maryland <strong>state parks</strong>, including natural environment areas and natural resources management areas.</li>
+        <li>Most county parks with hunting programs (Montgomery, Prince George's, Howard, Calvert).</li>
+        <li>The Baltimore City reservoirs (Liberty, Prettyboy, Loch Raven) and Patuxent Research Refuge.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Can be open on Sundays</h3>
+      <ul class="small">
+        <li><strong>Private land</strong> in most counties, on DNR's listed Sundays. Trails next to private land may hear shots.</li>
+        <li><strong>Designated public land</strong> in Allegany, Cecil, Garrett, St. Mary's, Washington (Region A), Wicomico and Worcester counties, such as Green Ridge, Savage River and Potomac-Garrett state forests and several WMAs. Somerset opens public land leased to hunt clubs.</li>
+        <li><strong>Assateague Island National Seashore</strong>: new for 2026–27, Sunday deer hunting is open in every deer season.</li>
+        <li>Some counties limit Sunday shooting to before 10:30 a.m.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note small"><strong>Changing in 2027.</strong> A 2026 law (Chapter 421) hands Sunday rules to DNR from <time datetime="2027-07-01">July 1, 2027</time>. DNR must keep at least the Sundays allowed on June 30, 2027, and state parks stay closed on Sundays. Mast Year marks 2027–28 Sundays as estimates until DNR publishes the new rules. <a class="ext" href="https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_421_hb1063e.pdf" target="_blank" rel="noopener noreferrer">Read Chapter 421 (PDF)<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+  <p class="small">Exact dates: DNR's Sunday tables for <a class="ext" href="https://www.eregulations.com/maryland/hunting/sunday-deer-hunting/" target="_blank" rel="noopener noreferrer">deer<span class="sr-only"> (opens in a new tab)</span></a>, <a class="ext" href="https://www.eregulations.com/maryland/hunting/sunday-wild-turkey-hunting" target="_blank" rel="noopener noreferrer">turkey<span class="sr-only"> (opens in a new tab)</span></a>, <a class="ext" href="https://www.eregulations.com/maryland/hunting/sunday-small-game-hunting" target="_blank" rel="noopener noreferrer">small game<span class="sr-only"> (opens in a new tab)</span></a> and <a class="ext" href="https://www.eregulations.com/maryland/hunting/sunday-furbearer-hunting" target="_blank" rel="noopener noreferrer">furbearers<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+</section>
+
+<!-- ================= LANDS ================= -->
+<section class="block" id="lands" aria-labelledby="lands-h">
+  <header>
+    <h2 id="lands-h">Rules by type of land</h2>
+    <p>What to expect on each kind of public land, with the details that matter most for hikers.</p>
+  </header>
+
+  <details open>
+    <summary><h3 class="sum">State parks</h3></summary>
+    <div class="inner">
+      <ul class="small">
+        <li>Many parks allow hunting only in marked hunting areas, Monday to Saturday. Some allow none at all, e.g. Gambrill, Gathland, Washington Monument, Big Run, Swallow Falls, Herrington Manor, New Germany and Wye Oak.</li>
+        <li>No state park hunting from the end of spring turkey season (late May) until September 1.</li>
+        <li>Hunters may be in the park 1½ hours before sunrise and must leave 1½ hours after sunset.</li>
+        <li>The South Mountain hunting areas border the Appalachian Trail; hunting isn't allowed on the National Park Service's AT land itself.</li>
+      </ul>
+      <div class="tablewrap" role="region" aria-labelledby="sp-cap" tabindex="0">
+        <table>
+          <caption id="sp-cap">Parks with special limits</caption>
+          <thead><tr><th scope="col">Park</th><th scope="col">What's hunted</th><th scope="col">Notes for hikers</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a class="ext" href="https://dnr.maryland.gov/publiclands/Pages/central/PatapscoValley/Hunting.aspx" target="_blank" rel="noopener noreferrer">Patapsco Valley<span class="sr-only"> (opens in a new tab)</span></a></th><td>Deer only, in 18 hunting areas</td><td>No bottlenecked rifle cartridges.</td></tr>
+            <tr><th scope="row"><a class="ext" href="https://dnr.maryland.gov/publiclands/Pages/central/PatuxentRiver/Hunting.aspx" target="_blank" rel="noopener noreferrer">Patuxent River<span class="sr-only"> (opens in a new tab)</span></a></th><td>Small game, dove, deer (bow, muzzleloader, shotgun) on 5,000+ acres</td><td>Night coyote hunting in designated areas.</td></tr>
+            <tr><th scope="row"><a class="ext" href="https://dnr.maryland.gov/publiclands/pages/parkmaps/monocacy_map.aspx" target="_blank" rel="noopener noreferrer">Monocacy NRMA<span class="sr-only"> (opens in a new tab)</span></a></th><td>All seasons and weapons on about 1,800 acres</td><td>Includes waterfowl and dove.</td></tr>
+            <tr><th scope="row"><a class="ext" href="https://dnr.maryland.gov/publiclands/Documents/Elk-Neck/ENSP-Hunting-Information.pdf" target="_blank" rel="noopener noreferrer">Elk Neck<span class="sr-only"> (opens in a new tab)</span></a></th><td>Deer: bow, muzzleloader, shotgun</td><td>Bow Sep 11, 2026 – Feb 3, 2027; junior hunt Nov 14.</td></tr>
+            <tr><th scope="row"><a class="ext" href="https://dnr.maryland.gov/publiclands/Documents/Fair-Hill-NRMA/BOW-HUNTING-RULES-AND-REGS.pdf" target="_blank" rel="noopener noreferrer">Fair Hill NRMA<span class="sr-only"> (opens in a new tab)</span></a></th><td>Archery deer only</td><td>Sep 11, 2026 – Jan 31, 2027, plus primitive archery Feb 1–3.</td></tr>
+            <tr><th scope="row"><a class="ext" href="https://dnr.maryland.gov/publiclands/Pages/western/FortFrederick/Fort-Frederick-State-Park-Hunting.aspx" target="_blank" rel="noopener noreferrer">Fort Frederick<span class="sr-only"> (opens in a new tab)</span></a></th><td>Archery deer only, about 250 acres</td><td>Hunting area is split by the C&amp;O Canal towpath.</td></tr>
+            <tr><th scope="row"><a class="ext" href="https://dnr.maryland.gov/publiclands/Pages/central/Rocks/Hunting.aspx" target="_blank" rel="noopener noreferrer">Rocks<span class="sr-only"> (opens in a new tab)</span></a></th><td>Archery deer only</td><td>Deer Creek and Cameron areas.</td></tr>
+            <tr><th scope="row"><a class="ext" href="https://dnr.maryland.gov/publiclands/Documents/Cypress-Branch/HUNTING-AT-CBSP.PDF" target="_blank" rel="noopener noreferrer">Cypress Branch<span class="sr-only"> (opens in a new tab)</span></a></th><td>Archery deer only, about 75 acres</td><td>No firearms season.</td></tr>
+            <tr><th scope="row"><a class="ext" href="https://dnr.maryland.gov/publiclands/Documents/Tuckahoe/TSP-Complex-Hunting-Regulations.pdf" target="_blank" rel="noopener noreferrer">Tuckahoe<span class="sr-only"> (opens in a new tab)</span></a></th><td>Small game, goose (lottery), deer on about 1,000 acres</td><td>No Sunday or night hunting.</td></tr>
+            <tr><th scope="row"><a class="ext" href="https://dnr.maryland.gov/publiclands/Documents/CFSP_HuntingMap.pdf" target="_blank" rel="noopener noreferrer">Cunningham Falls<span class="sr-only"> (opens in a new tab)</span></a></th><td>Deer, turkey, small game in marked areas</td><td>Hunting map shows where.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary><h3 class="sum">State forests</h3></summary>
+    <div class="inner">
+      <ul class="small">
+        <li><a class="ext" href="https://dnr.maryland.gov/forests/Pages/publiclands/Greenridge/hunting-trapping.aspx" target="_blank" rel="noopener noreferrer">Green Ridge<span class="sr-only"> (opens in a new tab)</span></a> (about 49,000 acres), <a class="ext" href="https://dnr.maryland.gov/forests/Pages/publiclands/SavageRiver/Hunting.aspx" target="_blank" rel="noopener noreferrer">Savage River<span class="sr-only"> (opens in a new tab)</span></a> (about 55,000) and <a class="ext" href="https://dnr.maryland.gov/forests/Pages/publiclands/PotomacGarrett/hunting-trapping.aspx" target="_blank" rel="noopener noreferrer">Potomac-Garrett<span class="sr-only"> (opens in a new tab)</span></a> (about 19,000) are hunted almost everywhere except posted safety zones, and are open to deer hunting on DNR's listed Sundays.</li>
+        <li>State parks inside them (Big Run, New Germany, Herrington Manor, Swallow Falls) are not hunted, but their trails run into the forests.</li>
+        <li>Black bear season (late October) applies in Allegany, Frederick, Garrett and Washington counties.</li>
+        <li><a class="ext" href="https://dnr.maryland.gov/forests/pages/publiclands/eastern_pocomokeforest-recreation.aspx" target="_blank" rel="noopener noreferrer">Pocomoke State Forest<span class="sr-only"> (opens in a new tab)</span></a> has more than 25 miles of hiking trails, with hunting in season.</li>
+        <li><a class="ext" href="https://dnr.maryland.gov/forests/Pages/publiclands/CFL/Hunting.aspx" target="_blank" rel="noopener noreferrer">Chesapeake Forest Lands<span class="sr-only"> (opens in a new tab)</span></a> on the lower Eastern Shore mix public tracts with tracts leased to hunt clubs. You need written permission to enter a leased tract from September 1 to June 1.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><h3 class="sum">Wildlife management areas</h3></summary>
+    <div class="inner">
+      <ul class="small">
+        <li>Maryland's 64 WMAs exist mainly for wildlife and hunting. Expect hunting in every season, often including dove and waterfowl.</li>
+        <li>Some WMAs are open to Sunday hunting (see <a href="#sundays">Sundays</a>).</li>
+        <li>Several small central-Maryland WMAs and county-owned CWMAs run a lottery for the firearms opener (<time datetime="2026-11-28">Nov 28, 2026</time>).</li>
+        <li>Per-property rules are in DNR's <a class="ext" href="https://dnr.maryland.gov/wildlife/Documents/Free-Public-Hunting-Permit-Program.pdf" target="_blank" rel="noopener noreferrer">Free Public Hunting Permit packet, 2026–27 (PDF)<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><h3 class="sum">Reservoirs and watersheds</h3></summary>
+    <div class="inner">
+      <ul class="small">
+        <li><strong>Liberty and Prettyboy reservoirs</strong> (Baltimore City): archery only, all game except waterfowl, Monday to Saturday. No hunting south of MD 26 at Liberty.</li>
+        <li><strong>Loch Raven Reservoir</strong>: archery deer only in designated areas; never on the Torrey C. Brown (NCR) Rail Trail.</li>
+        <li>No hunting within 50 feet of the shoreline at any Baltimore City reservoir. <a class="ext" href="https://dnr.maryland.gov/wildlife/Documents/Reservoir-Permit.pdf" target="_blank" rel="noopener noreferrer">Reservoir rules (PDF)<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>WSSC Patuxent reservoirs</strong> (Triadelphia, Duckett): archery in designated areas, plus a few shotgun hunt mornings. <a class="ext" href="https://www.wsscwater.com/deer" target="_blank" rel="noopener noreferrer">WSSC deer program<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>Frederick City Watershed</strong>: managed by DNR as a cooperative WMA; you need a permit to be there after posted hours.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><h3 class="sum">County and city parks</h3></summary>
+    <div class="inner">
+      <ul class="small">
+        <li><strong>Montgomery, Howard and Prince George's</strong>: managed hunts and sharpshooting, see <a href="#closures">closures</a>.</li>
+        <li><strong>Calvert</strong>: hunting at <a class="ext" href="https://calvertparks.org/hunting.html" target="_blank" rel="noopener noreferrer">Biscoe Gray Heritage Farm, Hughes Tree Farm and Flag Ponds Nature Park<span class="sr-only"> (opens in a new tab)</span></a>, never on Sundays. Flag Ponds allows only bows and crossbows, starting mid-December. 2026–27 dates aren't posted yet.</li>
+        <li><strong>St. Mary's</strong>: deer bowhunting at Myrtle Point Park by DNR reservation.</li>
+        <li><strong>Carroll</strong>: county-owned land is hunted as DNR cooperative WMAs (Hahn, Farver, Maring, Sawmill, Spiegel, Woodbrook).</li>
+        <li><strong>Anne Arundel</strong>: runs a volunteer deer program, but its parks and dates aren't published online.</li>
+        <li><strong>Baltimore City</strong>: no hunting in city parks. Sharpshooting is planned; no dates yet.</li>
+        <li>We found no county-park hunting programs in Frederick, Washington, Allegany, Garrett, Harford or Charles counties.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><h3 class="sum">National parks and wildlife refuges</h3></summary>
+    <div class="inner">
+      <ul class="small">
+        <li><strong>No hunting</strong> at Catoctin Mountain Park, Antietam and Monocacy battlefields, or the C&amp;O Canal. Deer reduction closes parts of these parks between November and March. <a class="ext" href="https://www.nps.gov/cato/learn/nature/deer-management-frequently-asked-questions.htm" target="_blank" rel="noopener noreferrer">Catoctin deer management<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>Assateague Island National Seashore</strong> allows hunting in set zones, including Sunday deer hunting this season. <a class="ext" href="https://www.nps.gov/asis/planyourvisit/upload/2026-2027-ASIS-Hunt-Plan-508-v2-signed.pdf" target="_blank" rel="noopener noreferrer">2026–27 hunt plan (PDF)<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>Patuxent Research Refuge</strong> hunting runs September 1 to February 6, then resumes for spring turkey. <a class="ext" href="https://fws.gov/locations/patuxent-research-refuge/hunting" target="_blank" rel="noopener noreferrer">Refuge hunting page<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+        <li><strong>Blackwater and Eastern Neck refuges</strong> close drives, trails or the whole refuge on hunt days. See <a href="#refuges">dated closures</a>.</li>
+      </ul>
+    </div>
+  </details>
+  <p><a class="totop" href="#main">Back to top</a></p>
+</section>
+
+<!-- ================= SAFETY ================= -->
+<section class="block" id="safety" aria-labelledby="safety-h">
+  <header>
+    <h2 id="safety-h">Safety zones and blaze orange</h2>
+  </header>
+  <div class="cols">
+    <div class="card">
+      <h3>Safety zones</h3>
+      <ul class="small">
+        <li>No firearms hunting within <strong>150 yards</strong> of an occupied building, and within 300 yards of a school during school hours or activities.</li>
+        <li>For archery, the zone shrinks to about <strong>50 yards</strong> in many counties, often only from an elevated stand.</li>
+        <li>On Chesapeake Forest Lands, no hunting within 150 feet of a boundary with private land.</li>
+      </ul>
+      <p class="small muted">Safety zones protect buildings, not trails. A trail can run straight through a hunted area.</p>
+    </div>
+    <div class="card">
+      <h3>Be seen</h3>
+      <ul class="small">
+        <li>Wear a fluorescent orange or pink hat and vest from September through January, and in spring turkey season.</li>
+        <li>Put orange on your dog too.</li>
+        <li>Mornings and evenings are the busiest hunting hours. Midday is quieter.</li>
+        <li>Stay on marked trails and don't cut across private land.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section class="block" id="sources" aria-labelledby="src-h">
+  <header>
+    <h2 id="src-h">Official sources</h2>
+    <p class="small muted">All links open in a new tab. PDFs are marked.</p>
+  </header>
+  <div class="cols">
+    <div class="card">
+      <h3>Statewide</h3>
+      <ul class="links small">
+        <li><a class="ext" href="https://dnr.maryland.gov/wildlife/Documents/Hunting-Seasons-Calendar.pdf" target="_blank" rel="noopener noreferrer">Hunting Seasons Calendar 2026–27 (PDF)<span class="sr-only"> (opens in a new tab)</span></a><span class="src">Maryland DNR</span></li>
+        <li><a class="ext" href="https://www.eregulations.com/maryland/hunting/" target="_blank" rel="noopener noreferrer">Guide to Hunting &amp; Trapping 2026–27<span class="sr-only"> (opens in a new tab)</span></a><span class="src">Maryland DNR via eRegulations</span></li>
+        <li><a class="ext" href="https://www.eregulations.com/maryland/hunting/public-hunting-lands/" target="_blank" rel="noopener noreferrer">Public hunting lands<span class="sr-only"> (opens in a new tab)</span></a><span class="src">eRegulations</span></li>
+        <li><a class="ext" href="https://dnr.maryland.gov/wildlife/Documents/Free-Public-Hunting-Permit-Program.pdf" target="_blank" rel="noopener noreferrer">Free Public Hunting Permit packet 2026–27 (PDF)<span class="sr-only"> (opens in a new tab)</span></a><span class="src">Rules for each WMA and park hunting area</span></li>
+        <li><a class="ext" href="https://dnr.maryland.gov/wildlife/Documents/Waterfowl_Pocket_Guide.pdf" target="_blank" rel="noopener noreferrer">Waterfowl seasons 2026–27 (PDF)<span class="sr-only"> (opens in a new tab)</span></a><span class="src">Maryland DNR</span></li>
+        <li><a class="ext" href="https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_421_hb1063e.pdf" target="_blank" rel="noopener noreferrer">2026 Sunday hunting law, Ch. 421 (PDF)<span class="sr-only"> (opens in a new tab)</span></a><span class="src">Maryland General Assembly</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>State land</h3>
+      <ul class="links small">
+        <li><a class="ext" href="https://dnr.maryland.gov/wildlife/pages/publiclands/home.aspx" target="_blank" rel="noopener noreferrer">Wildlife management areas<span class="sr-only"> (opens in a new tab)</span></a><span class="src">DNR Wildlife &amp; Heritage Service</span></li>
+        <li><a class="ext" href="https://dnr.maryland.gov/wildlife/Pages/publiclands/wmacentral.aspx" target="_blank" rel="noopener noreferrer">Central region hunting lands<span class="sr-only"> (opens in a new tab)</span></a><span class="src">Lotteries and permit areas</span></li>
+        <li><a class="ext" href="https://dnr.maryland.gov/publiclands/Documents/MPS_HuntingProgram.pdf" target="_blank" rel="noopener noreferrer">Hunting in state parks (PDF, 2021)<span class="sr-only"> (opens in a new tab)</span></a><span class="src">Maryland Park Service; older, check park pages</span></li>
+        <li><a class="ext" href="https://dnr.maryland.gov/forests/Pages/publiclands/CFL/Public-Hunting-Maps-and-Directions.aspx" target="_blank" rel="noopener noreferrer">Chesapeake Forest public hunting tracts<span class="sr-only"> (opens in a new tab)</span></a><span class="src">Maryland Forest Service</span></li>
+        <li><a class="ext" href="https://dnr.maryland.gov/wildlife/Pages/publiclands/central/liberty.aspx" target="_blank" rel="noopener noreferrer">Liberty Reservoir<span class="sr-only"> (opens in a new tab)</span></a>, <a class="ext" href="https://dnr.maryland.gov/wildlife/pages/publiclands/central/prettyboy.aspx" target="_blank" rel="noopener noreferrer">Prettyboy<span class="sr-only"> (opens in a new tab)</span></a>, <a class="ext" href="https://dnr.maryland.gov/wildlife/pages/publiclands/central/lochraven.aspx" target="_blank" rel="noopener noreferrer">Loch Raven<span class="sr-only"> (opens in a new tab)</span></a><span class="src">Baltimore City reservoirs</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Federal, county and utility</h3>
+      <ul class="links small">
+        <li><a class="ext" href="https://www.nps.gov/choh/learn/management/superintendent-s-compendium.htm" target="_blank" rel="noopener noreferrer">C&amp;O Canal park rules<span class="sr-only"> (opens in a new tab)</span></a><span class="src">National Park Service</span></li>
+        <li><a class="ext" href="https://www.fws.gov/refuge/blackwater/visit-us/activities/hunting" target="_blank" rel="noopener noreferrer">Blackwater refuge hunting<span class="sr-only"> (opens in a new tab)</span></a><span class="src">U.S. Fish &amp; Wildlife Service</span></li>
+        <li><a class="ext" href="https://www.fws.gov/refuge/eastern-neck/visit-us/activities/hunting" target="_blank" rel="noopener noreferrer">Eastern Neck refuge hunting<span class="sr-only"> (opens in a new tab)</span></a><span class="src">U.S. Fish &amp; Wildlife Service</span></li>
+        <li><a class="ext" href="https://montgomeryparks.org/deer-population-management-schedule-locations/" target="_blank" rel="noopener noreferrer">Montgomery Parks schedule<span class="sr-only"> (opens in a new tab)</span></a><span class="src">M-NCPPC</span></li>
+        <li><a class="ext" href="https://www.pgparks.com/529/Deer-Management" target="_blank" rel="noopener noreferrer">Prince George's Parks deer management<span class="sr-only"> (opens in a new tab)</span></a><span class="src">M-NCPPC</span></li>
+        <li><a class="ext" href="https://www.howardcountymd.gov/natural-resources" target="_blank" rel="noopener noreferrer">Howard County deer management<span class="sr-only"> (opens in a new tab)</span></a><span class="src">Howard County Recreation &amp; Parks</span></li>
+        <li><a class="ext" href="https://www.wsscwater.com/deer" target="_blank" rel="noopener noreferrer">WSSC deer program<span class="sr-only"> (opens in a new tab)</span></a><span class="src">WSSC Water</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIMITS ================= -->
+<section class="block" id="limits" aria-labelledby="lim-h">
+  <header><h2 id="lim-h">What's missing or unconfirmed</h2></header>
+  <ul class="small" style="margin:0;padding-left:20px;max-width:75ch">
+    <li>Howard County dates are unconfirmed, and Middle Patuxent Environmental Area dates weren't found.</li>
+    <li>Anne Arundel County doesn't publish its park hunt list or dates online.</li>
+    <li>Calvert County hasn't posted 2026–27 dates.</li>
+    <li>National Park Service deer-reduction closures are announced a few weeks ahead; check each park's news page.</li>
+    <li>2027–28 Sunday rules will come from DNR's new regulations, expected in 2027.</li>
+  </ul>
+  <p class="small">See something wrong or out of date? Tell the maintainer through the <a href="./">main Mast Year page</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Not affiliated with Maryland DNR, the National Park Service, the U.S. Fish &amp; Wildlife Service, M-NCPPC, or any county. Compiled from public sources on <time datetime="2026-12-06">December 6, 2026</time>. Always confirm with the official rules.</p>
+</footer>
+</div>
+
+<script>
+// Progressive enhancement only: without JavaScript, every date is shown.
+(function () {
+  const t = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const rows = [...document.querySelectorAll("table.dated tr[data-date]")];
+  let past = 0;
+  rows.forEach(tr => {
+    if (tr.dataset.date < t) {
+      tr.classList.add("past"); past++;
+      const th = tr.querySelector("th");
+      if (th) th.insertAdjacentHTML("beforeend", '<span class="sr-only"> (past)</span>');
+    }
+  });
+  const btn = document.getElementById("pastToggle"), msg = document.getElementById("pastMsg");
+  if (!past) return;
+  btn.hidden = false;
+  btn.addEventListener("click", () => {
+    const hide = btn.getAttribute("aria-pressed") !== "true";
+    btn.setAttribute("aria-pressed", String(hide));
+    rows.forEach(tr => { if (tr.classList.contains("past")) tr.hidden = hide; });
+    msg.textContent = hide ? `${past} past dates hidden.` : `${past} past dates shown.`;
+  });
+})();
+</script>
+</body>
+</html>
