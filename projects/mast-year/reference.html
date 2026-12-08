@@ -81,8 +81,7 @@ button { font: inherit; }
 
 header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .brand { display: flex; align-items: center; gap: 10px; }
-.mark { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); position: relative; flex: none; }
-.mark::after { content: ""; position: absolute; left: 13px; top: 6px; width: 8px; height: 22px; border-radius: 2px; background: var(--accent-ink); }
+.mark { width: 34px; height: 34px; flex: none; display: block; }
 .brand .name { font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; line-height: 1; color: var(--ink); text-decoration: none; }
 .brand p { font-size: .9rem; color: var(--muted); }
 .toplinks { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -176,7 +175,7 @@ tr.past[hidden] { display: none; }
 
 <header class="top">
   <div class="brand">
-    <div class="mark" aria-hidden="true"></div>
+    <img class="mark" src="src/assets/favicon.svg" alt="" width="34" height="34">
     <div>
       <a class="name" href="./">Mast Year</a>
       <p>When is hunting allowed where you hike? Maryland</p>

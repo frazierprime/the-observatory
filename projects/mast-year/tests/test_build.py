@@ -369,11 +369,94 @@ def test_real_seasons_are_well_formed(real_build):
         assert category in ("deer", "turkey", "small", "none"), label
 
 
-def test_real_frederick_sunday_dates_are_sundays(real_build):
-    module, _ = real_build
-    rule = module.data["sundayRules"]["counties"]["Frederick"]["deer"]["B"]
-    for d in {**rule["dates"], **rule.get("estimated", {})}:
-        assert module.day(d).weekday() == 6, d
+def test_real_sunday_dates_are_sundays_in_every_county(real_data):
+    for county, c in real_data["sundayRules"]["counties"].items():
+        for region, g in c["deer"].items():
+            for d in {**g["dates"], **g.get("estimated", {})}:
+                assert dt.date.fromisoformat(d).weekday() == 6, f"{county} {region} {d}"
+
+
+def test_real_listed_sundays_come_before_estimated_ones(real_data):
+    nxt = real_data["sundayRules"]["nextSeason"]
+    for county, c in real_data["sundayRules"]["counties"].items():
+        for region, g in c["deer"].items():
+            assert all(d < nxt for d in g["dates"]), f"{county} {region}"
+            assert all(d >= nxt for d in g.get("estimated", {})), f"{county} {region}"
+
+
+def test_real_sunday_rules_cover_every_county(real_data, jurisdictions):
+    assert set(real_data["sundayRules"]["counties"]) == jurisdictions
+
+
+def test_real_sunday_hour_codes_are_ones_the_page_can_show(sunday_hour_codes, template_table):
+    # "full" needs no wording; every other code needs an entry in the county strip's HOURS_TEXT table,
+    # or the page would drop the hours. (Place statuses turn "pub*" codes into these via landHours.)
+    known = template_table("HOURS_TEXT")
+    for where, code in sunday_hour_codes:
+        assert code == "full" or code in known, f"{where}: {code}"
+
+
+def test_real_sunday_lands_are_ones_the_page_can_show(real_data, template_table):
+    known = template_table("LANDS")
+    for county, c in real_data["sundayRules"]["counties"].items():
+        lands = [g["lands"] for g in c["deer"].values()] + [c[k] for k in ("turkey", "small") if c[k]]
+        for value in lands:
+            assert value in known, f"{county}: {value}"
+
+
+def test_real_places_use_known_counties_and_regions(real_data, jurisdictions):
+    for p in real_data["places"]:
+        counties = p["county"].split("/")
+        assert set(counties) <= jurisdictions, p["id"]
+        assert p["region"] in ("A", "B"), p["id"]
+        if p["region"] == "A":  # Deer Region A is only in Garrett, Allegany and western Washington
+            assert set(counties) & {"Garrett", "Allegany", "Washington"}, p["id"]
+
+
+def test_real_places_have_the_fields_the_page_reads(real_data, real_template):
+    ids = [p["id"] for p in real_data["places"]]
+    assert len(ids) == len(set(ids))
+    for p in real_data["places"]:
+        for key in ("id", "name", "manager", "county", "region", "kind", "summary"):
+            assert isinstance(p.get(key), str) and p[key], f"{p['id']}: {key}"
+        assert isinstance(p["notes"], list) and isinstance(p["aliases"], list), p["id"]
+        assert all(len(l) == 2 and l[1].startswith("https://") for l in p["links"]), p["id"]
+        assert p["kind"] in ("hunted", "none", "unknown"), p["id"]
+        if p["kind"] == "hunted":
+            assert p.get("sunday") in ("closed", "designated"), p["id"]
+        if p.get("weapons") is not None:
+            assert f'place.weapons === "{p["weapons"]}"' in real_template, f"{p['id']}: the template doesn't handle weapons {p['weapons']}"
+
+
+def test_real_unverified_places_are_exactly_the_unknown_ones(real_data):
+    for p in real_data["places"]:
+        assert (p["kind"] == "unknown") == (p["check"]["status"] == "unverified"), p["id"]
+
+
+def test_real_sunday_designated_places_are_in_counties_with_designated_land(real_data):
+    rules = real_data["sundayRules"]["counties"]
+    for p in real_data["places"]:
+        if p.get("sunday") != "designated":
+            continue
+        ok = any(rules[c]["deer"].get(p["region"], {}).get("lands") == "private+designated"
+                 or "private+designated" in (rules[c]["turkey"], rules[c]["small"])
+                 for c in p["county"].split("/"))
+        assert ok, f"{p['id']} is Sunday-designated, but none of {p['county']} opens public land on Sundays"
+
+
+def test_real_trail_sections_are_places(real_data):
+    ids = {p["id"] for p in real_data["places"]}
+    for t in real_data["trails"]:
+        assert t["sections"] and set(t["sections"]) <= ids, t["id"]
+
+
+def test_real_build_has_no_frederick_only_wording(real_build):
+    module, project = real_build
+    module.main()
+    for name in ("index.html", "about.html"):
+        text = (project / name).read_text(encoding="utf-8")
+        assert "Frederick &amp; Washington Counties" not in text, name
+        assert "near Frederick" not in text, name
 
 
 def test_real_sources_are_title_url_pairs(real_build):

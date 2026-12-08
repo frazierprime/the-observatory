@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__NAME__</title>
-<meta property="og:title" content="__NAME__: hunting seasons for hikers near Frederick, MD">
-<meta name="description" content="Search a trail or park near Frederick, Maryland and see when it's open to hunting: a calendar for that place, or the specific dates you plan to hike.">
+<meta property="og:title" content="__NAME__: hunting seasons for hikers in Maryland">
+<meta name="description" content="Search a Maryland trail, park, state forest or wildlife area and see when it's open to hunting: a calendar for that place, or the specific dates you plan to hike.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -75,8 +75,7 @@ button, input { font: inherit; }
 
 header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .brand { display: flex; align-items: center; gap: 10px; }
-.mark { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); position: relative; flex: none; }
-.mark::after { content: ""; position: absolute; left: 13px; top: 6px; width: 8px; height: 22px; border-radius: 2px; background: var(--accent-ink); }
+.mark { width: 34px; height: 34px; flex: none; display: block; }
 .brand h1 { font-size: 1.9rem; line-height: 1; }
 .brand p { font-size: .9rem; color: var(--muted); }
 .toplinks { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -202,10 +201,10 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 <header class="top">
   <div class="brand">
-    <div class="mark" aria-hidden="true"></div>
+    <img class="mark" src="src/assets/favicon.svg" alt="" width="34" height="34">
     <div>
       <h1>__NAME__</h1>
-      <p>When is hunting allowed where you hike? Frederick &amp; Washington Counties, MD</p>
+      <p>When is hunting allowed where you hike? Maryland</p>
     </div>
   </div>
   <div class="toplinks"><a class="home" href="__HOME_URL__">← __HOME_LABEL__</a><a class="home" href="reference.html">Hunting rules reference</a><span class="chip">Unofficial · verified <span id="verified"></span></span></div>
@@ -331,7 +330,7 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
         if (cat === "deer") {
           const g = c.deer && c.deer[place.region]; if (!g) return;
           if (land === "designated" && g.lands !== "private+designated") return;
-          // 2027-28 Sundays aren't published: use the estimated dates, or assume open if a county has none.
+          // 2027-28 Sundays are only tentative: use the estimated dates, or assume open if a county has none.
           const guess = di >= SR.nextSeason, h = guess ? (g.estimated ? g.estimated[di] : "full") : g.dates[di];
           if (h) out.set(cat, { cat, guess, hours: landHours(h, land) });
         } else {
@@ -380,19 +379,22 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
       if (!open.length) {
         const ps = sundayKinds(place, di, r, "private");
         if (designated && lvl > 0) b.push("DNR allows some Sunday hunting on this land, but none of it is open today.");
-        if (!ps.length) return { cls: "cS", bar: "bS", label: "Sunday: closed", verdict: "No hunting here today (Sunday)", bullets: b, r };
+        if (!ps.length) {
+          if (di >= SR.nextSeason) b.push("2027–28 Sunday rules aren't final. DNR must allow at least this season's Sundays and may allow more, so check before you go.");
+          return { cls: "cS", bar: "bS", label: "Sunday: closed", verdict: "No hunting here today (Sunday)", bullets: b, r };
+        }
         const what = kindWords(ps, r), fire = ps.some(k => k.cat === "deer") && r.act.some(s => s[6] === "deer" && s[2] === 4);
         b.unshift(`This area is closed to hunting today, but hunting is legal on private land next to it: ${what}.`.replace(/\.\.$/, "."));
         if (fire) b.push("It's firearms deer season. Hunters with rifles, shotguns and handguns can be on private land right up to the boundary.");
         b.push("Stay on marked trails, wear blaze orange, and don't cut across private land.");
-        if (ps.some(k => k.guess)) b.push("DNR hasn't published 2027–28 Sunday deer dates yet, so this is an estimate.");
+        if (ps.some(k => k.guess)) b.push("DNR's 2027–28 Sunday deer dates are tentative, so this is an estimate. A 2026 law requires DNR to allow at least this season's Sundays.");
         return { cls: "cSP", bar: "bS", label: SP_LABEL, verdict: `Hunting allowed on nearby private land today (${what})`, bullets: b, r, spWhat: what };
       }
       const cats = new Set(open.map(k => k.cat));
       act = act.filter(s => cats.has(s[6]));
       lvl = act.reduce((m, s) => Math.max(m, s[2]), 0);
       b.push(`DNR allows Sunday hunting on this land. Open today: ${kindWords(open, here)}.`.replace(/\.\.$/, "."));
-      if (open.some(k => k.guess)) b.push("DNR hasn't published 2027–28 Sunday deer dates yet, so deer hunting is assumed possible.");
+      if (open.some(k => k.guess)) b.push("DNR's 2027–28 Sunday deer dates are tentative, so deer hunting is assumed possible.");
     }
     if (place.weapons && r.lvl > 0) b.push(place.weapons === "archery" && !r.act.some(s => s[6] === "deer" && s[2] > 2) ? "Only archery hunting is allowed here." : WEAPON_NOTE[place.weapons]);
     [...new Set([...act].sort((a, z) => z[2] - a[2]).map(s => s[3]))].forEach(x => b.push(x));
@@ -446,7 +448,7 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
     results = search(qEl.value); active = results.length ? 0 : -1;
     sugg.innerHTML = results.length
       ? results.map((r, i) => `<li role="option" id="opt${i}" data-i="${i}" aria-selected="${i === active}"><span>${esc(r.e.name)}${r.hit ? ` <span class="k">matches “${esc(r.hit)}”</span>` : ""}</span><span class="k">${esc(r.e.kind)}</span></li>`).join("")
-      : `<li class="empty">No match for “${esc(qEl.value)}”. __NAME__ covers Frederick &amp; Washington Counties so far. Tell us what to add.</li>`;
+      : `<li class="empty">No match for “${esc(qEl.value)}”. __NAME__ covers Maryland's state parks and forests, wildlife management areas and federal land, but not county or city parks. Tell us what to add.</li>`;
     sugg.classList.add("open"); qEl.setAttribute("aria-expanded", "true");
     if (active >= 0) qEl.setAttribute("aria-activedescendant", "opt0");
   }
@@ -525,7 +527,10 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
       const tk = c.turkey, sm = c.small, th = hoursNote([c.turkeyHours || "full"]), sh = hoursNote([c.smallHours || "full"]);
       if (!tk && !sm) parts.push("No Sunday turkey or small game hunting.");
       else if (tk === sm && th === sh) parts.push(`Sunday turkey and small game: ${LANDS[tk]}, in season${th}.`);
-      else { if (tk) parts.push(`Sunday turkey: ${LANDS[tk]}, in season${th}.`); if (sm) parts.push(`Sunday small game: ${LANDS[sm]}, in season${sh}.`); }
+      else {
+        parts.push(tk ? `Sunday turkey: ${LANDS[tk]}, in season${th}.` : "No Sunday turkey hunting.");
+        parts.push(sm ? `Sunday small game: ${LANDS[sm]}, in season${sh}.` : "No Sunday small game hunting.");
+      }
     }
     return `<div><strong>${esc(county)} County:</strong> ${esc(parts.join(" "))}</div>`;
   }

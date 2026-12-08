@@ -13,6 +13,7 @@ import importlib.util
 import itertools
 import json
 import pathlib
+import re
 import shutil
 
 import pytest
@@ -148,6 +149,48 @@ def real_build(tmp_path):
     for name in ("build.py", "data.json", "template.html", "about-template.html"):
         shutil.copy(REAL_SRC / name, src / name)
     return _load(tmp_path), tmp_path
+
+
+@pytest.fixture(scope="session")
+def real_data():
+    """The project's real data.json, parsed (read-only)."""
+    return json.loads((REAL_SRC / "data.json").read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="session")
+def real_template():
+    """The project's real template.html, as text: tests use it to check the data only uses codes the page knows."""
+    return (REAL_SRC / "template.html").read_text(encoding="utf-8")
+
+
+@pytest.fixture(scope="session")
+def template_table(real_template):
+    """The keys of a `const NAME = { ... };` lookup table in the template's script, e.g. HOURS_TEXT or LANDS."""
+    def keys(name):
+        m = re.search(r"const " + name + r" = \{(.*?)\};", real_template, re.S)
+        assert m, f"{name} not found in template.html"
+        return set(re.findall(r'"([^"]+)":', m.group(1)))
+    return keys
+
+
+@pytest.fixture(scope="session")
+def jurisdictions(real_data):
+    """Every county name in the area picker (23 counties and Baltimore City)."""
+    return {c for r in real_data["areas"]["regions"] for c in r["counties"]}
+
+
+@pytest.fixture(scope="session")
+def sunday_hour_codes(real_data):
+    """Every Sunday hours code used anywhere in sundayRules, with where it came from."""
+    out = []
+    for county, c in real_data["sundayRules"]["counties"].items():
+        for region, g in c["deer"].items():
+            for d, h in {**g["dates"], **g.get("estimated", {})}.items():
+                out.append((f"{county} deer {region} {d}", h))
+        for cat in ("turkey", "small"):
+            if f"{cat}Hours" in c:
+                out.append((f"{county} {cat}", c[f"{cat}Hours"]))
+    return out
 
 
 @pytest.fixture
