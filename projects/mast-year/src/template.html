@@ -318,7 +318,10 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
   // ---------- Sunday rules (DNR's Sunday deer, turkey and small game tables) ----------
   // Returns the kinds of hunting allowed on this Sunday, on this kind of land, in the place's county.
   // land: "private" (land next to a public area) or "designated" (public land DNR opens on Sundays).
+  // Hours: "full", "1030" (until 10:30 a.m.), "1030+pm" (until 10:30 a.m. and 3 p.m.-sunset).
+  // "pub1030" / "pub1030+pm" mean private land all day and designated public land on the shorter hours.
   const SR = DATA.sundayRules, KIND = { deer: "deer", turkey: "turkey", small: "small game" };
+  const landHours = (h, land) => h.startsWith("pub") ? (land === "designated" ? h.slice(3) : "full") : h;
   function sundayKinds(place, di, r, land) {
     const out = new Map();
     place.county.split("/").forEach(county => {
@@ -328,13 +331,13 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
         if (cat === "deer") {
           const g = c.deer && c.deer[place.region]; if (!g) return;
           if (land === "designated" && g.lands !== "private+designated") return;
-          if (di >= SR.nextSeason) out.set(cat, { cat, guess: true, hours: (g.estimated || {})[di] ? "full" : (g.estimated ? null : "full") });
-          else if (g.dates[di]) out.set(cat, { cat, hours: g.dates[di] });
-          if (out.has(cat) && out.get(cat).hours === null) out.delete(cat);
+          // 2027-28 Sundays aren't published: use the estimated dates, or assume open if a county has none.
+          const guess = di >= SR.nextSeason, h = guess ? (g.estimated ? g.estimated[di] : "full") : g.dates[di];
+          if (h) out.set(cat, { cat, guess, hours: landHours(h, land) });
         } else {
           const lands = c[cat]; if (!lands) return;
           if (land === "designated" && lands !== "private+designated") return;
-          out.set(cat, { cat, hours: "full" });
+          out.set(cat, { cat, hours: landHours(c[cat + "Hours"] || "full", land) });
         }
       });
     });
@@ -342,7 +345,20 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
   }
   // Names deer hunting by its weapon (firearms, muzzleloader, archery), since that's what matters to a hiker.
   const DEER_WORD = { 4: "firearms deer", 3: "muzzleloader deer", 2: "archery deer" };
-  const kindWords = (ks, r) => ks.map(k => (k.cat === "deer" ? DEER_WORD[Math.max(0, ...r.act.filter(s => s[6] === "deer").map(s => s[2]))] || "deer" : KIND[k.cat]) + (k.hours === "1030" ? " until 10:30 a.m." : "")).join(", ").replace(/, ([^,]*)$/, " and $1");
+  const HOURS_WORD = { "1030": " until 10:30 a.m.", "1030+pm": " until 10:30 a.m. and from 3 p.m. to sunset" };
+  const kindWords = (ks, r) => ks.map(k => (k.cat === "deer" ? DEER_WORD[Math.max(0, ...r.act.filter(s => s[6] === "deer").map(s => s[2]))] || "deer" : KIND[k.cat]) + (HOURS_WORD[k.hours] || "")).join(", ").replace(/, ([^,]*)$/, " and $1");
+  // Land-manager limits (place.weapons). Seasons are [start, end, level, label, proposed, scope, category].
+  // archery: only bowhunters, so any deer season counts as archery (level 2); deer and turkey only.
+  // deer: deer seasons only. waterfowl: blind sites only, so only low-level seasons outside deer and turkey.
+  const WEAPON_NOTE = { archery: "Only archery hunting is allowed here, so firearms and muzzleloader seasons mean bowhunters, not guns.",
+    deer: "Only deer hunting is allowed here.", waterfowl: "Only waterfowl hunting from designated blinds is allowed here." };
+  function limitSeasons(place, act) {
+    if (place.weapons === "archery") return act.filter(s => s[6] === "deer" || s[6] === "turkey")
+      .map(s => s[2] > 2 ? Object.assign([...s], { 2: 2, 3: s[3] + " (archery only here)" }) : s);
+    if (place.weapons === "deer") return act.filter(s => s[6] === "deer");
+    if (place.weapons === "waterfowl") return act.filter(s => s[6] === "none" && s[2] <= 1);
+    return act;
+  }
   const SP_LABEL = "Sunday: private land hunted";
   const RANK = { c0: 0, cS: 0, cSP: 0.5, c1: 1, cU: 1.5, c2: 2, c3: 3, c4: 4 };
   function placeStatus(place, d) {
@@ -356,26 +372,29 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
       return { cls: "c0", bar: "b0", label: "No hunting", verdict: "No hunting allowed here", bullets: b, r };
     }
     const designated = place.sunday === "designated";
-    let act = r.act, lvl = r.lvl;
+    // Hunting on this land follows its weapon limits; hunting on private land next to it doesn't.
+    let act = limitSeasons(place, r.act), lvl = act.reduce((m, s) => Math.max(m, s[2]), 0);
+    const here = { ...r, act };
     if (sunday) {
-      const open = designated ? sundayKinds(place, di, r, "designated") : [];
+      const open = designated ? sundayKinds(place, di, here, "designated") : [];
       if (!open.length) {
         const ps = sundayKinds(place, di, r, "private");
-        if (designated && r.lvl > 0) b.push("Sunday hunting is allowed here for deer on DNR's listed dates and for turkey and small game in season. None of those is open today.");
+        if (designated && lvl > 0) b.push("DNR allows some Sunday hunting on this land, but none of it is open today.");
         if (!ps.length) return { cls: "cS", bar: "bS", label: "Sunday: closed", verdict: "No hunting here today (Sunday)", bullets: b, r };
         const what = kindWords(ps, r), fire = ps.some(k => k.cat === "deer") && r.act.some(s => s[6] === "deer" && s[2] === 4);
-        b.unshift(`This area is closed to hunting today, but ${what} hunting is legal on private land next to it.`);
+        b.unshift(`This area is closed to hunting today, but hunting is legal on private land next to it: ${what}.`.replace(/\.\.$/, "."));
         if (fire) b.push("It's firearms deer season. Hunters with rifles, shotguns and handguns can be on private land right up to the boundary.");
         b.push("Stay on marked trails, wear blaze orange, and don't cut across private land.");
         if (ps.some(k => k.guess)) b.push("DNR hasn't published 2027–28 Sunday deer dates yet, so this is an estimate.");
         return { cls: "cSP", bar: "bS", label: SP_LABEL, verdict: `Hunting allowed on nearby private land today (${what})`, bullets: b, r, spWhat: what };
       }
       const cats = new Set(open.map(k => k.cat));
-      act = r.act.filter(s => cats.has(s[6]));
+      act = act.filter(s => cats.has(s[6]));
       lvl = act.reduce((m, s) => Math.max(m, s[2]), 0);
-      b.push(`DNR allows Sunday hunting on this land. Open today: ${kindWords(open, r)}.`);
+      b.push(`DNR allows Sunday hunting on this land. Open today: ${kindWords(open, here)}.`.replace(/\.\.$/, "."));
       if (open.some(k => k.guess)) b.push("DNR hasn't published 2027–28 Sunday deer dates yet, so deer hunting is assumed possible.");
     }
+    if (place.weapons && r.lvl > 0) b.push(place.weapons === "archery" && !r.act.some(s => s[6] === "deer" && s[2] > 2) ? "Only archery hunting is allowed here." : WEAPON_NOTE[place.weapons]);
     [...new Set([...act].sort((a, z) => z[2] - a[2]).map(s => s[3]))].forEach(x => b.push(x));
     if (lvl === 2) b.push("Hikers are fine here. Wear orange, go midday and stay on marked trails.");
     if (lvl >= 3) b.push(designated ? "Pick a no-hunting place or section. Sundays are not closed here." : "Pick a no-hunting place or section, or come on Sunday.");
@@ -480,7 +499,16 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
       picks.map(([t, id, n]) => `<button class="qbtn" type="button" data-t="${t}" data-id="${id}" aria-pressed="${st.subj && st.subj.id === id}">${esc(n)}</button>`).join("");
   }
   // County rules strip, written from DATA.sundayRules so it stays in step with the calendar.
-  const LANDS = { "private": "private land only", "private+designated": "private land and DNR-designated public land" };
+  const LANDS = { "private": "private land only", "private+designated": "private land and DNR-designated public land",
+    "private+leased": "private land and public land leased to hunt clubs (closed to hikers)" };
+  const HOURS_TEXT = { "1030": "until 10:30 a.m.", "1030+pm": "until 10:30 a.m. and from 3 p.m. to sunset",
+    "pub1030": "public land until 10:30 a.m.", "pub1030+pm": "public land until 10:30 a.m. and from 3 p.m. to sunset" };
+  // Short-hours wording for a set of Sunday hour codes: "" when every Sunday is a full day.
+  function hoursNote(codes) {
+    const short = [...new Set(codes.filter(h => h !== "full").map(h => HOURS_TEXT[h]))];
+    if (!short.length) return "";
+    return ` (${codes.every(h => h !== "full") ? "hours" : "some Sundays"}: ${short.join("; ")})`;
+  }
   function countyRules(county) {
     const c = SR.counties[county];
     const regs = [...new Set(DATA.places.filter(p => placeCounties(p).includes(county)).map(p => p.region))].sort();
@@ -490,14 +518,14 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
       const deer = regs.filter(r => c.deer && c.deer[r]).map(r => ({ r, g: c.deer[r] }));
       if (!deer.length) parts.push("No Sunday deer hunting.");
       else {
-        const early = deer.some(x => Object.values(x.g.dates).includes("1030"));
+        const hours = hoursNote(deer.flatMap(x => Object.values(x.g.dates)));
         const same = deer.every(x => x.g.lands === deer[0].g.lands);
-        parts.push("Sunday deer hunting: " + (same ? LANDS[deer[0].g.lands] : deer.map(x => `Region ${x.r}, ${LANDS[x.g.lands]}`).join("; ")) + ", on DNR's listed dates" + (early ? ", most ending at 10:30 a.m." : "."));
+        parts.push("Sunday deer hunting: " + (same ? LANDS[deer[0].g.lands] : deer.map(x => `Region ${x.r}, ${LANDS[x.g.lands]}`).join("; ")) + ", on DNR's listed dates" + hours + ".");
       }
-      const tk = c.turkey, sm = c.small;
+      const tk = c.turkey, sm = c.small, th = hoursNote([c.turkeyHours || "full"]), sh = hoursNote([c.smallHours || "full"]);
       if (!tk && !sm) parts.push("No Sunday turkey or small game hunting.");
-      else if (tk === sm) parts.push(`Sunday turkey and small game: ${LANDS[tk]}, in season.`);
-      else { if (tk) parts.push(`Sunday turkey: ${LANDS[tk]}, in season.`); if (sm) parts.push(`Sunday small game: ${LANDS[sm]}, in season.`); }
+      else if (tk === sm && th === sh) parts.push(`Sunday turkey and small game: ${LANDS[tk]}, in season${th}.`);
+      else { if (tk) parts.push(`Sunday turkey: ${LANDS[tk]}, in season${th}.`); if (sm) parts.push(`Sunday small game: ${LANDS[sm]}, in season${sh}.`); }
     }
     return `<div><strong>${esc(county)} County:</strong> ${esc(parts.join(" "))}</div>`;
   }

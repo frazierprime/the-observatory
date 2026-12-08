@@ -204,7 +204,7 @@
   [
    "2027-02-01",
    "2027-02-03",
-   2,
+   3,
    "Primitive deer days (longbow, flintlock)",
    false,
    "AB",
@@ -353,6 +353,258 @@
    true,
    "AB",
    "deer"
+  ],
+  [
+   "2026-11-14",
+   "2026-11-15",
+   4,
+   "Junior deer hunt: firearms, hunters 16 and under (Sunday Nov 15 only in counties that allow it)",
+   false,
+   "AB",
+   "deer"
+  ],
+  [
+   "2026-10-31",
+   "2026-11-08",
+   2,
+   "Fall turkey (Allegany, Garrett and Washington only)",
+   false,
+   "A",
+   "turkey"
+  ],
+  [
+   "2026-10-24",
+   "2026-11-27",
+   1,
+   "Mourning dove (mostly farm fields)",
+   false,
+   "AB",
+   "none"
+  ],
+  [
+   "2026-11-07",
+   "2026-11-07",
+   1,
+   "Youth, veteran and military waterfowl day",
+   false,
+   "AB",
+   "none"
+  ],
+  [
+   "2027-02-06",
+   "2027-02-06",
+   1,
+   "Youth, veteran and military waterfowl day",
+   false,
+   "AB",
+   "none"
+  ],
+  [
+   "2026-11-14",
+   "2026-11-27",
+   1,
+   "Ducks (eastern zone from Nov 14, western zone from Nov 21)",
+   false,
+   "AB",
+   "none"
+  ],
+  [
+   "2026-12-15",
+   "2027-01-30",
+   1,
+   "Ducks",
+   false,
+   "AB",
+   "none"
+  ],
+  [
+   "2026-11-07",
+   "2026-11-27",
+   1,
+   "Light geese (snow geese)",
+   false,
+   "AB",
+   "none"
+  ],
+  [
+   "2026-11-30",
+   "2027-02-06",
+   1,
+   "Light geese (snow geese)",
+   false,
+   "AB",
+   "none"
+  ],
+  [
+   "2026-12-28",
+   "2027-01-30",
+   1,
+   "Brant",
+   false,
+   "AB",
+   "none"
+  ],
+  [
+   "2026-11-24",
+   "2026-11-27",
+   1,
+   "Migratory Canada geese (Atlantic Population zone)",
+   false,
+   "AB",
+   "none"
+  ],
+  [
+   "2026-12-15",
+   "2027-01-30",
+   1,
+   "Migratory Canada geese (Atlantic Population zone)",
+   false,
+   "AB",
+   "none"
+  ],
+  [
+   "2027-11-13",
+   "2027-11-14",
+   4,
+   "Junior deer hunt: firearms, hunters 16 and under",
+   true,
+   "AB",
+   "deer"
+  ],
+  [
+   "2027-10-25",
+   "2027-10-30",
+   3,
+   "Black bear (permit holders)",
+   true,
+   "A",
+   "none"
+  ],
+  [
+   "2027-10-30",
+   "2027-11-07",
+   2,
+   "Fall turkey (Allegany, Garrett and Washington only)",
+   true,
+   "A",
+   "turkey"
+  ],
+  [
+   "2027-11-20",
+   "2027-11-26",
+   1,
+   "Resident Canada geese (fields and water) (2027–28 dates estimated from 2026–27)",
+   true,
+   "AB",
+   "none"
+  ],
+  [
+   "2027-12-14",
+   "2028-03-08",
+   1,
+   "Resident Canada geese (fields and water) (2027–28 dates estimated from 2026–27)",
+   true,
+   "AB",
+   "none"
+  ],
+  [
+   "2027-12-18",
+   "2028-01-08",
+   1,
+   "Mourning dove (mostly farm fields) (2027–28 dates estimated from 2026–27)",
+   true,
+   "AB",
+   "none"
+  ],
+  [
+   "2027-10-23",
+   "2027-11-26",
+   1,
+   "Mourning dove (mostly farm fields) (2027–28 dates estimated from 2026–27)",
+   true,
+   "AB",
+   "none"
+  ],
+  [
+   "2027-11-06",
+   "2027-11-06",
+   1,
+   "Youth, veteran and military waterfowl day (2027–28 dates estimated from 2026–27)",
+   true,
+   "AB",
+   "none"
+  ],
+  [
+   "2028-02-05",
+   "2028-02-05",
+   1,
+   "Youth, veteran and military waterfowl day (2027–28 dates estimated from 2026–27)",
+   true,
+   "AB",
+   "none"
+  ],
+  [
+   "2027-11-13",
+   "2027-11-26",
+   1,
+   "Ducks (eastern zone from Nov 14, western zone from Nov 21) (2027–28 dates estimated from 2026–27)",
+   true,
+   "AB",
+   "none"
+  ],
+  [
+   "2027-12-14",
+   "2028-01-29",
+   1,
+   "Ducks (2027–28 dates estimated from 2026–27)",
+   true,
+   "AB",
+   "none"
+  ],
+  [
+   "2027-11-06",
+   "2027-11-26",
+   1,
+   "Light geese (snow geese) (2027–28 dates estimated from 2026–27)",
+   true,
+   "AB",
+   "none"
+  ],
+  [
+   "2027-11-29",
+   "2028-02-05",
+   1,
+   "Light geese (snow geese) (2027–28 dates estimated from 2026–27)",
+   true,
+   "AB",
+   "none"
+  ],
+  [
+   "2027-12-27",
+   "2028-01-29",
+   1,
+   "Brant (2027–28 dates estimated from 2026–27)",
+   true,
+   "AB",
+   "none"
+  ],
+  [
+   "2027-11-23",
+   "2027-11-26",
+   1,
+   "Migratory Canada geese (Atlantic Population zone) (2027–28 dates estimated from 2026–27)",
+   true,
+   "AB",
+   "none"
+  ],
+  [
+   "2027-12-14",
+   "2028-01-29",
+   1,
+   "Migratory Canada geese (Atlantic Population zone) (2027–28 dates estimated from 2026–27)",
+   true,
+   "AB",
+   "none"
   ]
  ],
  "places": [
@@ -468,8 +720,8 @@
    ],
    "links": [
     [
-     "Cunningham Falls hunting map",
-     "https://dnr.maryland.gov/publiclands/documents/CFSP_HuntingMap.pdf"
+     "Cunningham Falls hunting",
+     "https://dnr.maryland.gov/publiclands/Pages/western/CunninghamFalls/Hunting.aspx"
     ]
    ],
    "aliases": [
@@ -489,7 +741,7 @@
    "id": "south-mountain",
    "name": "South Mountain State Park / Appalachian Trail",
    "manager": "Maryland Park Service",
-   "county": "Washington",
+   "county": "Frederick/Washington",
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
@@ -549,9 +801,10 @@
    "manager": "Maryland Park Service",
    "county": "Frederick/Washington",
    "region": "B",
-   "kind": "none",
-   "summary": "No hunting. A good starting point for AT walks.",
+   "kind": "unknown",
+   "summary": "The Park Service says no hunting, but the 2026–27 Guide lists 170 archery-only acres here, Monday–Saturday. Not verified.",
    "notes": [
+    "Not verified: the Park Service list (Nov 2026) and the 2026–27 Guide disagree. Treat this place as possibly hunted (archery) Monday–Saturday.",
     "The AT north and south of Gathland passes through hunted South Mountain State Park land."
    ],
    "links": [
@@ -565,11 +818,12 @@
     "War Correspondents Arch"
    ],
    "check": {
-    "status": "verified",
-    "what": "Checked when the Frederick and Washington data was built",
-    "source": "",
-    "on": "2026-12-05"
-   }
+    "status": "unverified",
+    "what": "Park Service list says no hunting; the 2026–27 Guide lists 170 archery acres",
+    "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
+    "on": "2026-12-08"
+   },
+   "likelyKind": "hunted"
   },
   {
    "id": "greenbrier",
@@ -839,7 +1093,8 @@
    "notes": [
     "On Sundays: deer on DNR's listed dates, plus turkey and small game whenever those seasons are open.",
     "The C&O Canal towpath follows the river around the neck.",
-    "Deer Region A is assumed because DNR lists it with the Region A Sunday lands."
+    "Deer Region A is assumed because DNR lists it with the Region A Sunday lands.",
+    "10 acres of it are archery only."
    ],
    "links": [
     [
@@ -894,7 +1149,7 @@
    "kind": "none",
    "summary": "No hunting in the park. It sits inside Savage River State Forest, which is hunted.",
    "notes": [
-    "Maryland's newest state park (opened Aug 2026). Its trails connect to state forest land where hunting is allowed."
+    "Its trails connect to state forest land where hunting is allowed."
    ],
    "links": [],
    "aliases": [
@@ -1216,7 +1471,7 @@
    "name": "Western Maryland Rail Trail",
    "manager": "Maryland Park Service",
    "county": "Washington/Allegany",
-   "region": "B",
+   "region": "A",
    "kind": "none",
    "summary": "No hunting on the trail. It passes Indian Springs and Sideling Hill WMAs, which are hunted, some Sundays too.",
    "notes": [],
@@ -1508,16 +1763,16 @@
    "region": "A",
    "kind": "hunted",
    "sunday": "closed",
-   "summary": "Natural resources management area around Deep Creek Lake. Public hunting is allowed in season, Monday–Saturday.",
+   "weapons": "waterfowl",
+   "summary": "Natural resources management area around Deep Creek Lake. Goose hunting at designated sites only, Monday–Saturday.",
    "notes": [
-    "State law bans hunting in all state parks on Sundays.",
-    "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
+    "State law bans hunting in all state parks on Sundays."
    ],
    "links": [],
    "aliases": [],
    "check": {
     "status": "verified",
-    "what": "Listed as public hunting land for 2026–27",
+    "what": "Hunting and weapon limits from the 2026–27 Guide",
     "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
     "on": "2026-12-08"
    }
@@ -1554,15 +1809,14 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "summary": "State wildlife management area. Public hunting is allowed in season.",
-   "notes": [
-    "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
-   ],
+   "weapons": "archery",
+   "summary": "Archery hunting only, 69 acres.",
+   "notes": [],
    "links": [],
    "aliases": [],
    "check": {
     "status": "verified",
-    "what": "Listed as public hunting land for 2026–27",
+    "what": "Hunting and weapon limits from the 2026–27 Guide",
     "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
     "on": "2026-12-08"
    }
@@ -1575,15 +1829,14 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "summary": "State wildlife management area. Public hunting is allowed in season.",
-   "notes": [
-    "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
-   ],
+   "weapons": "archery",
+   "summary": "Archery hunting only, 82 acres.",
+   "notes": [],
    "links": [],
    "aliases": [],
    "check": {
     "status": "verified",
-    "what": "Listed as public hunting land for 2026–27",
+    "what": "Hunting and weapon limits from the 2026–27 Guide",
     "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
     "on": "2026-12-08"
    }
@@ -1596,17 +1849,16 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "summary": "Fish management area around Urbana Lake. Public hunting is allowed in season.",
-   "notes": [
-    "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
-   ],
+   "weapons": "archery",
+   "summary": "Fish management area around Urbana Lake. Archery hunting only, for all legal species (60 acres).",
+   "notes": [],
    "links": [],
    "aliases": [
     "Urbana Lake"
    ],
    "check": {
     "status": "verified",
-    "what": "Listed as public hunting land for 2026–27",
+    "what": "Hunting and weapon limits from the 2026–27 Guide",
     "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
     "on": "2026-12-08"
    }
@@ -1621,7 +1873,7 @@
    "sunday": "closed",
    "summary": "General hunting on 1,000 acres and archery deer hunting on 2,000 more, Monday–Saturday.",
    "notes": [
-    "The Schaeffer Farm area allows archery and firearms by reservation, with a lottery on the firearms opener (Nov 28, 2026).",
+    "The Schaeffer Farm area allows archery and firearms hunting, with the free permit and a reservation.",
     "State law bans hunting in all state parks on Sundays."
    ],
    "links": [
@@ -1835,15 +2087,14 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "summary": "State wildlife management area. Public hunting is allowed in season.",
-   "notes": [
-    "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
-   ],
+   "weapons": "archery",
+   "summary": "Archery hunting only.",
+   "notes": [],
    "links": [],
    "aliases": [],
    "check": {
     "status": "verified",
-    "what": "Listed as public hunting land for 2026–27",
+    "what": "Hunting and weapon limits from the 2026–27 Guide",
     "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
     "on": "2026-12-08"
    }
@@ -1856,15 +2107,14 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "summary": "State wildlife management area. Public hunting is allowed in season.",
-   "notes": [
-    "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
-   ],
+   "weapons": "waterfowl",
+   "summary": "Waterfowl and rail hunting only, with boat access.",
+   "notes": [],
    "links": [],
    "aliases": [],
    "check": {
     "status": "verified",
-    "what": "Listed as public hunting land for 2026–27",
+    "what": "Hunting and weapon limits from the 2026–27 Guide",
     "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
     "on": "2026-12-08"
    }
@@ -1877,15 +2127,16 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "summary": "State wildlife management area. Public hunting is allowed in season.",
+   "weapons": "archery",
+   "summary": "Archery deer hunting only, plus a dove field.",
    "notes": [
-    "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
+    "Dove hunting happens on the dove field on open dove days."
    ],
    "links": [],
    "aliases": [],
    "check": {
     "status": "verified",
-    "what": "Listed as public hunting land for 2026–27",
+    "what": "Hunting and weapon limits from the 2026–27 Guide",
     "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
     "on": "2026-12-08"
    }
@@ -1896,24 +2147,27 @@
    "manager": "Maryland DNR",
    "county": "Montgomery",
    "region": "B",
-   "kind": "unknown",
-   "sunday": "closed",
-   "summary": "Small WMA next to the C&O Canal near Seneca.",
+   "kind": "none",
+   "summary": "A 40-acre wildlife sanctuary between the C&O Canal towpath and the Potomac near Pennyfield Lock. No hunting or trapping.",
    "notes": [
-    "Not verified: not in the 2026–27 public hunting lands list. Treat this place as possibly hunted.",
-    "DNR lists it as a WMA, but it isn't in the 2026–27 public hunting lands list, so whether it's hunted is unconfirmed."
+    "No trails of its own; one boundary is the C&O Canal towpath."
    ],
-   "links": [],
+   "links": [
+    [
+     "Dierssen WMA (DNR)",
+     "https://dnr.maryland.gov/wildlife/Pages/publiclands/central/dierssen.aspx"
+    ]
+   ],
    "aliases": [
-    "Pennyfield"
+    "Pennyfield",
+    "Dierssen Wildlife Sanctuary"
    ],
    "check": {
-    "status": "unverified",
-    "what": "Not in the 2026–27 public hunting lands list",
-    "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
+    "status": "verified",
+    "what": "DNR: wildlife sanctuary, no hunting",
+    "source": "https://dnr.maryland.gov/wildlife/Pages/publiclands/central/dierssen.aspx",
     "on": "2026-12-08"
-   },
-   "likelyKind": "hunted"
+   }
   },
   {
    "id": "cedarville",
@@ -1946,10 +2200,11 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "weapons": "archery",
-   "summary": "Archery deer hunting on 3,700 acres of designated areas, Monday–Saturday.",
+   "weapons": "deer",
+   "summary": "Deer hunting on 3,700 acres of designated areas, Monday–Saturday. Most areas are archery only.",
    "notes": [
-    "The Norbeck area (150 acres) also allows firearms deer hunting, by reservation. No bottleneck rifle cartridges.",
+    "Hunting Areas 9, 10, 11 and 17 also allow muzzleloaders and straight-walled rifles, so Mast Year shows gun seasons for the whole park.",
+    "No bottleneck rifle cartridges.",
     "State law bans hunting in all state parks on Sundays."
    ],
    "links": [
@@ -2366,15 +2621,14 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "summary": "State wildlife management area. Public hunting is allowed in season.",
-   "notes": [
-    "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
-   ],
+   "weapons": "archery",
+   "summary": "Archery hunting only. Maryland's oldest WMA.",
+   "notes": [],
    "links": [],
    "aliases": [],
    "check": {
     "status": "verified",
-    "what": "Listed as public hunting land for 2026–27",
+    "what": "Hunting and weapon limits from the 2026–27 Guide",
     "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
     "on": "2026-12-08"
    }
@@ -2409,15 +2663,16 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "summary": "Cooperative wildlife management area. Public hunting is allowed in season.",
+   "weapons": "deer",
+   "summary": "Cooperative wildlife management area. Deer hunting only.",
    "notes": [
-    "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
+    "Hunting starts the Monday after Thanksgiving (Nov 30, 2026); Mast Year shows earlier deer days too."
    ],
    "links": [],
    "aliases": [],
    "check": {
     "status": "verified",
-    "what": "Listed as public hunting land for 2026–27",
+    "what": "Hunting and weapon limits from the 2026–27 Guide",
     "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
     "on": "2026-12-08"
    }
@@ -2455,10 +2710,10 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
+   "weapons": "archery",
    "summary": "Cooperative wildlife management area on county-owned land. Public hunting is allowed in season.",
    "notes": [
-    "45 acres near Woodbine.",
-    "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
+    "45 acres near Woodbine. Archery deer hunting only."
    ],
    "links": [],
    "aliases": [],
@@ -2477,10 +2732,10 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
+   "weapons": "archery",
    "summary": "Cooperative wildlife management area on county-owned land. Public hunting is allowed in season.",
    "notes": [
-    "About 40 acres, deer only, by reservation.",
-    "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
+    "About 40 acres. Archery deer hunting only, by reservation, on Mondays, Wednesdays and Fridays."
    ],
    "links": [],
    "aliases": [],
@@ -2494,12 +2749,12 @@
   {
    "id": "hanover-watershed",
    "name": "Hanover Watershed CWMA",
-   "manager": "County-owned, DNR cooperative",
+   "manager": "Borough of Hanover (PA), DNR cooperative",
    "county": "Carroll",
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "summary": "Cooperative wildlife management area on county-owned land. Public hunting is allowed in season.",
+   "summary": "Cooperative wildlife management area. Public hunting is allowed in season.",
    "notes": [
     "Hunting Monday–Saturday. People who aren't hunting may visit only on Sundays from September through February and in spring turkey season.",
     "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
@@ -2609,25 +2864,21 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "weapons": "archery",
    "summary": "Archery hunting only, for all game except waterfowl, Monday–Saturday.",
    "notes": [
-    "No hunting south of Liberty Road (MD 26) in Baltimore County, and none within 50 feet of the shoreline."
+    "No hunting south of Liberty Road (MD 26) in Baltimore County, and none within 50 feet of the shoreline.",
+    "Mast Year can't yet show 'archery only, all game', so it shows this place as if any legal weapon were allowed. That overstates hunting on gun days.",
+    "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
    ],
-   "links": [
-    [
-     "Reservoir hunting rules",
-     "https://dnr.maryland.gov/wildlife/Documents/Reservoir-Permit.pdf"
-    ]
-   ],
+   "links": [],
    "aliases": [
     "Liberty Dam",
     "Morgan Run"
    ],
    "check": {
     "status": "verified",
-    "what": "Archery-only rule from DNR's reservoir permit",
-    "source": "https://dnr.maryland.gov/wildlife/Documents/Reservoir-Permit.pdf",
+    "what": "Hunting and weapon limits from the 2026–27 Guide",
+    "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
     "on": "2026-12-08"
    }
   },
@@ -2639,25 +2890,21 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "weapons": "archery",
    "summary": "Archery hunting only, for all game except waterfowl, Monday–Saturday.",
    "notes": [
-    "No hunting within 50 feet of the shoreline."
+    "No hunting within 50 feet of the shoreline.",
+    "Mast Year can't yet show 'archery only, all game', so it shows this place as if any legal weapon were allowed. That overstates hunting on gun days.",
+    "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
    ],
-   "links": [
-    [
-     "Reservoir hunting rules",
-     "https://dnr.maryland.gov/wildlife/Documents/Reservoir-Permit.pdf"
-    ]
-   ],
+   "links": [],
    "aliases": [
     "Prettyboy",
     "Gunpowder Falls (upper)"
    ],
    "check": {
     "status": "verified",
-    "what": "Archery-only rule from DNR's reservoir permit",
-    "source": "https://dnr.maryland.gov/wildlife/Documents/Reservoir-Permit.pdf",
+    "what": "Hunting and weapon limits from the 2026–27 Guide",
+    "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
     "on": "2026-12-08"
    }
   },
@@ -2674,20 +2921,15 @@
    "notes": [
     "No hunting on the Torrey C. Brown Rail Trail or within 50 feet of the shoreline."
    ],
-   "links": [
-    [
-     "Reservoir hunting rules",
-     "https://dnr.maryland.gov/wildlife/Documents/Reservoir-Permit.pdf"
-    ]
-   ],
+   "links": [],
    "aliases": [
     "Loch Raven",
     "Merryman Trail"
    ],
    "check": {
     "status": "verified",
-    "what": "Archery-only rule from DNR's reservoir permit",
-    "source": "https://dnr.maryland.gov/wildlife/Documents/Reservoir-Permit.pdf",
+    "what": "Hunting and weapon limits from the 2026–27 Guide",
+    "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
     "on": "2026-12-08"
    }
   },
@@ -2753,6 +2995,7 @@
    "summary": "Part of the Patuxent River NRMA lands. General hunting with daily sign-in, Monday–Saturday.",
    "notes": [
     "State law bans hunting in all state parks on Sundays.",
+    "Hunting only north of Cocktown Creek.",
     "No hunting in the county-run King's Landing Park next to it.",
     "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
    ],
@@ -2776,17 +3019,16 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "summary": "State wildlife management area. Public hunting is allowed in season.",
-   "notes": [
-    "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
-   ],
+   "weapons": "deer",
+   "summary": "Deer hunting only.",
+   "notes": [],
    "links": [],
    "aliases": [
     "Parkers Creek Preserve"
    ],
    "check": {
     "status": "verified",
-    "what": "Listed as public hunting land for 2026–27",
+    "what": "Hunting and weapon limits from the 2026–27 Guide",
     "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
     "on": "2026-12-08"
    }
@@ -2820,9 +3062,9 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "weapons": "deer",
    "summary": "Deer and waterfowl hunting only, in the Mt. Aventine hunting area, with daily sign-in.",
    "notes": [
+    "Mast Year can't yet show this combination of limits, so it shows any legal weapon. That overstates hunting on gun days.",
     "State law bans hunting in all state parks on Sundays."
    ],
    "links": [],
@@ -2885,6 +3127,32 @@
     "source": "https://dnr.maryland.gov/publiclands/Documents/MPS_HuntingProgram.pdf",
     "on": "2026-12-08"
    }
+  },
+  {
+   "id": "purse",
+   "name": "Purse State Park",
+   "manager": "Maryland Park Service",
+   "county": "Charles",
+   "region": "B",
+   "kind": "unknown",
+   "sunday": "closed",
+   "summary": "Small state park on the Potomac shoreline near Nanjemoy.",
+   "notes": [
+    "Not verified: not on the Park Service hunting list or the Guide's list. Treat this place as possibly hunted.",
+    "It isn't on the Park Service's hunting list or the Guide's public hunting lands list, so whether it's hunted is unknown.",
+    "State law bans hunting in all state parks on Sundays."
+   ],
+   "links": [],
+   "aliases": [
+    "Purse"
+   ],
+   "check": {
+    "status": "unverified",
+    "what": "Not on the Park Service hunting list or the Guide's list",
+    "source": "https://dnr.maryland.gov/publiclands/Documents/MPS_HuntingProgram.pdf",
+    "on": "2026-12-08"
+   },
+   "likelyKind": "hunted"
   },
   {
    "id": "indian-creek-nrma",
@@ -3048,6 +3316,7 @@
    "sunday": "closed",
    "summary": "State wildlife management area. Public hunting is allowed in season.",
    "notes": [
+    "140 acres of it are archery only.",
     "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
    ],
    "links": [],
@@ -3111,6 +3380,7 @@
    "sunday": "closed",
    "summary": "State wildlife management area. Public hunting is allowed in season.",
    "notes": [
+    "Deer hunting is archery only.",
     "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
    ],
    "links": [],
@@ -3172,10 +3442,10 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "weapons": "deer",
    "summary": "Deer and winter turkey hunting in the 240-acre Jacobs tract, by reservation. Waterfowl blinds.",
    "notes": [
     "Archery only during early muzzleloader season.",
+    "Mast Year can't yet show this combination of limits, so it shows any legal weapon. That overstates hunting on gun days.",
     "State law bans hunting in all state parks on Sundays."
    ],
    "links": [],
@@ -3197,9 +3467,9 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "weapons": "archery",
-   "summary": "Small game and archery deer hunting in a 63-acre area, by reservation.",
+   "summary": "Small game and archery deer hunting in a 63-acre area, by reservation. Waterfowl too.",
    "notes": [
+    "Mast Year can't yet show this combination of limits, so it shows any legal weapon. That overstates hunting on gun days.",
     "State law bans hunting in all state parks on Sundays."
    ],
    "links": [],
@@ -3288,10 +3558,10 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "weapons": "deer",
    "summary": "Firearms and archery deer hunting in 570 acres of designated areas. Bow season runs Sep 11, 2026 – Feb 3, 2027.",
    "notes": [
-    "Junior hunt day Nov 14, 2026. No bottleneck rifle cartridges.",
+    "Deer and waterfowl hunting by permit only. Junior hunt day Nov 14, 2026. No bottleneck rifle cartridges.",
+    "Mast Year can't yet show this combination of limits, so it shows any legal weapon. That overstates hunting on gun days.",
     "State law bans hunting in all state parks on Sundays."
    ],
    "links": [
@@ -3398,6 +3668,7 @@
    "notes": [
     "Stemmers Run is closed to all visitors until further notice.",
     "Bethel is open only on Saturdays and Sundays.",
+    "Bethel and Courthouse Point are archery deer only; Grove Neck is waterfowl only.",
     "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
    ],
    "links": [],
@@ -3640,31 +3911,6 @@
    }
   },
   {
-   "id": "ayton-nursery",
-   "name": "Ayton Tree Nursery",
-   "manager": "Maryland Forest Service",
-   "county": "Caroline",
-   "region": "B",
-   "kind": "unknown",
-   "sunday": "closed",
-   "summary": "State tree nursery land listed as public hunting land.",
-   "notes": [
-    "Not verified: listed, but the property type and public access aren't clear. Treat this place as possibly hunted.",
-    "The Guide lists it as public hunting land but doesn't say what kind of property it is or whether hikers use it."
-   ],
-   "links": [],
-   "aliases": [
-    "Ayton"
-   ],
-   "check": {
-    "status": "unverified",
-    "what": "Listed, but the property type and public access aren't clear",
-    "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
-    "on": "2026-12-08"
-   },
-   "likelyKind": "hunted"
-  },
-  {
    "id": "wye-island",
    "name": "Wye Island NRMA",
    "manager": "Maryland Park Service",
@@ -3672,9 +3918,9 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "weapons": "deer",
-   "summary": "Deer hunting on 2,500 acres. Muzzleloader and firearms seasons are by lottery only; archery by sign-in.",
+   "summary": "Deer hunting on 2,500 acres. Muzzleloader and firearms seasons are by lottery only; archery by sign-in. Goose blinds by lottery.",
    "notes": [
+    "Mast Year can't yet show this combination of limits, so it shows any legal weapon. That overstates hunting on gun days.",
     "State law bans hunting in all state parks on Sundays."
    ],
    "links": [],
@@ -3755,17 +4001,16 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "summary": "State demonstration forest. Public hunting is allowed in season.",
-   "notes": [
-    "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
-   ],
+   "weapons": "archery",
+   "summary": "State demonstration forest. Archery deer hunting only.",
+   "notes": [],
    "links": [],
    "aliases": [
     "Seth Forest"
    ],
    "check": {
     "status": "verified",
-    "what": "Listed as public hunting land for 2026–27",
+    "what": "Hunting and weapon limits from the 2026–27 Guide",
     "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
     "on": "2026-12-08"
    }
@@ -3886,15 +4131,14 @@
    "region": "B",
    "kind": "hunted",
    "sunday": "closed",
-   "summary": "State wildlife management area. Public hunting is allowed in season.",
-   "notes": [
-    "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
-   ],
+   "weapons": "waterfowl",
+   "summary": "12 acres, waterfowl hunting only, water access only.",
+   "notes": [],
    "links": [],
    "aliases": [],
    "check": {
     "status": "verified",
-    "what": "Listed as public hunting land for 2026–27",
+    "what": "Hunting and weapon limits from the 2026–27 Guide",
     "source": "https://www.eregulations.com/maryland/hunting/public-hunting-lands/",
     "on": "2026-12-08"
    }
@@ -3909,7 +4153,8 @@
    "sunday": "designated",
    "summary": "Calloway Wharf and Lower Marshyhope Swamp (Dorchester) plus Nutter's Neck and Sharptown Dunes (Wicomico). Public hunting is allowed in season.",
    "notes": [
-    "Sunday hunting: Wicomico's tracts for deer, turkey and small game (public land until 10:30 a.m.); Dorchester's tracts for turkey only.",
+    "Sunday hunting: Wicomico's tracts for deer, turkey and small game (public land until 10:30 a.m. on some Sundays); Dorchester's tracts for turkey only.",
+    "The Dorchester tracts (Calloway Wharf, Lower Marshyhope) have water access only.",
     "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
    ],
    "links": [],
@@ -4044,6 +4289,7 @@
    "sunday": "designated",
    "summary": "State wildlife management area. Public hunting is allowed in season.",
    "notes": [
+    "Deer hunting is bow only.",
     "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
    ],
    "links": [],
@@ -4086,7 +4332,7 @@
    "sunday": "designated",
    "summary": "State demonstration forest, managed with the Chesapeake Forest Lands. Public hunting is allowed in season.",
    "notes": [
-    "Treated as Sunday hunting land because the Guide groups it with Chesapeake Forest Lands, which are on Wicomico's Sunday list. Not confirmed.",
+    "Sunday hunting land: the Guide lists it as a Chesapeake Forest Lands complex, and those are on Wicomico's Sunday list.",
     "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
    ],
    "links": [],
@@ -4157,6 +4403,7 @@
    "summary": "More than 25 miles of hiking trails, with hunting in season. One of Worcester's Sunday hunting lands.",
    "notes": [
     "Includes the Hickory Point Wildlands, also on the Sunday list.",
+    "The 226-acre Summerfield tract is archery only.",
     "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
    ],
    "links": [
@@ -4254,7 +4501,7 @@
    "sunday": "closed",
    "summary": "State forest tracts. Some are open to public hunting; others are leased to hunt clubs.",
    "notes": [
-    "You need written permission to enter a leased tract from Sept 1 to June 1.",
+    "Some tracts are leased to hunt clubs and aren't open to the public; check a tract's status before you go.",
     "No hunting within 150 feet of a boundary with private land.",
     "Caroline allows Sunday hunting on private land only."
    ],
@@ -4285,7 +4532,7 @@
    "sunday": "designated",
    "summary": "State forest tracts. Some are open to public hunting; others are leased to hunt clubs.",
    "notes": [
-    "You need written permission to enter a leased tract from Sept 1 to June 1.",
+    "Some tracts are leased to hunt clubs and aren't open to the public; check a tract's status before you go.",
     "No hunting within 150 feet of a boundary with private land.",
     "Sunday hunting here is turkey only."
    ],
@@ -4316,7 +4563,7 @@
    "sunday": "closed",
    "summary": "State forest tracts. Some are open to public hunting; others are leased to hunt clubs.",
    "notes": [
-    "You need written permission to enter a leased tract from Sept 1 to June 1.",
+    "Some tracts are leased to hunt clubs and aren't open to the public; check a tract's status before you go.",
     "No hunting within 150 feet of a boundary with private land.",
     "Somerset's Sunday hunting land is land leased to hunt clubs, which is closed to hikers anyway."
    ],
@@ -4347,7 +4594,7 @@
    "sunday": "designated",
    "summary": "State forest tracts. Some are open to public hunting; others are leased to hunt clubs.",
    "notes": [
-    "You need written permission to enter a leased tract from Sept 1 to June 1.",
+    "Some tracts are leased to hunt clubs and aren't open to the public; check a tract's status before you go.",
     "No hunting within 150 feet of a boundary with private land.",
     "DNR allows Sunday hunting on these tracts."
    ],
@@ -4378,7 +4625,7 @@
    "sunday": "designated",
    "summary": "State forest tracts. Some are open to public hunting; others are leased to hunt clubs.",
    "notes": [
-    "You need written permission to enter a leased tract from Sept 1 to June 1.",
+    "Some tracts are leased to hunt clubs and aren't open to the public; check a tract's status before you go.",
     "No hunting within 150 feet of a boundary with private land.",
     "DNR allows Sunday hunting on these tracts."
    ],
@@ -4516,7 +4763,8 @@
    "sunday": "designated",
    "summary": "Hunting is allowed in set zones. New for 2026–27: Sunday deer hunting is open in every deer season.",
    "notes": [
-    "Sunday hours here follow Worcester County's Sunday rules in Mast Year. That's an approximation; check the hunt plan."
+    "The 2026–27 hunt plan allows deer hunting all day on every Sunday in deer season. Mast Year applies Worcester County's Sunday dates and 10:30 a.m. cutoff instead, which understates Sunday hunting here.",
+    "The hunt plan lists no small game hunting, but Mast Year shows small game seasons."
    ],
    "links": [
     [
@@ -4545,7 +4793,8 @@
    "sunday": "closed",
    "summary": "Hunting by refuge permit from Sept 1 to Feb 6, then again in spring turkey season.",
    "notes": [
-    "Mast Year assumes no Sunday hunting here, based on earlier refuge rules. Not confirmed for 2026–27."
+    "Mast Year assumes no Sunday hunting here: the 2025–26 refuge rules say Monday through Saturday. Not confirmed for 2026–27.",
+    "No hunting on federal holidays (2025–26 rules)."
    ],
    "links": [
     [
@@ -4575,7 +4824,10 @@
    "sunday": "closed",
    "summary": "Deer and waterfowl hunting on set hunt days. Most of Wildlife Drive and some trails close on Dec 4, 2026 and Jan 8, 2027.",
    "notes": [
-    "Mast Year shows every deer-season day as hunted here, which overstates it. Hunting happens only on the refuge's hunt days."
+    "Mast Year shows every deer-season day as hunted here, which overstates most days. Hunting happens only on the refuge's hunt days.",
+    "Shotgun days: Nov 30, Dec 4, 5, 11 and 12, 2026, and Jan 8, 9 and 23, 2027 (Jan 23 allows deer drives). Mast Year shows Jan 23 as archery.",
+    "A youth deer hunt ran on Sunday, Nov 15, 2026, the refuge's only Sunday hunt. Mast Year shows Sundays here as closed.",
+    "The Key Wallace Trail closes on hunt days. Check the refuge's dates."
    ],
    "links": [
     [
@@ -4604,7 +4856,8 @@
    "sunday": "closed",
    "summary": "The whole refuge closes to visitors on its deer hunt days (October–November).",
    "notes": [
-    "Mast Year shows every deer-season day as hunted here. On hunt days the refuge is closed; on other days there's no hunting."
+    "Mast Year shows every deer-season day as hunted here. On hunt days the refuge is closed; on other days there's no hunting.",
+    "The refuge says its 2026 deer hunt has ended, so the rest of this season has no hunting here."
    ],
    "links": [
     [
@@ -4653,10 +4906,6 @@
    "https://www.eregulations.com/maryland/hunting/public-hunting-lands/"
   ],
   [
-   "DNR reservoir hunting permit and rules",
-   "https://dnr.maryland.gov/wildlife/Documents/Reservoir-Permit.pdf"
-  ],
-  [
    "Patuxent Research Refuge hunting (USFWS)",
    "https://fws.gov/locations/patuxent-research-refuge/hunting"
   ],
@@ -4675,6 +4924,10 @@
   [
    "36 CFR 2.2: hunting is prohibited in national parks unless a law allows it",
    "https://www.ecfr.gov/current/title-36/chapter-I/subchapter-B/part-2/section-2.2"
+  ],
+  [
+   "DNR: Dierssen Wildlife Management Area",
+   "https://dnr.maryland.gov/wildlife/Pages/publiclands/central/dierssen.aspx"
   ]
  ],
  "trails": [
@@ -4710,11 +4963,11 @@
     "wash-monument",
     "greenbrier"
    ],
-   "note": "Hunters can't shoot within 150 yards of the AT, but it crosses hunted state park land. The towpath, Gathland and Washington Monument sections have no hunting."
+   "note": "Hunters can't shoot within 150 yards of the AT, but it crosses hunted state park land. The towpath and Washington Monument sections have no hunting. Gathland's status is unconfirmed (possibly archery hunting)."
   }
  ],
  "sundayRules": {
-  "note": "From DNR's 2026-27 Hunting Seasons Calendar: Sunday deer table (p. 3, read by cell position), Sunday turkey table (p. 4) and Sunday small game table (p. 5). Hours: full = same as Mon-Sat; 1030 = half hour before sunrise to 10:30 a.m.; 1030+pm = until 10:30 a.m. and 3 p.m. to sunset; pub1030 / pub1030+pm = private land all day, designated public land on the shorter hours. Lands: private, private+designated (DNR's listed public lands), private+leased (Somerset: public land leased to hunt clubs, closed to hikers). 'estimated' = 2026-27 Sundays moved 52 weeks later; DNR hasn't published 2027-28 Sundays. turkeyHours/smallHours default to full.",
+  "note": "From DNR's 2026-27 Hunting Seasons Calendar: Sunday deer table (p. 3, read by cell position), Sunday turkey table (p. 4) and Sunday small game table (p. 5). Hours: full = same as Mon-Sat; 1030 = half hour before sunrise to 10:30 a.m.; 1030+pm = until 10:30 a.m. and 3 p.m. to sunset; pub1030 / pub1030+pm = private land all day, designated public land on the shorter hours. Lands: private, private+designated (DNR's listed public lands), private+leased (Somerset: public land leased to hunt clubs, closed to hikers). 'estimated' = 2026-27 Sundays moved 52 weeks later: a floor, since Ch. 421 requires DNR to allow at least the 2026-27 Sundays from July 1, 2027. DNR's 2026-2028 proposals include a tentative 2027-28 Sunday deer chart that hasn't been compared cell by cell. Sunday furbearer hunting (calendar p. 6) isn't modeled. turkeyHours/smallHours default to full.",
   "nextSeason": "2027-08-01",
   "counties": {
    "Allegany": {
