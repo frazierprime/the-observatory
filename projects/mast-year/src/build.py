@@ -3,6 +3,7 @@
 Usage (from anywhere):  python3 src/build.py
 Writes, one folder up from this script:
   index.html                 the page
+  about-template.html                 "How this works" and the sources list
   <slug>-frederick.ics       the region calendar feed
 
 Needs only the Python standard library.
@@ -11,6 +12,7 @@ import datetime as dt
 import html
 import json
 import pathlib
+import urllib.parse
 
 SRC = pathlib.Path(__file__).resolve().parent
 OUT = SRC.parent
@@ -83,22 +85,38 @@ def build_ics():
     return "\r\n".join(fold(l) for l in lines) + "\r\n"
 
 
-def main():
-    ics = build_ics()
-    ics_name = f"{SLUG}-frederick.ics"
-    (OUT / ics_name).write_text(ics, encoding="utf-8", newline="")
-    page = (SRC / "template.html").read_text(encoding="utf-8")
+def fill(page):
+    """Replace the placeholders shared by index.html and about-template.html."""
+    mailto = f"mailto:{meta.get('feedbackEmail', '')}?subject={urllib.parse.quote(NAME + ' feedback')}"
+    verified = day(meta["verified"])
     for key, val in {
         "__NAME__": html.escape(NAME),
         "__SLUG__": SLUG,
         "__HOME_URL__": html.escape(meta.get("homeUrl", "../")),
         "__HOME_LABEL__": html.escape(meta.get("homeLabel", "Home")),
+        "__MAILTO__": html.escape(mailto),
+        "__VERIFIED__": f"{verified:%b} {verified.day}, {verified.year}",
     }.items():
         page = page.replace(key, val)
+    return page
+
+
+def main():
+    ics = build_ics()
+    ics_name = f"{SLUG}-frederick.ics"
+    (OUT / ics_name).write_text(ics, encoding="utf-8", newline="")
+    page = fill((SRC / "template.html").read_text(encoding="utf-8"))
     # Data last, so values inside the data are never treated as placeholders.
     page = page.replace("__ICS__", json.dumps(ics)).replace("__DATA__", json.dumps(data, ensure_ascii=False))
     (OUT / "index.html").write_text(page, encoding="utf-8")
-    print(f"Built {OUT / 'index.html'} and {OUT / ics_name} ({ics.count('BEGIN:VEVENT')} events)")
+    # About page: "How this works" and the sources list from data.json.
+    sources = "\n".join(
+        f'      <li><a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{html.escape(title)}'
+        f'<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a></li>'
+        for title, url in data["sources"])
+    about = fill((SRC / "about-template.html").read_text(encoding="utf-8")).replace("__SOURCES__", sources)
+    (OUT / "about.html").write_text(about, encoding="utf-8")
+    print(f"Built {OUT / 'index.html'}, {OUT / 'about-template.html'} and {OUT / ics_name} ({ics.count('BEGIN:VEVENT')} events)")
 
 
 if __name__ == "__main__":
