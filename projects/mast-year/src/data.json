@@ -8,7 +8,8 @@
   "name": "Mast Year",
   "slug": "mast-year",
   "homeUrl": "../../",
-  "homeLabel": "the-observatory"
+  "homeLabel": "the-observatory",
+  "feedbackEmail": "frazierprime3875@gmail.com"
  },
  "levels": [
   {
@@ -32,6 +33,65 @@
    "verdict": "Firearms deer season"
   }
  ],
+ "areas": {
+  "note": "Regions follow Visit Maryland's five travel regions. The area picker only lists counties that have at least one place in `places`; the rest appear as places are added.",
+  "regions": [
+   {
+    "id": "western",
+    "name": "Western Maryland",
+    "counties": [
+     "Garrett",
+     "Allegany",
+     "Washington"
+    ]
+   },
+   {
+    "id": "capital",
+    "name": "Capital Region",
+    "counties": [
+     "Frederick",
+     "Montgomery",
+     "Prince George's"
+    ]
+   },
+   {
+    "id": "central",
+    "name": "Central Maryland",
+    "counties": [
+     "Baltimore City",
+     "Baltimore",
+     "Carroll",
+     "Harford",
+     "Howard",
+     "Anne Arundel"
+    ]
+   },
+   {
+    "id": "southern",
+    "name": "Southern Maryland",
+    "counties": [
+     "Calvert",
+     "Charles",
+     "St. Mary's"
+    ]
+   },
+   {
+    "id": "eastern",
+    "name": "Eastern Shore",
+    "counties": [
+     "Cecil",
+     "Kent",
+     "Queen Anne's",
+     "Caroline",
+     "Talbot",
+     "Dorchester",
+     "Wicomico",
+     "Somerset",
+     "Worcester"
+    ]
+   }
+  ]
+ },
  "seasons": [
   [
    "2026-09-05",

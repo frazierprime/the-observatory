@@ -4,3 +4,5 @@
 # IDE
 .idea
 
+# pytest artifacts
+__pycache__
