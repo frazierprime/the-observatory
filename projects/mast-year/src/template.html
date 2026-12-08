@@ -421,23 +421,31 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
   }
 
   // ---------- Search ----------
-  const INDEX = [];
+const INDEX = [];
   DATA.trails.forEach(t => INDEX.push({ type: "trail", id: t.id, name: t.name, terms: [t.name, ...t.aliases], kind: "Trail · " + t.sections.length + " sections" }));
   DATA.places.forEach(p => INDEX.push({ type: "place", id: p.id, name: p.name, terms: [p.name, ...(p.aliases || [])], kind: p.manager }));
   const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  const GENERIC = new Set(["the", "a", "at", "near", "of", "to", "trail", "trails", "trailhead", "trailheads", "head",
+    "parking", "park", "lot", "lots", "entrance", "area", "loop", "state"]);
   function search(q) {
     const n = norm(q); if (!n) return INDEX.slice(0, 8).map(e => ({ e, hit: null }));
-    const words = n.split(" ");
+    // Words like "trailhead" or "parking" describe where you are, not which place: skip them when matching word by word.
+    const all = n.split(" "), key = all.filter(w => !GENERIC.has(w));
+    const words = key.length ? key : all, k = words.join(" ");
+    const hasWords = s => words.every(w => (" " + s).includes(" " + w));
     const out = [];
     INDEX.forEach(e => {
       let best = 0, hit = null;
       e.terms.forEach((t, i) => {
         const tn = norm(t); let sc = 0;
-        if (tn === n) sc = 100; else if (tn.startsWith(n)) sc = 60; else if (tn.includes(n)) sc = 40;
-        else if (words.every(w => tn.includes(w))) sc = 25;
+        if (tn === n) sc = 100; else if (tn === k) sc = 90;
+        else if (tn.startsWith(n)) sc = 60; else if (tn.startsWith(k)) sc = 55;
+        else if (tn.includes(n)) sc = 40; else if (hasWords(tn)) sc = 25;
         if (sc && i === 0) sc += 5;
         if (sc > best) { best = sc; hit = i ? t : null; }
       });
+      // Last resort: the words are spread across the place's names ("Greenbelt" + "Perimeter Trail").
+      if (!best && words.length > 1 && hasWords(e.terms.map(norm).join(" "))) best = 15;
       if (best) out.push({ e, best, hit });
     });
     return out.sort((a, b) => b.best - a.best).slice(0, 8);

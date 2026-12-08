@@ -1153,7 +1153,9 @@
    ],
    "links": [],
    "aliases": [
-    "Savage River Lodge"
+    "Savage River Lodge",
+    "Mt. Aetna",
+    "Mount Aetna Loop"
    ],
    "check": {
     "status": "verified",
@@ -1173,7 +1175,9 @@
    "notes": [],
    "links": [],
    "aliases": [
-    "Big Run"
+    "Big Run",
+    "Monroe Run Trail",
+    "Savage River Road"
    ],
    "check": {
     "status": "verified",
@@ -1217,7 +1221,13 @@
    "links": [],
    "aliases": [
     "Deep Creek",
-    "Meadow Mountain"
+    "Meadow Mountain",
+    "Brant Mine",
+    "Beckman's Trail",
+    "Cherry Creek Loop",
+    "Thayer Trace",
+    "Meadow Mountain Overlook",
+    "Discovery Center"
    ],
    "check": {
     "status": "verified",
@@ -1237,7 +1247,8 @@
    "notes": [],
    "links": [],
    "aliases": [
-    "Herrington Lake"
+    "Herrington Lake",
+    "Herrington-Swallow Falls Trail"
    ],
    "check": {
     "status": "verified",
@@ -1257,7 +1268,9 @@
    "notes": [],
    "links": [],
    "aliases": [
-    "New Germany Lake"
+    "New Germany Lake",
+    "Backpacker Loop",
+    "Poplar Lick Trail"
    ],
    "check": {
     "status": "verified",
@@ -1299,7 +1312,11 @@
    "links": [],
    "aliases": [
     "Muddy Creek Falls",
-    "Swallow Falls"
+    "Swallow Falls",
+    "Canyon Trail",
+    "Upper Swallow Falls",
+    "Tolliver Falls",
+    "Herrington-Swallow Falls Trail"
    ],
    "check": {
     "status": "verified",
@@ -1390,7 +1407,11 @@
    "links": [],
    "aliases": [
     "Lake Habeeb",
-    "Evitts Mountain"
+    "Evitts Mountain",
+    "Lakeside Loop",
+    "Evitts Homesite Trail",
+    "Touch of Nature Trail",
+    "Rocky Gap Run"
    ],
    "check": {
     "status": "verified",
@@ -1530,7 +1551,14 @@
    ],
    "aliases": [
     "Green Ridge",
-    "Great Eastern Trail"
+    "Great Eastern Trail",
+    "Pine Lick",
+    "Twin Oaks",
+    "Long Pond",
+    "Deep Run",
+    "Log Roll Overlook",
+    "Green Ridge Scenic Overlook",
+    "Fifteen Mile Creek"
    ],
    "check": {
     "status": "verified",
@@ -1560,7 +1588,15 @@
    "aliases": [
     "Big Savage Trail",
     "Savage River",
-    "Monroe Run"
+    "Monroe Run",
+    "Meadow Mountain Trail",
+    "Monroe Run Trail",
+    "Poplar Lick Trail",
+    "Margraff Trail",
+    "Savage River Reservoir",
+    "Negro Mountain Trail",
+    "Backpacker Loop",
+    "Bear Pen"
    ],
    "check": {
     "status": "verified",
@@ -1591,7 +1627,14 @@
     "Potomac State Forest",
     "Garrett State Forest",
     "Lostland Run",
-    "Backbone Mountain"
+    "Backbone Mountain",
+    "Cascade Falls (Lostland Run)",
+    "Lostland Run Trail",
+    "Snaggy Mountain Trail",
+    "Rock Maze",
+    "Piney Mountain",
+    "Wallman",
+    "Herrington-Swallow Falls Trail"
    ],
    "check": {
     "status": "verified",
@@ -1874,7 +1917,8 @@
    "summary": "General hunting on 1,000 acres and archery deer hunting on 2,000 more, Monday–Saturday.",
    "notes": [
     "The Schaeffer Farm area allows archery and firearms hunting, with the free permit and a reservation.",
-    "State law bans hunting in all state parks on Sundays."
+    "State law bans hunting in all state parks on Sundays.",
+    "DNR says the Schaeffer Farm trails are closed for hunting until Jan 11, 2027."
    ],
    "links": [
     [
@@ -1885,7 +1929,17 @@
    "aliases": [
     "Clopper Lake",
     "Schaeffer Farm",
-    "Seneca Creek Greenway"
+    "Seneca Creek Greenway",
+    "Lake Shore Trail",
+    "Long Draught Trail",
+    "Mink Hollow",
+    "Seneca Greenway Trail",
+    "Seneca Ridge Trail",
+    "Seneca Bluffs Trail",
+    "Black Rock Mill",
+    "Riffle Ford",
+    "Schaeffer Farm Trails",
+    "Clopper Road"
    ],
    "check": {
     "status": "verified",
@@ -1912,7 +1966,16 @@
      "https://dnr.maryland.gov/publiclands/Pages/central/PatuxentRiver/Hunting.aspx"
     ]
    ],
-   "aliases": [],
+   "aliases": [
+    "Bootjack Trail",
+    "Scotts Branch Trail",
+    "Split Rock Trail",
+    "Cabin Branch Loop",
+    "Hipsley Mill",
+    "Mullinix Mill",
+    "Howard Chapel",
+    "Long Corner"
+   ],
    "check": {
     "status": "verified",
     "what": "Hunting policy from the Park Service list",
@@ -1957,7 +2020,8 @@
    ],
    "links": [],
    "aliases": [
-    "Mount Airy Mansion"
+    "Mount Airy Mansion",
+    "Rosaryville Perimeter Trail"
    ],
    "check": {
     "status": "verified",
@@ -1981,7 +2045,10 @@
    ],
    "links": [],
    "aliases": [
-    "Merkle Wildlife Sanctuary"
+    "Merkle Wildlife Sanctuary",
+    "Paw Paw Trail",
+    "Lookout Creek Trail",
+    "Critical Area Driving Tour"
    ],
    "check": {
     "status": "verified",
@@ -2221,7 +2288,29 @@
     "Daniels",
     "Hollofield",
     "Glen Artney",
-    "Ellicott City"
+    "Ellicott City",
+    "Cascade Falls",
+    "Cascade Trail",
+    "Grist Mill Trail",
+    "Swinging Bridge",
+    "Thomas Viaduct",
+    "Bloede Dam",
+    "Orange Grove",
+    "Pickall",
+    "Halethorpe",
+    "Daniels Trailhead",
+    "Morning Choice Trail",
+    "Rapids Trail",
+    "Ole Ranger Trail",
+    "Saw Mill Branch Trail",
+    "Soapstone Trail",
+    "Santee Branch Trail",
+    "Vineyard Spring Trail",
+    "Bull Run Trail",
+    "Old Gun Road Stone Arch Bridge",
+    "Hilton Area",
+    "Avalon Area",
+    "Ridge Trail"
    ],
    "check": {
     "status": "verified",
@@ -2280,7 +2369,23 @@
     "Sweet Air",
     "Jerusalem Mill",
     "Pleasantville",
-    "Big Gunpowder Trail"
+    "Big Gunpowder Trail",
+    "Hammerman",
+    "Dundee Creek",
+    "Panther Branch Trail",
+    "Mingo Forks",
+    "Highland Trail",
+    "Bunker Hill",
+    "Gunpowder North Trail",
+    "Gunpowder South Trail",
+    "Sandy Lane",
+    "Lefty Kreh Trail",
+    "Little Gunpowder Trail",
+    "Sweathouse Branch",
+    "Lost Pond",
+    "Jerusalem Mill Village",
+    "Hereford Area",
+    "Sweet Air Area"
    ],
    "check": {
     "status": "verified",
@@ -2310,7 +2415,13 @@
    ],
    "aliases": [
     "Soldiers Delight",
-    "Owings Mills"
+    "Owings Mills",
+    "Serpentine Trail",
+    "Choate Mine Trail",
+    "Red Run Trail",
+    "Dolfield Trail",
+    "Deer Park Road",
+    "Soldiers Delight Overlook"
    ],
    "check": {
     "status": "verified",
@@ -2334,7 +2445,9 @@
    ],
    "links": [],
    "aliases": [
-    "Black Marsh"
+    "Black Marsh",
+    "Black Marsh Trail",
+    "Black Marsh Wildlands"
    ],
    "check": {
     "status": "verified",
@@ -2428,7 +2541,12 @@
    "aliases": [
     "King and Queen Seat",
     "Kilgore Falls",
-    "Falling Branch"
+    "Falling Branch",
+    "Hidden Valley",
+    "White Trail",
+    "Rock Ridge",
+    "Hills Grove",
+    "Deer Creek"
    ],
    "check": {
     "status": "verified",
@@ -2458,7 +2576,15 @@
    ],
    "aliases": [
     "Rock Run Mill",
-    "Lower Susquehanna Heritage Greenway"
+    "Lower Susquehanna Heritage Greenway",
+    "Rock Run Historic Area",
+    "Land of Promise Trail",
+    "Deer Creek Trail",
+    "Susquehanna Ridge Trail",
+    "Lapidum",
+    "Carter-Archer Mansion",
+    "Jersey Toll House",
+    "Mason-Dixon Trail"
    ],
    "check": {
     "status": "verified",
@@ -2872,8 +2998,7 @@
    ],
    "links": [],
    "aliases": [
-    "Liberty Dam",
-    "Morgan Run"
+    "Liberty Dam"
    ],
    "check": {
     "status": "verified",
@@ -2924,7 +3049,15 @@
    "links": [],
    "aliases": [
     "Loch Raven",
-    "Merryman Trail"
+    "Merryman Trail",
+    "Merryman's Mill",
+    "Morgan Mill Trail",
+    "Overshot Point",
+    "Sam's Grave Trail",
+    "Dulaney Valley Road",
+    "Seminary Road",
+    "Warren Road",
+    "Glen Ellen"
    ],
    "check": {
     "status": "verified",
@@ -2953,7 +3086,12 @@
    ],
    "aliases": [
     "Calvert Cliffs",
-    "Red Trail"
+    "Red Trail",
+    "Calvert Cliffs Beach",
+    "Orange Trail",
+    "Silver Trail",
+    "Blue Trail",
+    "Yellow Trail"
    ],
    "check": {
     "status": "verified",
@@ -3095,7 +3233,10 @@
    "links": [],
    "aliases": [
     "Mattawoman Creek",
-    "Sweden Point"
+    "Sweden Point",
+    "Generals Walk Trail",
+    "Bird Watchers Trail",
+    "Smallwood's Retreat"
    ],
    "check": {
     "status": "verified",
@@ -3405,7 +3546,9 @@
     "State law bans hunting in all state parks on Sundays."
    ],
    "links": [],
-   "aliases": [],
+   "aliases": [
+    "Rosedale Manor"
+   ],
    "check": {
     "status": "verified",
     "what": "Hunting policy from the Park Service list",
@@ -3450,7 +3593,10 @@
    ],
    "links": [],
    "aliases": [
-    "Jacobs Tract"
+    "Jacobs Tract",
+    "Point Lookout Lighthouse",
+    "Fort Lincoln",
+    "Point Lookout Causeway"
    ],
    "check": {
     "status": "verified",
@@ -3572,7 +3718,12 @@
    ],
    "aliases": [
     "Turkey Point",
-    "Rogues Harbor"
+    "Rogues Harbor",
+    "Turkey Point Lighthouse",
+    "Beaver Marsh Loop",
+    "White Banks Trail",
+    "North East Beach",
+    "Raptor Viewing Field"
    ],
    "check": {
     "status": "verified",
@@ -3624,7 +3775,14 @@
     ]
    ],
    "aliases": [
-    "Fair Hill"
+    "Fair Hill",
+    "Covered Bridge",
+    "Foxcatcher Farm Covered Bridge",
+    "Big Elk Creek",
+    "Scott's Mill Bridge",
+    "Tawes Drive",
+    "Gallaher Road",
+    "Big Elk Chapel"
    ],
    "check": {
     "status": "verified",
@@ -3647,7 +3805,9 @@
    ],
    "links": [],
    "aliases": [
-    "Elk Neck Forest"
+    "Elk Neck Forest",
+    "Mason-Dixon Trail",
+    "Plum Creek"
    ],
    "check": {
     "status": "verified",
@@ -3840,7 +4000,16 @@
    ],
    "aliases": [
     "Adkins Arboretum",
-    "Tuckahoe Lake"
+    "Tuckahoe Lake",
+    "Tuckahoe Valley Trail",
+    "Lake Trail",
+    "Piney Branch Loop",
+    "Huckleberry Trail",
+    "Creekside Cliff Trail",
+    "Pee Wee's Trail",
+    "Lore of the Land Trail",
+    "Crouse Mill Road",
+    "Hillsboro Boat Ramp"
    ],
    "check": {
     "status": "verified",
@@ -4383,7 +4552,10 @@
    "links": [],
    "aliases": [
     "Milburn Landing",
-    "Shad Landing"
+    "Shad Landing",
+    "Bald Cypress Nature Trail",
+    "Trail of Change",
+    "Corkers Creek"
    ],
    "check": {
     "status": "verified",
@@ -4415,7 +4587,14 @@
    "aliases": [
     "Hickory Point",
     "Pocomoke Forest",
-    "Corkers Creek"
+    "Corkers Creek",
+    "Milburn Landing Trail",
+    "Algonquin Cross County Trail",
+    "Chandler Tract",
+    "Old Furnace Loop",
+    "Hudson Tract",
+    "Tarr Tract",
+    "Mattaponi"
    ],
    "check": {
     "status": "verified",
@@ -4661,7 +4840,13 @@
      "https://www.nps.gov/nace/learn/management/deer-management.htm"
     ]
    ],
-   "aliases": [],
+   "aliases": [
+    "Perimeter Trail",
+    "Dogwood Trail",
+    "Azalea Trail",
+    "Blueberry Trail",
+    "Sweetgum Picnic Area"
+   ],
    "nps": true,
    "check": {
     "status": "verified",
@@ -4682,7 +4867,11 @@
    "links": [],
    "aliases": [
     "Accokeek",
-    "National Colonial Farm"
+    "National Colonial Farm",
+    "Accokeek Creek",
+    "Accokeek Boardwalk",
+    "Mockley Point",
+    "Pawpaw Trail"
    ],
    "nps": true,
    "check": {
@@ -4702,7 +4891,11 @@
    "summary": "No hunting in the park.",
    "notes": [],
    "links": [],
-   "aliases": [],
+   "aliases": [
+    "Piscataway Creek Perimeter Trail",
+    "Swan Creek Perimeter Trail",
+    "River Trail"
+   ],
    "nps": true,
    "check": {
     "status": "verified",
@@ -4805,7 +4998,10 @@
    "aliases": [
     "Patuxent Refuge",
     "North Tract",
-    "Patuxent Wildlife Research Center"
+    "Patuxent Wildlife Research Center",
+    "Cash Lake Trail",
+    "National Wildlife Visitor Center",
+    "South Tract"
    ],
    "check": {
     "status": "verified",
