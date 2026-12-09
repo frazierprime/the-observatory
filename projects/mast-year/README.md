@@ -77,12 +77,31 @@ Things worth checking:
 
 **To collect feedback:** set `FEEDBACK_URL` near the top of the `<script>` in `src/template.html` (a Google Form link works well), then rebuild.
 
-## Renaming
+## Versions and rollback
 
-The name appears in exactly two fields: `meta.name` and `meta.slug` in `src/data.json`. Change them, rebuild, and delete the old `<oldslug>-frederick.ics`.
+The version number is `meta.version` in `src/data.json`. 
+It shows in the footer of the app and the About page, and in the subject and first line of "Report a problem" emails.
 
-The name came from quick app-store and trademark searches (no conflicts found for "Mast Year" as of Nov 2026). That isn't legal clearance, so check before using it publicly at any scale.
+**Releasing a version** (from the-observatory root):
 
+1. Bump `meta.version` in `src/data.json`
+2. Build the app: `python3 projects/mast-year/src/build.py`
+3. Run the tests: `uv run pytest` 
+4. Commit on a branch and merge to main. Then tag the merged commit on main:
+   ```bash
+   git checkout main && git pull
+   git tag mast-year-vX.Y.Z
+   git push origin mast-year-vX.Y.Z
+   ```
+
+**Seeing what changed:**
+
+```bash
+git tag -l 'mast-year-v*'                                     # all versions
+git log --oneline -- projects/mast-year                       # commits touching the app
+git log --oneline mast-year-v0.1.0..mast-year-v0.2.0 -- projects/mast-year   # what went in between v0.1.0 and v0.2.0
+git diff mast-year-v0.1.0 -- projects/mast-year               # everything since v0.1.0
+```
 
 ## Known limits
 

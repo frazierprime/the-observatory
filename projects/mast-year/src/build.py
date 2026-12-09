@@ -18,7 +18,7 @@ SRC = pathlib.Path(__file__).resolve().parent
 OUT = SRC.parent
 data = json.loads((SRC / "data.json").read_text(encoding="utf-8"))
 meta = data["meta"]
-NAME, SLUG = meta["name"], meta["slug"]
+NAME, SLUG, VERSION = meta["name"], meta["slug"], meta["version"]
 
 TAG = {2: "CAUTION", 3: "HIGH", 4: "AVOID"}
 WHY = {
@@ -87,11 +87,14 @@ def build_ics():
 
 def fill(page):
     """Replace the placeholders shared by index.html and about-template.html."""
-    mailto = f"mailto:{meta.get('feedbackEmail', '')}?subject={urllib.parse.quote(NAME + ' feedback')}"
+    mailto = (f"mailto:{meta.get('feedbackEmail', '')}"
+              f"?subject={urllib.parse.quote(f'{NAME} feedback (v{VERSION})')}"
+              f"&body={urllib.parse.quote(f'{NAME} version: {VERSION}' + chr(10) + chr(10))}")
     verified = day(meta["verified"])
     for key, val in {
         "__NAME__": html.escape(NAME),
         "__SLUG__": SLUG,
+        "__VERSION__": html.escape(VERSION),
         "__HOME_URL__": html.escape(meta.get("homeUrl", "../")),
         "__HOME_LABEL__": html.escape(meta.get("homeLabel", "Home")),
         "__MAILTO__": html.escape(mailto),
