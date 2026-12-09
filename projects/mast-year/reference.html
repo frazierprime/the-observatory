@@ -81,8 +81,7 @@ button { font: inherit; }
 
 header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .brand { display: flex; align-items: center; gap: 10px; }
-.mark { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); position: relative; flex: none; }
-.mark::after { content: ""; position: absolute; left: 13px; top: 6px; width: 8px; height: 22px; border-radius: 2px; background: var(--accent-ink); }
+.mark { width: 34px; height: 34px; flex: none; display: block; }
 .brand .name { font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; line-height: 1; color: var(--ink); text-decoration: none; }
 .brand p { font-size: .9rem; color: var(--muted); }
 .toplinks { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -176,7 +175,7 @@ tr.past[hidden] { display: none; }
 
 <header class="top">
   <div class="brand">
-    <div class="mark" aria-hidden="true"></div>
+    <img class="mark" src="src/assets/favicon.svg" alt="" width="34" height="34">
     <div>
       <a class="name" href="./">Mast Year</a>
       <p>When is hunting allowed where you hike? Maryland</p>
@@ -625,7 +624,22 @@ tr.past[hidden] { display: none; }
     <li>Anne Arundel County doesn't publish its park hunt list or dates online.</li>
     <li>Calvert County hasn't posted 2026–27 dates.</li>
     <li>National Park Service deer-reduction closures are announced a few weeks ahead; check each park's news page.</li>
-    <li>2027–28 Sunday rules will come from DNR's new regulations, expected in 2027.</li>
+  </ul>
+
+  <h3 id="calendar-gaps">What the Mast Year calendar doesn't show yet</h3>
+  <p class="small">These are known gaps in the place calendars. Where a gap could hide hunting, it's marked <span class="warn">may understate</span>.</p>
+  <ul class="small" style="margin:0;padding-left:20px;max-width:75ch">
+    <li><span class="warn">may understate</span> <strong>Sunday coyote, fox and other furbearer hunting.</strong> On Sundays the calendar counts only deer, turkey and small game. Furbearers can also be hunted on Sundays in season (coyote all year): on private land and DNR's Sunday public lands in Allegany, Cecil, Garrett, St. Mary's, Washington, Wicomico and Worcester counties, and on private land in Calvert, Caroline, Charles, Dorchester and Queen Anne's. See page 6 of the <a class="ext" href="https://dnr.maryland.gov/wildlife/Documents/Hunting-Seasons-Calendar.pdf" target="_blank" rel="noopener noreferrer">DNR calendar (PDF)<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+    <li><span class="warn">may understate</span> <strong>Places with their own Sunday rules.</strong> Assateague Island National Seashore allows deer hunting all day on every Sunday in deer season this year; the calendar applies Worcester County's shorter Sunday hours instead. Blackwater National Wildlife Refuge held a youth deer hunt on Sunday, Nov 15, 2026.</li>
+    <li><span class="warn">may understate</span> <strong>2027–28 Sundays.</strong> They're estimates: this season's Sundays moved one year later. From July 1, 2027, a 2026 law (Chapter 421) has DNR set Sunday hunting rules. DNR must allow at least this season's Sundays and may allow more, so a 2027 Sunday shown as closed might not be. DNR's 2026–2028 proposals include a tentative 2027–28 Sunday deer chart.</li>
+    <li><span class="warn">may understate</span> <strong>Sunday deer hunting under crop-damage permits.</strong> The same law lets DNR permit Sunday deer shooting on private land with documented crop damage (outside Baltimore City, Baltimore County, Howard and Prince George's), so private land next to a trail may be hunted on a Sunday the tables don't list.</li>
+    <li><strong>Refuge hunt days.</strong> Blackwater and Eastern Neck refuges hunt only on set days, but the calendar shows every deer-season day as hunted. Eastern Neck closes entirely on its hunt days. Blackwater closes parts of Wildlife Drive and the Key Wallace Trail on hunt days, and its Jan 23, 2027 shotgun day (with deer drives) shows as archery.</li>
+    <li><strong>Mixed weapon limits.</strong> Some places allow archery plus small game (Liberty and Prettyboy reservoirs, St. Clement's Island) or deer plus waterfowl or turkey (Chapman, Point Lookout, Elk Neck, Wye Island). The calendar can't show a mix yet, so it treats these places as open to any legal weapon, which overstates hunting on gun days. At Patapsco Valley, only Areas 9, 10, 11 and 17 allow guns, but the calendar shows gun seasons for the whole park.</li>
+    <li><strong>Seasons limited to part of the year at a place.</strong> Assateague State Park (from the second Monday of November), Bridgetown Ponds (Nov 28 – Jan 30) and Crownsville (from Nov 30) show hunting on every open-season day. Holly Beach Farm doesn't allow turkey hunting, and Patuxent Research Refuge doesn't hunt on federal holidays.</li>
+    <li><strong>Waterfowl and dove details.</strong> Duck zones aren't separated (the eastern zone opens Nov 14, the western zone Nov 21, 2026). 2027–28 waterfowl and dove dates are estimates until they're published. Waterfowl-only places also list dove seasons.</li>
+    <li><strong>Fall turkey east of the Region A line.</strong> Fall turkey (Oct 31 – Nov 8, 2026) is shown only in Deer Region A; the eastern part of Washington County has it too.</li>
+    <li><strong>Other small seasons</strong> such as woodcock, snipe, rails, quail, pheasant, crow and groundhog aren't shown.</li>
+    <li><strong>Unconfirmed places.</strong> Gathland State Park (the Park Service says no hunting; the 2026–27 Guide lists 170 archery acres), Sugarloaf Mountain and Purse State Park are marked "Not verified".</li>
   </ul>
   <p class="small">See something wrong or out of date? Tell the maintainer through the <a href="./">main Mast Year page</a>.</p>
 </section>

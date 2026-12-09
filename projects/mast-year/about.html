@@ -36,8 +36,7 @@ p { margin: 0; max-width: 70ch; }
 .small { font-size: .9rem; }
 header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .brand { display: flex; align-items: center; gap: 10px; }
-.mark { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); position: relative; flex: none; }
-.mark::after { content: ""; position: absolute; left: 13px; top: 6px; width: 8px; height: 22px; border-radius: 2px; background: var(--accent-ink); }
+.mark { width: 34px; height: 34px; flex: none; display: block; }
 .brand .name { font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; line-height: 1; color: var(--ink); text-decoration: none; }
 .brand p { font-size: .9rem; color: var(--muted); }
 .toplinks { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -55,10 +54,10 @@ footer { font-size: .85rem; color: var(--muted); }
 
 <header class="top">
   <div class="brand">
-    <div class="mark" aria-hidden="true"></div>
+    <img class="mark" src="src/assets/favicon.svg" alt="" width="34" height="34">
     <div>
       <a class="name" href="./">Mast Year</a>
-      <p>When is hunting allowed where you hike? Frederick &amp; Washington Counties, MD</p>
+      <p>When is hunting allowed where you hike?</p>
     </div>
   </div>
   <nav class="toplinks" aria-label="Site">
@@ -74,8 +73,8 @@ footer { font-size: .85rem; color: var(--muted); }
   <section class="card" aria-label="About Mast Year">
     <p class="small">Mast Year combines three things the state publishes separately: <strong>season dates</strong>, <strong>which land allows hunting on which days</strong>, and <strong>Sunday exceptions</strong>. For a trail, it checks each section and shows the worst one. Statuses say whether hunting is <em>permitted</em>. They don't promise anyone's safety. Wear blaze orange from September through January, and in spring turkey season.</p>
     <p class="small"><strong>Why “Mast Year”?</strong> A mast year is a fall with a heavy acorn crop. It shapes where deer go, and so where hunters go.</p>
-    <p class="small"><strong>Sundays:</strong> most public land here is closed to hunting on Sundays. The exceptions are Indian Springs, Prather's Neck and Sideling Hill WMAs in western Washington County, which DNR opens for Sunday deer, turkey and small game hunting. Private land in Washington County is open on the same Sundays, and private land in Frederick County for deer only, on DNR's listed dates. Sunday coyote and fox hunting isn't shown.</p>
-    <p class="small"><strong>Known limits:</strong> DNR hasn't published 2027–28 Sunday dates, so those are estimates. Every 2027–28 date comes from DNR's proposed schedule. National Park Service deer-reduction closures are announced separately, so use each park's alerts link.</p>
+    <p class="small"><strong>Sundays:</strong> Maryland's state parks are always closed to hunting on Sundays, and so is most other public land. The exceptions are the public lands DNR opens for Sunday hunting in Allegany, Cecil, Garrett, St. Mary's, Washington (Region A), Wicomico and Worcester counties, plus a few turkey-only areas in Dorchester. In most counties, private land can be hunted on DNR's listed Sundays, sometimes only until 10:30 a.m., so a closed park can still border hunted land. Mast Year shows those days as "Sunday: private land hunted". Pick a county on the main page to see its rules, or read <a href="reference.html#sundays">how Sunday hunting works</a>.</p>
+    <p class="small"><strong>Known limits:</strong> DNR's 2027–28 Sunday dates are tentative, so Mast Year shows this season's Sundays one year later as estimates. 2027–28 deer, turkey and small game dates come from DNR's proposed schedule, and 2027–28 waterfowl and dove dates are estimates. Sunday coyote and fox hunting isn't shown. National Park Service deer-reduction closures are announced separately, so use each park's alerts link. See <a href="reference.html#calendar-gaps">everything the calendar doesn't show yet</a>.</p>
     <p class="small"><strong>Missing a trail, or see something wrong?</strong> Tell the <a href="mailto:frazierprime3875@gmail.com?subject=Mast%20Year%20feedback">maintainer</a>.</p>
   </section>
 
@@ -88,6 +87,13 @@ footer { font-size: .85rem; color: var(--muted); }
       <li><a href="https://dnr.maryland.gov/publiclands/Documents/MPS_HuntingProgram.pdf" target="_blank" rel="noopener noreferrer">Maryland Park Service hunting program by park<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a></li>
       <li><a href="https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_421_hb1063e.pdf" target="_blank" rel="noopener noreferrer">Maryland 2026 Ch. 421 (HB 1063): Sunday hunting changes<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a></li>
       <li><a href="https://news.maryland.gov/dnr/2026/08/31/maryland-migratory-game-bird-hunting-seasons-begin-for-2026-2027/" target="_blank" rel="noopener noreferrer">DNR: 2026–27 migratory bird seasons<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a></li>
+      <li><a href="https://www.eregulations.com/maryland/hunting/public-hunting-lands/" target="_blank" rel="noopener noreferrer">2026–27 Maryland Guide to Hunting &amp; Trapping: public hunting lands<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a></li>
+      <li><a href="https://fws.gov/locations/patuxent-research-refuge/hunting" target="_blank" rel="noopener noreferrer">Patuxent Research Refuge hunting (USFWS)<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a></li>
+      <li><a href="https://www.fws.gov/refuge/blackwater/visit-us/activities/hunting" target="_blank" rel="noopener noreferrer">Blackwater NWR hunting (USFWS)<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a></li>
+      <li><a href="https://www.fws.gov/refuge/eastern-neck/visit-us/activities/hunting" target="_blank" rel="noopener noreferrer">Eastern Neck NWR hunting (USFWS)<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a></li>
+      <li><a href="https://www.nps.gov/asis/planyourvisit/upload/2026-2027-ASIS-Hunt-Plan-508-v2-signed.pdf" target="_blank" rel="noopener noreferrer">Assateague Island National Seashore 2026–27 hunt plan<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a></li>
+      <li><a href="https://www.ecfr.gov/current/title-36/chapter-I/subchapter-B/part-2/section-2.2" target="_blank" rel="noopener noreferrer">36 CFR 2.2: hunting is prohibited in national parks unless a law allows it<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a></li>
+      <li><a href="https://dnr.maryland.gov/wildlife/Pages/publiclands/central/dierssen.aspx" target="_blank" rel="noopener noreferrer">DNR: Dierssen Wildlife Management Area<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a></li>
     </ul>
   </section>
 </main>

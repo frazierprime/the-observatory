@@ -3,7 +3,7 @@
 Usage (from anywhere):  python3 src/build.py
 Writes, one folder up from this script:
   index.html                 the page
-  about-template.html                 "How this works" and the sources list
+  about.html                 "How this works" and the sources list
   <slug>-frederick.ics       the region calendar feed
 
 Needs only the Python standard library.
@@ -116,7 +116,7 @@ def main():
         for title, url in data["sources"])
     about = fill((SRC / "about-template.html").read_text(encoding="utf-8")).replace("__SOURCES__", sources)
     (OUT / "about.html").write_text(about, encoding="utf-8")
-    print(f"Built {OUT / 'index.html'}, {OUT / 'about-template.html'} and {OUT / ics_name} ({ics.count('BEGIN:VEVENT')} events)")
+    print(f"Built {OUT / 'index.html'}, {OUT / 'about.html'} and {OUT / ics_name} ({ics.count('BEGIN:VEVENT')} events)")
 
 
 if __name__ == "__main__":
