@@ -14,14 +14,14 @@ VERSION = json.loads((ROOT / "src" / "data.json").read_text(encoding="utf-8"))["
 
 
 def test_version_is_major_minor_patch():
-    assert re.fullmatch(r"\d+\.\d+\.\d+", VERSION), VERSION
+    assert re.fullmatch(r"v\d+\.\d+\.\d+", VERSION), VERSION
 
 
 def test_built_pages_show_version():
     for name in ("index.html", "about.html"):
         page = (ROOT / name).read_text(encoding="utf-8")
         assert "__VERSION__" not in page, f"{name}: placeholder not filled"
-        assert f"v{VERSION}" in page, f"{name}: version not shown; rebuild?"
+        assert f"{VERSION}" in page, f"{name}: version not shown; rebuild?"
 
 
 def test_feedback_links_carry_version():
