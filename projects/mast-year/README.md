@@ -89,7 +89,7 @@ It shows in the footer of the app and the About page, and in the subject and fir
 3. Run the tests: `uv run pytest` 
 4. Commit on a branch and merge to main. Then tag the merged commit on main:
    ```bash
-   git checkout main && git pull
+   git checkout main;git fetch;git pull
    git tag mast-year-vX.Y.Z
    git push origin mast-year-vX.Y.Z
    ```
