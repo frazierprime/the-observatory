@@ -32,7 +32,7 @@ SAMPLE_DATA = {
         "homeUrl": "https://example.org/?a=1&b=2",
         "homeLabel": "<Home>",
         "feedbackEmail": "me@example.org",
-        "version": "0.1.0",
+        "version": "v0.1.0",
     },
     "seasons": [
         # [start, end, level, label, proposed, scope, sundayCategory]
