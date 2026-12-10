@@ -88,7 +88,7 @@ def build_ics():
 def fill(page):
     """Replace the placeholders shared by index.html and about-template.html."""
     mailto = (f"mailto:{meta.get('feedbackEmail', '')}"
-              f"?subject={urllib.parse.quote(f'{NAME} feedback (v{VERSION})')}"
+              f"?subject={urllib.parse.quote(f'{NAME} feedback ({VERSION})')}"
               f"&body={urllib.parse.quote(f'{NAME} version: {VERSION}' + chr(10) + chr(10))}")
     verified = day(meta["verified"])
     for key, val in {

@@ -227,7 +227,7 @@ def test_fill_html_escapes_name_and_home_link(build):
 
 
 def test_fill_builds_a_mailto_with_a_url_encoded_subject(build):
-    assert build.fill("__MAILTO__") == "mailto:me@example.org?subject=Mast%20%26%20Year%20feedback%20%28v0.1.0%29&amp;body=Mast%20%26%20Year%20version%3A%200.1.0%0A%0A"
+    assert build.fill("__MAILTO__") == "mailto:me@example.org?subject=Mast%20%26%20Year%20feedback%20%28v0.1.0%29&amp;body=Mast%20%26%20Year%20version%3A%20v0.1.0%0A%0A"
 
 
 @pytest.mark.parametrize("iso, shown", [("2026-03-07", "Mar 7, 2026"), ("2026-12-25", "Dec 25, 2026")])
@@ -250,7 +250,7 @@ def test_fill_defaults_when_optional_meta_is_missing(make_build, sample_data):
         del sample_data["meta"][key]
     module, _ = make_build(sample_data)
     assert module.fill("__HOME_URL__|__HOME_LABEL__|__MAILTO__") == \
-        "../|Home|mailto:?subject=Mast%20%26%20Year%20feedback%20%28v0.1.0%29&amp;body=Mast%20%26%20Year%20version%3A%200.1.0%0A%0A"
+        "../|Home|mailto:?subject=Mast%20%26%20Year%20feedback%20%28v0.1.0%29&amp;body=Mast%20%26%20Year%20version%3A%20v0.1.0%0A%0A"
 
 
 # --- main: index.html --------------------------------------------------------
@@ -266,7 +266,7 @@ def test_index_gets_the_shared_placeholders(page_fields):
     assert page_fields["SLUG"] == "mast-year"
     assert page_fields["HOME_URL"] == "https://example.org/?a=1&amp;b=2"
     assert page_fields["HOME_LABEL"] == "&lt;Home&gt;"
-    assert page_fields["MAILTO"] == "mailto:me@example.org?subject=Mast%20%26%20Year%20feedback%20%28v0.1.0%29&amp;body=Mast%20%26%20Year%20version%3A%200.1.0%0A%0A"
+    assert page_fields["MAILTO"] == "mailto:me@example.org?subject=Mast%20%26%20Year%20feedback%20%28v0.1.0%29&amp;body=Mast%20%26%20Year%20version%3A%20v0.1.0%0A%0A"
     assert page_fields["VERIFIED"] == "Mar 7, 2026"
 
 
@@ -336,7 +336,7 @@ def test_about_source_links_open_safely_in_a_new_tab(built):
 def test_about_gets_the_shared_placeholders(built):
     about = (built / "about.html").read_text(encoding="utf-8")
     assert "NAME=Mast &amp; Year\n" in about
-    assert "MAILTO=mailto:me@example.org?subject=Mast%20%26%20Year%20feedback%20%28v0.1.0%29&amp;body=Mast%20%26%20Year%20version%3A%200.1.0%0A%0A\n" in about
+    assert "MAILTO=mailto:me@example.org?subject=Mast%20%26%20Year%20feedback%20%28v0.1.0%29&amp;body=Mast%20%26%20Year%20version%3A%20v0.1.0%0A%0A\n" in about
     assert "VERIFIED=Mar 7, 2026\n" in about
     assert not any(p in about for p in PLACEHOLDERS)
 

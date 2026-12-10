@@ -7,7 +7,7 @@
   "lon": -77.41,
   "name": "Mast Year",
   "slug": "mast-year",
-  "version": "v0.1.1",
+  "version": "v0.2.0",
   "homeUrl": "../../",
   "homeLabel": "the-observatory",
   "feedbackEmail": "frazierprime3875@gmail.com"
@@ -787,7 +787,8 @@
     ]
    ],
    "aliases": [
-    "Washington Monument"
+    "Washington Monument",
+    "Monument Knob"
    ],
    "check": {
     "status": "verified",
@@ -846,7 +847,13 @@
     ]
    ],
    "aliases": [
-    "Greenbrier Lake"
+    "Greenbrier Lake",
+    "Big Red Trail",
+    "Rock Oak Fire Trail",
+    "Snelling Fire Trail",
+    "Copperhead Trail",
+    "Bartman Hill Trail",
+    "Lakeshore Loop"
    ],
    "check": {
     "status": "verified",
@@ -1293,7 +1300,9 @@
     "State law bans hunting in all state parks on Sundays."
    ],
    "links": [],
-   "aliases": [],
+   "aliases": [
+    "Friends Store"
+   ],
    "check": {
     "status": "verified",
     "what": "Hunting policy from the Park Service list",
@@ -1340,7 +1349,11 @@
    ],
    "links": [],
    "aliases": [
-    "Wolf Den Run"
+    "Wolf Den Run",
+    "Short Run",
+    "North Hill",
+    "Jeep Badge of Honor Trail",
+    "Potomac River Area"
    ],
    "check": {
     "status": "verified",
@@ -1431,7 +1444,9 @@
    "summary": "No hunting.",
    "notes": [],
    "links": [],
-   "aliases": [],
+   "aliases": [
+    "Potomac River Overlook"
+   ],
    "check": {
     "status": "verified",
     "what": "Hunting policy from the Park Service list; county not confirmed",
@@ -1479,7 +1494,9 @@
     ]
    ],
    "aliases": [
-    "Big Pool"
+    "Big Pool",
+    "Plantation Trail",
+    "Beaver Pond Trail"
    ],
    "check": {
     "status": "verified",
@@ -2138,7 +2155,9 @@
    ],
    "links": [],
    "aliases": [
-    "Hughes Hollow"
+    "Hughes Hollow",
+    "Hunting Quarter Road",
+    "Sycamore Landing"
    ],
    "check": {
     "status": "verified",
@@ -2251,7 +2270,15 @@
    ],
    "links": [],
    "aliases": [
-    "Zekiah Swamp Run"
+    "Zekiah Swamp Run",
+    "Holly Trail",
+    "Birdwatchers Trail",
+    "Heritage Trail",
+    "Plantation Trail",
+    "Swamp Trail",
+    "Cedarville Bog",
+    "Bee Oak Road",
+    "Wolf Den Branch"
    ],
    "check": {
     "status": "verified",
@@ -2335,7 +2362,15 @@
    ],
    "links": [],
    "aliases": [
-    "Morgan Run"
+    "Morgan Run",
+    "Ben Rose Lane",
+    "Benrose Lane",
+    "Klee Mill Road",
+    "Klees Mill Road",
+    "Klee Mill Path",
+    "Old Washington Road",
+    "Cherry Tree Lane",
+    "Jim Bowers Road"
    ],
    "check": {
     "status": "verified",
@@ -2490,7 +2525,10 @@
    ],
    "links": [],
    "aliases": [
-    "Hart Miller"
+    "Hart Miller",
+    "Long Trail Loop",
+    "Hawk Cove",
+    "Pleasure Island"
    ],
    "check": {
     "status": "verified",
@@ -2649,7 +2687,12 @@
      "https://dnr.maryland.gov/publiclands/Pages/southern/SandyPoint.aspx"
     ]
    ],
-   "aliases": [],
+   "aliases": [
+    "Symbi Trail",
+    "Blue Crab Trail",
+    "Corcoran Tract",
+    "Tollgate Area"
+   ],
    "check": {
     "status": "verified",
     "what": "Hunting policy from the Park Service list",
@@ -2999,7 +3042,15 @@
    ],
    "links": [],
    "aliases": [
-    "Liberty Dam"
+    "Liberty Dam",
+    "Deer Park Road",
+    "Coot Peninsula",
+    "Oakland Mills",
+    "Old Nicodemus Road",
+    "London Bridge Road",
+    "Harvest Farm Road",
+    "Old Liberty Road",
+    "Liberty Boat Dock"
    ],
    "check": {
     "status": "verified",
@@ -3642,7 +3693,9 @@
    ],
    "links": [],
    "aliases": [
-    "St. Mary's Lake"
+    "St. Mary's Lake",
+    "St. Mary's Lake Loop",
+    "Camp Cosoma Road"
    ],
    "check": {
     "status": "verified",
@@ -4029,7 +4082,9 @@
    "summary": "No hunting.",
    "notes": [],
    "links": [],
-   "aliases": [],
+   "aliases": [
+    "Watts Creek"
+   ],
    "check": {
     "status": "verified",
     "what": "Hunting policy from the Park Service list",
@@ -4095,7 +4150,16 @@
    ],
    "links": [],
    "aliases": [
-    "Wye Island"
+    "Wye Island",
+    "Schoolhouse Woods Nature Trail",
+    "Ferry Point Trail",
+    "Ferry Landing Trail",
+    "Holly Tree Trail",
+    "Three Century Holly",
+    "Jack-in-the-Pulpit Trail",
+    "Osage Trail",
+    "West Corner Trail",
+    "Dividing Creek Trail"
    ],
    "check": {
     "status": "verified",
@@ -4176,7 +4240,8 @@
    "notes": [],
    "links": [],
    "aliases": [
-    "Seth Forest"
+    "Seth Forest",
+    "Mitchell Road"
    ],
    "check": {
     "status": "verified",
@@ -4219,7 +4284,9 @@
     "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
    ],
    "links": [],
-   "aliases": [],
+   "aliases": [
+    "Fishing Bay Water Trail"
+   ],
    "check": {
     "status": "verified",
     "what": "Listed as public hunting land for 2026–27",
@@ -4356,7 +4423,9 @@
    ],
    "links": [],
    "aliases": [
-    "Crisfield"
+    "Crisfield",
+    "Daugherty Creek",
+    "Flatcap Beach"
    ],
    "check": {
     "status": "verified",
@@ -4378,7 +4447,9 @@
     "Weapon limits and hunting areas for this property aren't checked yet, so Mast Year assumes any legal weapon in season."
    ],
    "links": [],
-   "aliases": [],
+   "aliases": [
+    "Monie Bay Water Trail"
+   ],
    "check": {
     "status": "verified",
     "what": "Listed as public hunting land for 2026–27",
@@ -4507,7 +4578,8 @@
    ],
    "links": [],
    "aliases": [
-    "Wicomico State Forest"
+    "Wicomico State Forest",
+    "Wicomico Demo Forest"
    ],
    "check": {
     "status": "verified",
@@ -4916,7 +4988,9 @@
    "notes": [],
    "links": [],
    "aliases": [
-    "Oxon Hill Farm"
+    "Oxon Hill Farm",
+    "Oxon Cove Trailhead",
+    "Woodlot Trail"
    ],
    "nps": true,
    "check": {
@@ -4937,7 +5011,10 @@
    "notes": [],
    "links": [],
    "aliases": [
-    "Haberdeventure"
+    "Haberdeventure",
+    "Stone Family Cemetery",
+    "Habre de Venture",
+    "Rose Hill Road"
    ],
    "nps": true,
    "check": {
@@ -4968,7 +5045,10 @@
    ],
    "aliases": [
     "Assateague Island",
-    "Assateague"
+    "Assateague",
+    "Life of the Dunes Trail",
+    "Life of the Forest Trail",
+    "Life of the Marsh Trail"
    ],
    "check": {
     "status": "verified",
@@ -5063,7 +5143,16 @@
     ]
    ],
    "aliases": [
-    "Eastern Neck"
+    "Eastern Neck",
+    "Duck Inn Trail",
+    "Tubby Cove Boardwalk",
+    "Tidal Marsh Trail",
+    "Bayview Butterfly Trail",
+    "Wildlife Trail",
+    "Boxes Point Trail",
+    "Tundra Swan Boardwalk",
+    "Bogles Wharf",
+    "Ingleside Recreation Area"
    ],
    "check": {
     "status": "verified",

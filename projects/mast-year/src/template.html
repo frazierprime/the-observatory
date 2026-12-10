@@ -425,7 +425,7 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
 const INDEX = [];
   DATA.trails.forEach(t => INDEX.push({ type: "trail", id: t.id, name: t.name, terms: [t.name, ...t.aliases], kind: "Trail · " + t.sections.length + " sections" }));
   DATA.places.forEach(p => INDEX.push({ type: "place", id: p.id, name: p.name, terms: [p.name, ...(p.aliases || [])], kind: p.manager }));
-  const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  const norm = s => s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
   const GENERIC = new Set(["the", "a", "at", "near", "of", "to", "trail", "trails", "trailhead", "trailheads", "head",
     "parking", "park", "lot", "lots", "entrance", "area", "loop", "state"]);
   function search(q) {
