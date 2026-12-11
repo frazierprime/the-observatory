@@ -1,4 +1,4 @@
-"""Version checks: one number in data.json, matched by the built pages and the feedback link.
+"""Version checks: one number in data/app.json, matched by the built pages and the feedback link.
 
 Reads the committed files, so run `python3 src/build.py` before the tests after changing the version.
 Needs no fixtures from conftest.py.
@@ -10,7 +10,7 @@ import re
 import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERSION = json.loads((ROOT / "src" / "data.json").read_text(encoding="utf-8"))["meta"]["version"]
+VERSION = json.loads((ROOT / "src" / "data" / "app.json").read_text(encoding="utf-8"))["meta"]["version"]
 
 
 def test_version_is_major_minor_patch():

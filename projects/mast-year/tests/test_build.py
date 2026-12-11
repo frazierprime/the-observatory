@@ -133,7 +133,7 @@ def test_only_level_2_plus_seasons_outside_region_a_become_events(events):
 
 def test_season_uid_uses_the_original_row_index(make_build, sample_data, parse_events):
     # Removing a skipped row before a kept one shifts its index, so its UID changes.
-    # (Documents that UIDs depend on row order in data.json.)
+    # (Documents that UIDs depend on row order in data/*.json.)
     del sample_data["seasons"][0]
     module, _ = make_build(sample_data)
     uids = {e["UID"] for e in parse_events(module.build_ics())}
@@ -351,13 +351,13 @@ def test_about_is_built_from_about_template_not_an_old_about_html(make_build, sa
 def test_main_does_not_modify_the_source_files(make_build, sample_data):
     module, project = make_build(sample_data)
     src = project / "src"
-    before = {p.name: p.read_bytes() for p in src.iterdir() if p.is_file()}
+    before = {p: p.read_bytes() for p in src.rglob("*") if p.is_file()}
     module.main()
-    after = {p.name: p.read_bytes() for p in src.iterdir() if p.is_file()}
+    after = {p: p.read_bytes() for p in src.rglob("*") if p.is_file()}
     assert after == before
 
 
-# --- the real data.json and templates ----------------------------------------
+# --- test real data/<state>.json and templates ----------------------------------------
 
 def test_real_seasons_are_well_formed(real_build):
     module, _ = real_build
