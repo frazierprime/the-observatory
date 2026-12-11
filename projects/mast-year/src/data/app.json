@@ -1,0 +1,35 @@
+{
+ "meta": {
+  "name": "Mast Year",
+  "slug": "mast-year",
+  "version": "v0.3.0",
+  "homeUrl": "../../",
+  "homeLabel": "the-observatory",
+  "feedbackEmail": "frazierprime3875@gmail.com"
+ },
+ "levels": [
+  {
+   "name": "Clear",
+   "verdict": "No significant hunting seasons"
+  },
+  {
+   "name": "Low",
+   "verdict": "Small game and waterfowl only"
+  },
+  {
+   "name": "Caution",
+   "verdict": "Bowhunters or turkey hunters out"
+  },
+  {
+   "name": "High",
+   "verdict": "Muzzleloader hunters out"
+  },
+  {
+   "name": "Avoid",
+   "verdict": "Firearms deer season"
+  }
+ ],
+ "states": [
+  "maryland"
+ ]
+}
