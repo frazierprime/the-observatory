@@ -1,6 +1,9 @@
-"""Build Mast Year's page and calendar feed from data.json.
+"""Build Mast Year's page and calendar feed from the files in `src/data/`.
 
 Usage (from anywhere):  python3 src/build.py
+Reads:
+  data/app.json              values shared by every state, and the list of live states
+  data/<state>.json          data for a given state (state data is only built if that state is listed in `data/app.json`)
 Writes, one folder up from this script:
   index.html                 the page
   about.html                 "How this works" and the sources list
@@ -16,7 +19,30 @@ import urllib.parse
 
 SRC = pathlib.Path(__file__).resolve().parent
 OUT = SRC.parent
-data = json.loads((SRC / "data.json").read_text(encoding="utf-8"))
+DATA_DIR = SRC / "data"
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_state(app, state):
+    """One state's page data: app.json's shared values plus data/<state>.json.
+
+    A value may live in only one of the two files, so a key in both stops the build.
+    """
+    st = read_json(DATA_DIR / f"{state}.json")
+    shared = {k: v for k, v in app.items() if k != "states"}
+    repeats = sorted(set(shared) & set(st) - {"meta"}) + \
+        sorted(set(shared.get("meta", {})) & set(st.get("meta", {})))
+    if repeats:
+        raise SystemExit(f"data/{state}.json repeats values from data/app.json: {', '.join(repeats)}. "
+                         "Keep each value in one file.")
+    return {**shared, **st, "meta": {**shared.get("meta", {}), **st.get("meta", {})}}
+
+
+APP = read_json(DATA_DIR / "app.json")
+if len(APP["states"]) != 1:
+    raise SystemExit(f"data/app.json lists {len(APP['states'])} live states, but the page can show only one for now.")
+data = load_state(APP, APP["states"][0])
 meta = data["meta"]
 NAME, SLUG, VERSION = meta["name"], meta["slug"], meta["version"]
 
@@ -112,7 +138,7 @@ def main():
     # Data last, so values inside the data are never treated as placeholders.
     page = page.replace("__ICS__", json.dumps(ics)).replace("__DATA__", json.dumps(data, ensure_ascii=False))
     (OUT / "index.html").write_text(page, encoding="utf-8")
-    # About page: "How this works" and the sources list from data.json.
+    # About page: "How this works" and the sources list from the state's data.
     sources = "\n".join(
         f'      <li><a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{html.escape(title)}'
         f'<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a></li>'
