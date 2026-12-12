@@ -307,12 +307,20 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
     catch (e) { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
   };
   const LV = DATA.levels;
-  const PLACES = Object.fromEntries(DATA.places.map(p => [p.id, p]));
-  const TRAILS = Object.fromEntries(DATA.trails.map(t => [t.id, t]));
+  // DATA.states holds every live state. Each place and trail is tagged with its state's id, and its status
+  // uses that state's seasons and Sunday rules. Place and trail ids are unique across states.
+  const STATES = Object.fromEntries(DATA.states.map(s => [s.id, s]));
+  DATA.states.forEach(s => [...s.places, ...s.trails].forEach(x => { x.state = s.id; }));
+  const ALL_PLACES = DATA.states.flatMap(s => s.places), ALL_TRAILS = DATA.states.flatMap(s => s.trails);
+  const PLACES = Object.fromEntries(ALL_PLACES.map(p => [p.id, p]));
+  const TRAILS = Object.fromEntries(ALL_TRAILS.map(t => [t.id, t]));
+  // The area picker, county rules strip, popular picks and verified date use the first live state for now.
+  const HOME = DATA.states[0];
 
   // ---------- Season engine ----------
-  function regionLevel(di, region) {
-    const act = DATA.seasons.filter(s => di >= s[0] && di <= s[1] && (s[5] === "AB" || s[5] === region));
+  function regionLevel(di, place) {
+    const region = place.region;
+    const act = STATES[place.state].seasons.filter(s => di >= s[0] && di <= s[1] && (s[5] === "AB" || s[5] === region));
     return { lvl: act.reduce((m, s) => Math.max(m, s[2]), 0), act, proj: act.some(s => s[4]) && di >= "2027-08-01" };
   }
   // ---------- Sunday rules (DNR's Sunday deer, turkey and small game tables) ----------
@@ -320,10 +328,11 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
   // land: "private" (land next to a public area) or "designated" (public land DNR opens on Sundays).
   // Hours: "full", "1030" (until 10:30 a.m.), "1030+pm" (until 10:30 a.m. and 3 p.m.-sunset).
   // "pub1030" / "pub1030+pm" mean private land all day and designated public land on the shorter hours.
-  const SR = DATA.sundayRules, KIND = { deer: "deer", turkey: "turkey", small: "small game" };
+  const KIND = { deer: "deer", turkey: "turkey", small: "small game" };
+  const rulesOf = place => STATES[place.state].sundayRules;
   const landHours = (h, land) => h.startsWith("pub") ? (land === "designated" ? h.slice(3) : "full") : h;
   function sundayKinds(place, di, r, land) {
-    const out = new Map();
+    const out = new Map(), SR = rulesOf(place);
     place.county.split("/").forEach(county => {
       const c = SR.counties[county]; if (!c) return;
       ["deer", "turkey", "small"].forEach(cat => {
@@ -362,7 +371,7 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
   const SP_LABEL = "Sunday: private land hunted";
   const RANK = { c0: 0, cS: 0, cSP: 0.5, c1: 1, cU: 1.5, c2: 2, c3: 3, c4: 4 };
   function placeStatus(place, d) {
-    const di = iso(d), sunday = d.getDay() === 0, r = regionLevel(di, place.region), b = [];
+    const di = iso(d), sunday = d.getDay() === 0, r = regionLevel(di, place), b = [];
     if (place.kind === "unknown") return { cls: "cU", bar: "bU", label: "Not verified", verdict: "Hunting policy not verified", bullets: [...place.notes], r };
     if (place.kind === "none") {
       const nb = (place.borders || []).filter(id => RANK[placeStatus(PLACES[id], d).cls] >= 2).map(id => PLACES[id].name);
@@ -381,7 +390,7 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
         const ps = sundayKinds(place, di, r, "private");
         if (designated && lvl > 0) b.push("DNR allows some Sunday hunting on this land, but none of it is open today.");
         if (!ps.length) {
-          if (di >= SR.nextSeason) b.push("2027–28 Sunday rules aren't final. DNR must allow at least this season's Sundays and may allow more, so check before you go.");
+          if (di >= rulesOf(place).nextSeason) b.push("2027–28 Sunday rules aren't final. DNR must allow at least this season's Sundays and may allow more, so check before you go.");
           return { cls: "cS", bar: "bS", label: "Sunday: closed", verdict: "No hunting here today (Sunday)", bullets: b, r };
         }
         const what = kindWords(ps, r), fire = ps.some(k => k.cat === "deer") && r.act.some(s => s[6] === "deer" && s[2] === 4);
@@ -423,8 +432,8 @@ const FEEDBACK_URL = ""; // Put a Google Form or email link here when hosting pu
 
   // ---------- Search ----------
 const INDEX = [];
-  DATA.trails.forEach(t => INDEX.push({ type: "trail", id: t.id, name: t.name, terms: [t.name, ...t.aliases], kind: "Trail · " + t.sections.length + " sections" }));
-  DATA.places.forEach(p => INDEX.push({ type: "place", id: p.id, name: p.name, terms: [p.name, ...(p.aliases || [])], kind: p.manager }));
+  ALL_TRAILS.forEach(t => INDEX.push({ type: "trail", id: t.id, name: t.name, terms: [t.name, ...t.aliases], kind: "Trail · " + t.sections.length + " sections" }));
+  ALL_PLACES.forEach(p => INDEX.push({ type: "place", id: p.id, name: p.name, terms: [p.name, ...(p.aliases || [])], kind: p.manager }));
   const norm = s => s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
   const GENERIC = new Set(["the", "a", "at", "near", "of", "to", "trail", "trails", "trailhead", "trailheads", "head",
     "parking", "park", "lot", "lots", "entrance", "area", "loop", "state"]);
@@ -486,9 +495,9 @@ const INDEX = [];
   // The picker lists only regions and counties that have at least one place.
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const placeCounties = p => p.county.split("/");
-  const HAVE = new Set(DATA.places.flatMap(placeCounties));
+  const HAVE = new Set(HOME.places.flatMap(placeCounties));
   const AREAS = {};
-  DATA.areas.regions.forEach(r => {
+  HOME.areas.regions.forEach(r => {
     const cs = r.counties.filter(c => HAVE.has(c)); if (!cs.length) return;
     AREAS[r.id] = { id: r.id, name: r.name, counties: cs, region: r };
     cs.forEach(c => { AREAS[slug(c)] = { id: slug(c), name: `${c} County`, counties: [c], region: r }; });
@@ -498,18 +507,18 @@ const INDEX = [];
     const ids = subj.type === "trail" ? TRAILS[subj.id].sections : [subj.id];
     return ids.some(id => placeCounties(PLACES[id]).some(c => AREAS[area].counties.includes(c)));
   };
-  $("area").innerHTML = `<option value="">All of Maryland</option>` + DATA.areas.regions.filter(r => AREAS[r.id]).map(r =>
+  $("area").innerHTML = `<option value="">All of Maryland</option>` + HOME.areas.regions.filter(r => AREAS[r.id]).map(r =>
     `<optgroup label="${esc(r.name)}"><option value="${r.id}">All of ${esc(r.name)}</option>${AREAS[r.id].counties.map(c => `<option value="${slug(c)}">${esc(c)} County</option>`).join("")}</optgroup>`).join("");
   function renderQuick() {
     const area = st.area, seen = new Set(), picks = [];
     const add = (t, id, n) => { if (!seen.has(id) && picks.length < 7 && inArea(subjFor(t, id), area)) { seen.add(id); picks.push([t, id, n]); } };
     QUICK.forEach(q => add(...q));
-    DATA.trails.forEach(t => add("trail", t.id, t.name.replace(/ \(.*\)/, "")));
-    DATA.places.forEach(p => add("place", p.id, p.name));
+    HOME.trails.forEach(t => add("trail", t.id, t.name.replace(/ \(.*\)/, "")));
+    HOME.places.forEach(p => add("place", p.id, p.name));
     $("quick").innerHTML = `<span class="k">Popular${area ? " in " + esc(AREAS[area].name) : ""}:</span>` +
       picks.map(([t, id, n]) => `<button class="qbtn" type="button" data-t="${t}" data-id="${id}" aria-pressed="${st.subj && st.subj.id === id}">${esc(n)}</button>`).join("");
   }
-  // County rules strip, written from DATA.sundayRules so it stays in step with the calendar.
+  // County rules strip, written from the state's sundayRules so it stays in step with the calendar.
   const LANDS = { "private": "private land only", "private+designated": "private land and DNR-designated public land",
     "private+leased": "private land and public land leased to hunt clubs (closed to hikers)" };
   const HOURS_TEXT = { "1030": "until 10:30 a.m.", "1030+pm": "until 10:30 a.m. and from 3 p.m. to sunset",
@@ -521,8 +530,8 @@ const INDEX = [];
     return ` (${codes.every(h => h !== "full") ? "hours" : "some Sundays"}: ${short.join("; ")})`;
   }
   function countyRules(county) {
-    const c = SR.counties[county];
-    const regs = [...new Set(DATA.places.filter(p => placeCounties(p).includes(county)).map(p => p.region))].sort();
+    const c = HOME.sundayRules.counties[county];
+    const regs = [...new Set(HOME.places.filter(p => placeCounties(p).includes(county)).map(p => p.region))].sort();
     const parts = [`Deer Region${regs.length > 1 ? "s" : ""} ${regs.join(" and ")}.`];
     if (!c) parts.push("Sunday rules for this county aren't in __NAME__ yet.");
     else {
@@ -666,8 +675,8 @@ const INDEX = [];
   const CAP = 6;
   function renderOthers() {
     const list = $("list"), area = st.area, curId = st.subj.id;
-    const items = [...DATA.trails.map(t => ({ type: "trail", id: t.id, name: t.name.replace(/ \(.*\)/, ""), sub: "Trail · " + t.sections.length + " sections" })),
-      ...DATA.places.map(p => ({ type: "place", id: p.id, name: p.name, sub: p.manager }))]
+    const items = [...ALL_TRAILS.map(t => ({ type: "trail", id: t.id, name: t.name.replace(/ \(.*\)/, ""), sub: "Trail · " + t.sections.length + " sections" })),
+      ...ALL_PLACES.map(p => ({ type: "place", id: p.id, name: p.name, sub: p.manager }))]
       .filter(x => x.id !== curId && inArea(subjFor(x.type, x.id), area))
       .map(x => ({ ...x, s: subjStatus(subjFor(x.type, x.id), st.day) }));
     $("othersTitle").textContent = `${area ? `Also in ${AREAS[area].name}` : "Other places"} on ${fmtShort(st.day)}`;
@@ -760,7 +769,7 @@ const INDEX = [];
   }));
 
   // ---------- Region-wide extras ----------
-  $("verified").textContent = fromIso(DATA.meta.verified).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  $("verified").textContent = fromIso(HOME.meta.verified).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   if (FEEDBACK_URL) $("feedback").innerHTML = `<a ${ext(FEEDBACK_URL)}>Report a problem</a>`;
 
   // ---------- Start ----------
