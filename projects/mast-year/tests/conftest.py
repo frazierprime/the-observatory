@@ -1,9 +1,10 @@
 """Fixtures for the build.py tests.
 
-build.py reads data.json and sets SRC/OUT when it is imported, so each test
+build.py reads src/data/ and sets SRC/OUT when it is imported, so each test
 gets its own copy of build.py inside a temporary project folder:
 
-    <tmp>/src/build.py, data.json, template.html, about-template.html
+    <tmp>/src/build.py, template.html, about-template.html
+    <tmp>/src/data/app.json, <state>.json
     <tmp>/                 <- main() writes index.html, about.html, .ics here
 
 That keeps the tests from ever writing into the real project folder.
@@ -19,9 +20,14 @@ import shutil
 import pytest
 
 REAL_SRC = pathlib.Path(__file__).resolve().parent.parent / "src"
+REAL_DATA = REAL_SRC / "data"
+# Every state file in src/data, live or not, so a state is checked before it goes live.
+REAL_STATES = sorted(p.stem for p in REAL_DATA.glob("*.json") if p.stem != "app")
 _module_ids = itertools.count()
 
-
+# The sample project's meta values that belong in app.json; the rest go in the state's file.
+SAMPLE_APP_META = ("name", "slug", "version", "homeUrl", "homeLabel", "feedbackEmail")
+SAMPLE_STATE = "testland"
 SAMPLE_DATA = {
     "meta": {
         # "&" and "<" check HTML escaping and URL encoding.
@@ -34,6 +40,7 @@ SAMPLE_DATA = {
         "feedbackEmail": "me@example.org",
         "version": "v0.1.0",
     },
+    "levels": [{"name": "Clear", "verdict": "No hunting"}],
     "seasons": [
         # [start, end, level, label, proposed, scope, sundayCategory]
         ["2026-09-01", "2026-09-30", 1, "Squirrel", False, "AB", "small"],      # 0: level 1, skipped
@@ -88,6 +95,16 @@ SAMPLE_ABOUT = (
 )
 
 
+def split_sample(data):
+    """Split sample page data into (app.json, testland.json), the way the real files are laid out."""
+    app = {"meta": {k: v for k, v in data["meta"].items() if k in SAMPLE_APP_META}, "states": [SAMPLE_STATE]}
+    if "levels" in data:
+        app["levels"] = data["levels"]
+    state = {k: v for k, v in data.items() if k != "levels"}
+    state["meta"] = {k: v for k, v in data["meta"].items() if k not in SAMPLE_APP_META}
+    return app, state
+
+
 def _load(project):
     """Import project/src/build.py as a fresh module."""
     path = project / "src" / "build.py"
@@ -99,21 +116,31 @@ def _load(project):
 
 @pytest.fixture
 def sample_data():
-    """A fresh copy of SAMPLE_DATA that a test can change before loading build.py."""
+    """A fresh copy of SAMPLE_DATA (the page data build.py should produce) that a test can change."""
     return copy.deepcopy(SAMPLE_DATA)
+
+
+@pytest.fixture
+def split():
+    """split_sample, for tests that change app.json or the state's file directly."""
+    return split_sample
 
 
 @pytest.fixture
 def make_build(tmp_path):
     """Factory: write a project into tmp_path and import its build.py.
 
-    make_build(data, template=..., about=...) -> (module, project_dir)
+    make_build(data, template=..., about=..., files=...) -> (module, project_dir)
+    data is split into data/app.json and data/testland.json; files ({name: json}) then adds or
+    replaces files in data/.
     """
-    def factory(data, template=SAMPLE_TEMPLATE, about=SAMPLE_ABOUT):
+    def factory(data, template=SAMPLE_TEMPLATE, about=SAMPLE_ABOUT, files=None):
         src = tmp_path / "src"
-        src.mkdir(exist_ok=True)
+        (src / "data").mkdir(parents=True, exist_ok=True)
         shutil.copy(REAL_SRC / "build.py", src / "build.py")
-        (src / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        app, state = split_sample(data)
+        for name, content in {"app.json": app, f"{SAMPLE_STATE}.json": state, **(files or {})}.items():
+            (src / "data" / name).write_text(json.dumps(content, ensure_ascii=False), encoding="utf-8")
         (src / "template.html").write_text(template, encoding="utf-8")
         (src / "about-template.html").write_text(about, encoding="utf-8")
         return _load(tmp_path), tmp_path
@@ -144,18 +171,31 @@ def page_fields(built):
 
 @pytest.fixture
 def real_build(tmp_path):
-    """build.py loaded with the project's real data.json and templates (copied, not touched)."""
+    """build.py loaded with the project's real data/ and templates (copied, not touched)."""
     src = tmp_path / "src"
     src.mkdir()
-    for name in ("build.py", "data.json", "template.html", "about-template.html"):
+    for name in ("build.py", "template.html", "about-template.html"):
         shutil.copy(REAL_SRC / name, src / name)
+    shutil.copytree(REAL_DATA, src / "data")
     return _load(tmp_path), tmp_path
 
 
 @pytest.fixture(scope="session")
-def real_data():
-    """The project's real data.json, parsed (read-only)."""
-    return json.loads((REAL_SRC / "data.json").read_text(encoding="utf-8"))
+def real_app():
+    """The project's real data/app.json, parsed (read-only)."""
+    return json.loads((REAL_DATA / "app.json").read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="session")
+def real_states():
+    """Every real state file, parsed: {state: data}."""
+    return {s: json.loads((REAL_DATA / f"{s}.json").read_text(encoding="utf-8")) for s in REAL_STATES}
+
+
+@pytest.fixture(scope="session", params=REAL_STATES)
+def real_data(request, real_states):
+    """One real state file, parsed (read-only). Tests that use it run once per state."""
+    return real_states[request.param]
 
 
 @pytest.fixture(scope="session")
@@ -176,7 +216,7 @@ def template_table(real_template):
 
 @pytest.fixture(scope="session")
 def jurisdictions(real_data):
-    """Every county name in the area picker (23 counties and Baltimore City)."""
+    """Every county name in the state's area picker (for Maryland, 23 counties and Baltimore City)."""
     return {c for r in real_data["areas"]["regions"] for c in r["counties"]}
 
 
