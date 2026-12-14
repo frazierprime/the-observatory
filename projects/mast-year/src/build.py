@@ -25,9 +25,9 @@ def read_json(path):
 
 
 def load_state(app, state):
-    """One state's page data: app.json's shared values plus data/<state>.json.
+    """data/<state>.json, with its file name as its "id".
 
-    A value may live in only one of the two files, so a key in both stops the build.
+    A value may live in only one of app.json and the state's file, so a key in both stops the build.
     """
     st = read_json(DATA_DIR / f"{state}.json")
     shared = {k: v for k, v in app.items() if k != "states"}
@@ -36,14 +36,18 @@ def load_state(app, state):
     if repeats:
         raise SystemExit(f"data/{state}.json repeats values from data/app.json: {', '.join(repeats)}. "
                          "Keep each value in one file.")
-    return {**shared, **st, "meta": {**shared.get("meta", {}), **st.get("meta", {})}}
+    if "id" in st:
+        raise SystemExit(f'data/{state}.json has an "id" key, but a state\'s id is its file name. Remove it.')
+    return {"id": state, **st}
 
 
 APP = read_json(DATA_DIR / "app.json")
-if len(APP["states"]) != 1:
-    raise SystemExit(f"data/app.json lists {len(APP['states'])} live states, but the page can show only one for now.")
-data = load_state(APP, APP["states"][0])
-meta = data["meta"]
+# The page gets app.json's shared values plus every live state, in app.json's order.
+page_data = {**{k: v for k, v in APP.items() if k != "states"},
+             "states": [load_state(APP, state) for state in APP["states"]]}
+meta = APP["meta"]
+# The first live state (Maryland) feeds the Frederick .ics, the About page's sources and the verified date.
+data = page_data["states"][0]
 NAME, SLUG, VERSION = meta["name"], meta["slug"], meta["version"]
 
 TAG = {2: "CAUTION", 3: "HIGH", 4: "AVOID"}
@@ -116,7 +120,7 @@ def fill(page):
     mailto = (f"mailto:{meta.get('feedbackEmail', '')}"
               f"?subject={urllib.parse.quote(f'{NAME} feedback ({VERSION})')}"
               f"&body={urllib.parse.quote(f'{NAME} version: {VERSION}' + chr(10) + chr(10))}")
-    verified = day(meta["verified"])
+    verified = day(data["meta"]["verified"])
     for key, val in {
         "__NAME__": html.escape(NAME),
         "__SLUG__": SLUG,
@@ -136,7 +140,7 @@ def main():
     (OUT / ics_name).write_text(ics, encoding="utf-8", newline="")
     page = fill((SRC / "template.html").read_text(encoding="utf-8"))
     # Data last, so values inside the data are never treated as placeholders.
-    page = page.replace("__ICS__", json.dumps(ics)).replace("__DATA__", json.dumps(data, ensure_ascii=False))
+    page = page.replace("__ICS__", json.dumps(ics)).replace("__DATA__", json.dumps(page_data, ensure_ascii=False))
     (OUT / "index.html").write_text(page, encoding="utf-8")
     # About page: "How this works" and the sources list from the state's data.
     sources = "\n".join(

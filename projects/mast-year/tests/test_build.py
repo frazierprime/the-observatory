@@ -270,12 +270,15 @@ def test_index_gets_the_shared_placeholders(page_fields):
     assert page_fields["VERIFIED"] == "Mar 7, 2026"
 
 
-def test_index_embeds_the_data_as_json(page_fields, sample_data):
-    assert json.loads(page_fields["DATA"]) == sample_data
+def test_index_embeds_the_data_as_json(page_fields, sample_data, split):
+    # app.json's shared values at the top, and each live state's file under "states" with its id.
+    app, state = split(sample_data)
+    expected = {**{k: v for k, v in app.items() if k != "states"}, "states": [{"id": "testland", **state}]}
+    assert json.loads(page_fields["DATA"]) == expected
 
 
 def test_placeholders_inside_the_data_are_not_replaced(page_fields):
-    notes = json.loads(page_fields["DATA"])["places"][0]["notes"]
+    notes = json.loads(page_fields["DATA"])["states"][0]["places"][0]["notes"]
     assert notes == "Keep __NAME__ and __SLUG__ literal"
 
 
